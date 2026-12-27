@@ -1,0 +1,174 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/schibsted-grotesk';
+@import '@fontsource-variable/source-serif-4';
+
+/* White page, black ink. Yellow is the highlighter: it only ever marks words that were found in
+   a source, or the step being worked on. Green, amber and red only ever mean a verdict. */
+:root {
+  --paper: #ffffff;
+  --ink: #16181a;
+  --soft: #5a6066;
+  --rule: #d5d8da;
+  --wash: #f3f4f4;
+  --mark: #ffe96b;
+  --mark-ink: #16181a;
+  --ok: #1b6e43;
+  --warn: #8a5800;
+  --bad: #b4281e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #151617;
+    --ink: #e9e9e6;
+    --soft: #a2a7ab;
+    --rule: #37393c;
+    --wash: #1f2123;
+    --mark: #6a5b08;
+    --mark-ink: #fdf6d0;
+    --ok: #6cc797;
+    --warn: #e0ab4e;
+    --bad: #f08a80;
+  }
+}
+
+@theme inline {
+  --font-sans: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --font-serif: 'Source Serif 4 Variable', Georgia, serif;
+
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-rule: var(--rule);
+  --color-wash: var(--wash);
+  --color-mark: var(--mark);
+  --color-mark-ink: var(--mark-ink);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+
+  --radius-xs: 2px;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 1.5rem;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  [role='switch']:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--mark);
+    color: var(--mark-ink);
+  }
+  mark {
+    background: var(--mark);
+    color: var(--mark-ink);
+    padding: 0.05em 0.15em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  /* Beside running text the highlighter only underlines, until its number is pointed at. */
+  .margin-quote mark {
+    background: linear-gradient(transparent 60%, var(--mark) 60%);
+    color: inherit;
+    padding-inline: 0;
+  }
+  .margin-quote[data-pointed='true'] mark {
+    background: var(--mark);
+    color: var(--mark-ink);
+  }
+  /* A row someone was linked to, such as a claim in the audit trail. */
+  tr:target {
+    background: var(--wash);
+    outline: 1px solid var(--ink);
+  }
+}
+
+@utility page {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @variant sm {
+    padding-inline: 2rem;
+  }
+}
+
+@utility link {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .working {
+    animation: working 1.4s ease-in-out infinite alternate;
+  }
+  @keyframes working {
+    to {
+      opacity: 0.35;
+    }
+  }
+}
+
+@media print {
+  @page {
+    margin: 18mm 16mm;
+  }
+  :root {
+    --paper: #fff;
+    --ink: #000;
+    --soft: #444;
+    --rule: #bbb;
+    --mark: #fff3a6;
+    --mark-ink: #000;
+    --ok: #1b6e43;
+    --warn: #8a5800;
+    --bad: #b4281e;
+  }
+  body {
+    font-size: 10.5pt;
+    print-color-adjust: exact;
+  }
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+  /* Paper can't be unfolded. */
+  details::details-content {
+    content-visibility: visible;
+    block-size: auto;
+  }
+}

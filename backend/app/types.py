@@ -47,10 +47,16 @@ class Evidence(BaseModel):
     supports: bool
     point: str
     quote: str
+    table_heading: str = ""  # the column names, if the quote is a row of a table
     url: str
     title: str
     published: str | None
     score: int  # 1 to 4, see sources.py
+
+    @property
+    def words(self) -> str:
+        """Everything taken from the page. A table row alone doesn't say what its figures count."""
+        return f"{self.table_heading}\n{self.quote}" if self.table_heading else self.quote
 
 
 VerdictName = Literal["holds_up", "mixed", "does_not_hold_up", "not_enough_evidence"]

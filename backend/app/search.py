@@ -23,8 +23,8 @@ LONGEST_PAGE = 100_000
 DAY = 24 * 3600
 # Posts by users: no editor, and often only copies of a real source.
 NOT_SEARCHED = [
-    *("facebook.com", "instagram.com", "linkedin.com", "pinterest.com", "quora.com"),
-    *("reddit.com", "threads.net", "tiktok.com", "twitter.com", "x.com", "youtube.com"),
+    *("facebook.com", "instagram.com", "linkedin.com", "pinterest.com", "quora.com", "reddit.com"),
+    *("threads.com", "threads.net", "tiktok.com", "twitter.com", "x.com", "youtube.com"),
 ]
 
 

@@ -86,6 +86,7 @@ async def test_nobody_else_can_see_or_touch_a_question(database_url):
             ("GET", f"{url}/events", None),
             ("POST", f"{url}/approve", None),
             ("POST", f"{url}/cancel", None),
+            ("PUT", f"{url}/share", {"shared": True}),
             ("POST", f"{url}/follow-ups", {"text": "And now?"}),
             ("POST", "/api/questions", {"text": QUESTION, "parent_id": question_id}),
         ]
@@ -379,7 +380,9 @@ async def test_a_follow_up_does_one_small_round_at_most(database_url):
     accepted = prompts.JudgeVerdict(
         statement=1, verdict="holds_up", confidence="high", reason="Because.", missing=""
     )
-    judged = prompts.JudgeAnswer(verdicts=[accepted], conclusion="Kerala leads.", confidence="high")
+    judged = prompts.JudgeAnswer(
+        verdicts=[accepted], candidates=[], conclusion="Kerala leads.", confidence="high"
+    )
     engine = FakeSearch()
     models = FakeModels(JudgeAnswer=judged, FollowUpAnswer=NOT_ENOUGH)
     async with open_site(database_url, models, engine) as site:
@@ -488,3 +491,45 @@ async def test_dig_deeper_is_a_new_question_that_knows_the_first(database_url):
         assert "deeper" not in asked[0].text
         assert QUESTION in asked[1].text
         assert (await user.get("/api/me")).json()["questions_left"] == 3
+
+
+async def test_a_shared_report_can_be_read_by_anyone_until_it_is_unshared(database_url):
+    async with open_site(database_url) as site:
+        user, stranger = await site.visitor("asha"), await site.visitor()
+        question_id = await finished(user)
+        await followed_up(user, question_id, "My private question?")
+        addresses = [f"/api/shared/{question_id}", f"/api/shared/{question_id}/steps"]
+        for address in addresses:
+            assert (await stranger.get(address)).status_code == 404
+
+        url = f"/api/questions/{question_id}/share"
+        assert (await user.put(url, json={"shared": True})).status_code == 204
+        assert (await show(user, question_id))["is_shared"]
+        report, steps = [await stranger.get(address) for address in addresses]
+        assert report.json()["report"]["answer"][0]["text"] == "Fraud leads."
+        assert steps.json()[-1]["who"] == "Sentence check"
+        for answer in (report, steps):
+            assert "private" not in answer.text
+            assert "asha" not in answer.text
+        assert (await stranger.get(f"/api/questions/{question_id}")).status_code == 401
+
+        await user.put(url, json={"shared": False})
+        for address in addresses:
+            assert (await stranger.get(address)).status_code == 404
+
+
+async def test_only_a_finished_report_can_be_shared(database_url):
+    async with open_site(database_url) as site:
+        user = await site.visitor("asha")
+        url = f"/api/questions/{await planned(user)}/share"
+        assert (await user.put(url, json={"shared": True})).status_code == 409
+
+
+async def test_examples_are_shown_only_while_they_are_shared(database_url):
+    async with open_site(database_url) as site:
+        user = await site.visitor("asha")
+        first, second = await finished(user), await finished(user)
+        await user.put(f"/api/questions/{first}/share", json={"shared": True})
+    async with open_site(database_url, example_ids=[second, first]) as site:
+        info = (await (await site.visitor()).get("/api/site")).json()
+        assert [example["id"] for example in info["examples"]] == [first]

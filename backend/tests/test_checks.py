@@ -4,7 +4,7 @@ from datetime import date
 
 import pytest
 
-from app.quotes import is_on_page, unknown_numbers
+from app.quotes import is_heading_of, is_on_page, unknown_numbers
 from app.sources import score, without_copies
 from app.types import Evidence
 
@@ -139,3 +139,30 @@ def test_the_same_figure_written_differently_is_known(sentence, source):
 def test_every_number_of_a_range_is_checked():
     assert unknown_numbers("It costs 20-90 lakh.", ["It costs 20 lakh."]) == ["90 lakh"]
     assert unknown_numbers("A 13-meter bus.", ["A twelve-meter bus."]) == ["13"]
+
+
+TABLES = """Table 1:
+Category,2025,2026
+Over-speeding,3,45,024,82,124,46,075
+Table 2 :
+|Year|Potholes|Distraction to Driver|Road condition|
+|------|
+|2025|294|2,03,897|46,898|
+|2026|100|1,51,526|29,628|
+"""
+
+
+def test_a_heading_belongs_to_the_row_below_it():
+    row = "|2026|100|1,51,526|29,628|"
+    assert is_heading_of("Year | Potholes | Distraction to Driver | Road condition", row, TABLES)
+    assert not is_heading_of("Category,2025,2026", row, TABLES)  # another table
+    assert not is_heading_of("Year | Potholes | Drunken driving", row, TABLES)  # made up
+    assert not is_heading_of(row, "|2025|294|2,03,897|46,898|", TABLES)  # below it
+    far = TABLES.replace("|------|", "text " * 1000)
+    assert not is_heading_of("|Year|Potholes|Distraction to Driver|Road condition|", row, far)
+
+
+def test_numbers_joined_in_a_table_row():
+    row = ["Over-speeding,3,45,024,82,124,46,075"]
+    assert unknown_numbers("3,45,024, then 82,124 and 46,075", row) == []
+    assert unknown_numbers("It was 45,024 or 24,82,124.", row) == ["45,024", "24,82,124"]
