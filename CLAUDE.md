@@ -8,7 +8,7 @@ uv sync
 uv run pytest -q
 uv run ruff check . && uv run ruff format .
 uv run python -m app.cli "question"   # a real run, about 1 cent
-uv run python -m evals.small          # shows the cost; --run runs it, ask the owner first
+uv run python -m evals.skeptic hard   # shows the cost; --run runs it, ask the owner first
 ```
 
 ## Rules

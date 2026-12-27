@@ -1,8 +1,11 @@
-from evals.small import Result, load, measure
+import pytest
+
+from evals.skeptic import Result, load, measure
 
 
-def test_statements_are_complete_and_mixed():
-    cases = load()
+@pytest.mark.parametrize("test", ["easy", "hard"])
+def test_statements_are_complete_and_mixed(test):
+    cases = load(test)
     truth = [value for _, values in cases for value in values]
     assert len(truth) == 24
     assert truth.count(False) == 16

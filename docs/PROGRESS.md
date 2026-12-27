@@ -67,3 +67,8 @@ Tick a box only when its check has passed, then update "Now" and add a line to t
   correction. The research agent also reports evidence against a statement, so the comparison isn't
   one-sided either. Results in `backend/evals/results/`.
 - 2026-12-27: figure check fixed: it had rejected "1.43 to 1.46 billion" and "about 53,000" for 52,974.
+- 2026-12-27: harder test written (`backend/evals/hard.json`), every answer checked against a source first.
+  **Rule, fixed before running it, for 2 runs each (32 judgements of false statements):** the skeptic stays
+  as it is if it lets through at least 3 fewer false statements and doesn't reject more true ones. If not,
+  it only checks findings the judge is about to accept, and the project isn't described as "the skeptic
+  cuts wrong findings".
