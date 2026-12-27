@@ -17,6 +17,7 @@ from app import agents, prompts
 from app.agents import Run
 from app.budget import LimitReached, StopReason
 from app.sources import without_copies
+from app.steps import count
 from app.types import Evidence, Judgement, Plan, Report
 
 LIMIT_NOTES = {
@@ -86,7 +87,7 @@ async def _research(task: ForFinding, runtime: Runtime[Run]) -> dict[str, Any]:
 
 async def _skeptic(task: ForFinding, runtime: Runtime[Run]) -> dict[str, Any]:
     number = task["number"]
-    so_far = "\n".join(f"- {item.quote} ({item.title})" for item in task["evidence"])
+    so_far = "\n".join(f"- {item.words} ({item.title})" for item in task["evidence"])
     evidence, concern = await _gather(
         runtime.context,
         f"Skeptic agent {number + 1}",
@@ -119,7 +120,7 @@ async def _judge(state: State, runtime: Runtime[Run]) -> dict[str, Any]:
         return {}
     copies = len(state["evidence"]) - len(evidence)
     if copies:
-        run.trail.add("Judge", f"Ignored {copies} quotes that repeat another one")
+        run.trail.add("Judge", f"Ignored {count(copies, 'repeated quote')}")
     try:
         judgement = await agents.judge(run, state["plan"], evidence, state.get("concerns", {}))
     except LimitReached:
@@ -152,6 +153,8 @@ def _after_judge(state: State, runtime: Runtime[Run]) -> list[Send] | str:
         tasks.append(Send(agent, task))
     if not tasks or not runtime.context.budget.start_second_look():
         return "write"
+    numbers = ", ".join(str(task.arg["number"] + 1) for task in tasks)
+    runtime.context.trail.add("Judge", f"Asked for a second look at claim {numbers}")
     return tasks
 
 

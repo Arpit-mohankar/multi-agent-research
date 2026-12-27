@@ -36,7 +36,7 @@ def verdict(statement: int, name: str = "mixed", missing: str = "") -> prompts.J
 
 def judge_answer(*verdicts: prompts.JudgeVerdict) -> prompts.JudgeAnswer:
     return prompts.JudgeAnswer(
-        verdicts=list(verdicts), conclusion="Fraud leads.", confidence="medium"
+        verdicts=list(verdicts), candidates=[], conclusion="Fraud leads.", confidence="medium"
     )
 
 
@@ -84,7 +84,9 @@ class FakeModels:
         start = request.text.rindex("Only here: ")
         quote = request.text[start : request.text.index(".", start)]
         supports = request.instructions == prompts.RESEARCHER
-        passage = prompts.Passage(page=1, quote=quote, point="Shows it", supports=supports)
+        passage = prompts.Passage(
+            page=1, quote=quote, table_heading="", point="Shows it", supports=supports
+        )
         return prompts.ReaderAnswer(passages=[passage], concern="Old data")
 
     def JudgeAnswer(self, request):

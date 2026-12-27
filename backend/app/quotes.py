@@ -6,6 +6,7 @@ from collections.abc import Iterable
 from decimal import Decimal
 
 SHORTEST_QUOTE = 20
+LONGEST_TABLE = 3000  # characters between a table's heading and a quoted row
 
 _SAME_CHARACTER = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "–": "-", "—": "-"})  # noqa: RUF001
 _LINK = re.compile(r"!?\[([^\]]*)\]\([^)]*\)")
@@ -41,6 +42,17 @@ def plain(text: str) -> str:
 def is_on_page(quote: str, page_text: str) -> bool:
     wanted = plain(quote).strip(" .\"'")
     return len(wanted) >= SHORTEST_QUOTE and wanted in plain(page_text)
+
+
+def is_heading_of(heading: str, quote: str, page_text: str) -> bool:
+    """Is this line above the quoted table row, in the same table?"""
+    head, row, text = (plain(part).replace(" ", "") for part in (heading, quote, page_text))
+    at = text.find(row)
+    above = text.rfind(head, 0, at) if head and row and at > 0 else -1
+    if above < 0:
+        return False
+    between = text[above + len(head) : at]
+    return len(between) <= LONGEST_TABLE and not re.search(r"table\d", between)
 
 
 # In "1.43 to 1.46 billion" and "20-30 lakh" both numbers have the same unit.
@@ -79,12 +91,50 @@ def _numbers(text: str) -> list[tuple[str, Decimal, Decimal]]:
     return found
 
 
+_WELL_WRITTEN = re.compile(r"\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})*,\d{3}")  # 101,928 or 1,01,928
+
+
+def _joined_numbers(text: str) -> list[Decimal]:
+    """A table saved with commas can hold "4,82,124,46,075": that is 4,82,124 and 46,075.
+
+    Only ways to split the whole chain count, so 82,124 is not in it.
+    """
+    found = []
+    for digits, _ in _NUMBER.findall(text):
+        if "," not in digits or "." in digits or _WELL_WRITTEN.fullmatch(digits):
+            continue
+        groups = digits.split(",")
+        end = len(groups)
+        parts = {
+            (i, j): ",".join(groups[i:j])
+            for i in range(end)
+            for j in range(i + 2, end + 1)
+            if _WELL_WRITTEN.fullmatch(",".join(groups[i:j]))
+        }
+        from_start, to_end = {0}, {end}
+        for i, j in sorted(parts):
+            if i in from_start:
+                from_start.add(j)
+        for i, j in sorted(parts, reverse=True):
+            if j in to_end:
+                to_end.add(i)
+        found += [
+            Decimal(part.replace(",", ""))
+            for (i, j), part in parts.items()
+            if i in from_start and j in to_end
+        ]
+    return found
+
+
 def unknown_numbers(sentence: str, sources: Iterable[str]) -> list[str]:
     """Numbers in the sentence that no source contains.
 
     A rounded or cut-off number is fine: "14 million" matches 14,012,345 and 14,900,000.
     """
-    known = [value for source in sources for _, value, _ in _numbers(_with_digits(source))]
+    known = []
+    for source in sources:
+        known += [value for _, value, _ in _numbers(_with_digits(source))]
+        known += _joined_numbers(source)
     return [
         written
         for written, value, last_digit in _numbers(sentence)

@@ -14,6 +14,9 @@ uv run python -m app.cli "question"   # a real run, about 1 cent
 uv run python -m evals.second_look hard   # shows the cost; --run runs it, ask the owner first
 ```
 
+In `frontend/`: `npm run dev` (http://localhost:5174, needs the API on port 8000), `npm test`,
+`npm run lint`, `npm run format`, `npm run build`.
+
 ## Rules
 - **Never copy code or prompts from DeepDive**, or from the parts of `../multi-agent-ai-research` that
   came from it (agents, prompts, database, API, tests, evals). It has no licence. Write these new.
@@ -37,6 +40,13 @@ uv run python -m evals.second_look hard   # shows the cost; --run runs it, ask t
 - Everything that starts paid work goes through `questions.py`, holds its database lock and checks the
   limits first. Jobs live in the API process: run one process only.
 - After changing `tables.py`: `uv run alembic revision --autogenerate -m "..."`. A test compares both.
+
+## Pages (`frontend/src/`)
+- `pages/` one file per address, `components/`, `lib/api.ts` for every request, `lib/types.ts` mirrors `api.py`
+- `lib/progress.ts` reads the stage from the texts of the steps ("Read", "Asked for a second look", "Nothing
+  new"). Change those texts in the backend and here together.
+- Yellow only marks words found in a source or the current step; green, amber and red only mean a verdict.
+- Everything from an AI or a web page is shown as text, and links go through `safeUrl()`.
 
 ## How the budget works (`app/budget.py`)
 - Research can't use what the judge, writer and sentence check need (`reserved_*` in `app/config.py`), so

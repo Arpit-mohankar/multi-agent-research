@@ -4,6 +4,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import ClassVar, Self
 from urllib.parse import urlsplit
+from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -87,7 +88,9 @@ class Settings(BaseSettings):
     site: SiteLimits = SiteLimits()
 
     database_url: str = "postgresql+psycopg://research:research@127.0.0.1:5433/research"
-    site_url: str = "http://localhost:5173"
+    site_url: str = "http://localhost:5174"
+    contact_email: str = ""  # shown on the privacy page
+    example_ids: list[UUID] = []  # shared reports to show on the home page
     session_secret: SecretStr = SecretStr("")
     google_client_id: str = ""
     dev_login: bool = False  # sign in without Google; refused unless the site runs on localhost

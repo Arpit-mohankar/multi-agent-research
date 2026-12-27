@@ -161,8 +161,10 @@ async def test_no_second_judging_when_the_extra_search_finds_nothing():
 
 
 async def test_made_up_quotes_are_thrown_away():
-    made_up = prompts.Passage(page=1, quote="Fraud made up 99 percent of all", point="", supports=1)
-    no_page = prompts.Passage(page=7, quote=FACT, point="", supports=True)
+    made_up = prompts.Passage(
+        page=1, quote="Fraud made up 99 percent of all", table_heading="", point="", supports=1
+    )
+    no_page = prompts.Passage(page=7, quote=FACT, table_heading="", point="", supports=True)
     answer = prompts.ReaderAnswer(passages=[made_up, no_page], concern="")
     run = make_run(FakeModels(ReaderAnswer=answer))
     report = await research(run, plan("A", "B"))
@@ -176,8 +178,36 @@ async def test_made_up_quotes_are_thrown_away():
     }
 
 
+class TablePages(FakeSearch):
+    async def search(self, query):
+        rows = "|2025|294|2,03,897|\n|2026- up to 27.07.2026|100|1,51,526|"
+        table = f"|Year|Potholes|Distraction|\n{rows}"
+        return [Page(url="https://data.gov.in/x", title=f"Report {query}", text=table)]
+
+
+@pytest.mark.parametrize(
+    ("heading", "kept"), [("|Year|Potholes|Distraction|", True), ("|Year|Deaths|", False)]
+)
+async def test_a_table_row_carries_its_heading_if_it_is_real(heading, kept):
+    row = prompts.Passage(
+        page=1,
+        quote="|2026- up to 27.07.2026|100|1,51,526|",
+        table_heading=heading,
+        point="",
+        supports=True,
+    )
+    models = FakeModels(ReaderAnswer=prompts.ReaderAnswer(passages=[row], concern=""))
+    run = make_run(models, engine=TablePages())
+    report = await research(run, plan("A", "B"))
+    assert report.evidence[0].table_heading == (heading if kept else "")
+    for answer_type in (prompts.JudgeAnswer, prompts.WriterAnswer, prompts.CheckerAnswer):
+        assert (heading in models.asked(answer_type)[-1].text) is kept
+    rejected = [item for step in run.trail.steps for item in step.details.get("rejected", [])]
+    assert bool(rejected) is not kept
+
+
 async def test_same_quote_on_two_sites_counts_once():
-    copied = prompts.Passage(page=1, quote=FACT, point="Shows it", supports=True)
+    copied = prompts.Passage(page=1, quote=FACT, table_heading="", point="Shows it", supports=True)
     run = make_run(FakeModels(ReaderAnswer=prompts.ReaderAnswer(passages=[copied], concern="")))
     report = await research(run, plan("A", "B"))
     assert [item.finding for item in report.evidence] == [0, 1]

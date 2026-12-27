@@ -102,6 +102,19 @@ class Me(BaseModel):
 class SiteInfo(BaseModel):
     google_client_id: str
     dev_login: bool
+    contact_email: str
+    tracing: bool  # the privacy page must name every service that sees a question
+    questions_per_user: int
+    examples: list["Example"]
+
+
+class Example(BaseModel, from_attributes=True):
+    id: UUID
+    text: str
+
+
+class Sharing(BaseModel):
+    shared: bool
 
 
 class Used(BaseModel):
@@ -136,6 +149,16 @@ class QuestionShown(QuestionRow):
     used: Used
     follow_ups: list[FollowUpShown]
     follow_ups_left: int
+    is_shared: bool
+
+
+class SharedReport(BaseModel, from_attributes=True):
+    """What anyone with the link sees: nothing about the user, and no follow-ups."""
+
+    id: UUID
+    text: str
+    created_at: datetime
+    report: Report
 
 
 class StepShown(BaseModel, from_attributes=True):
@@ -154,8 +177,17 @@ async def health(session: SessionUsed) -> dict[str, str]:
 
 
 @router.get("/site")
-async def site(settings: SettingsUsed) -> SiteInfo:
-    return SiteInfo(google_client_id=settings.google_client_id, dev_login=settings.dev_login)
+async def site(session: SessionUsed, settings: SettingsUsed) -> SiteInfo:
+    return SiteInfo(
+        google_client_id=settings.google_client_id,
+        dev_login=settings.dev_login,
+        contact_email=settings.contact_email,
+        tracing=settings.langsmith_tracing,
+        questions_per_user=settings.site.questions_per_user,
+        examples=[
+            Example.model_validate(row) for row in await questions.examples(session, settings)
+        ],
+    )
 
 
 @router.post("/login", status_code=204)
@@ -266,6 +298,24 @@ async def steps(question_id: UUID, user: SignedIn, session: SessionUsed) -> list
     """The audit trail: how we got this answer."""
     await questions.find(session, user, question_id)
     return await _steps_after(session, question_id, 0)
+
+
+@router.put("/questions/{question_id}/share", status_code=204)
+async def share(question_id: UUID, body: Sharing, user: SignedIn, session: SessionUsed) -> None:
+    await questions.share(session, user, question_id, body.shared)
+
+
+@router.get("/shared/{question_id}")
+async def shared(question_id: UUID, session: SessionUsed) -> SharedReport:
+    return await questions.find_shared(session, question_id)
+
+
+@router.get("/shared/{question_id}/steps")
+async def shared_steps(question_id: UUID, session: SessionUsed) -> list[StepShown]:
+    await questions.find_shared(session, question_id)
+    return [
+        step for step in await _steps_after(session, question_id, 0) if step.follow_up_id is None
+    ]
 
 
 async def _steps_after(session: AsyncSession, question_id: UUID, last: int) -> list[SavedStep]:

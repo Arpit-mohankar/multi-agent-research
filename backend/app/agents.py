@@ -13,10 +13,10 @@ from app.ai import ask
 from app.budget import RunBudget, Step
 from app.config import Settings
 from app.models import ModelReply, Request
-from app.quotes import is_on_page, unknown_numbers
+from app.quotes import is_heading_of, is_on_page, unknown_numbers
 from app.search import SearchCache, SearchEngine, find_pages
 from app.sources import score, site
-from app.steps import AuditTrail
+from app.steps import AuditTrail, count
 from app.types import (
     Evidence,
     Finding,
@@ -109,8 +109,8 @@ async def make_plan(run: Run, question: str, earlier: str = "") -> Plan:
     )
     run.trail.add(
         "Lead agent",
-        f"{plan.kind.capitalize()} question. Suggested {len(plan.findings)} findings, "
-        f"left out {len(plan.left_out)} topics",
+        f"{plan.kind.capitalize()} question. Suggested {count(len(plan.findings), 'claim')}, "
+        f"left out {count(len(plan.left_out), 'topic')}",
         findings=[finding.text for finding in plan.findings],
         left_out=[topic.topic for topic in plan.left_out],
     )
@@ -162,12 +162,20 @@ async def read_pages(
         if not is_on_page(passage.quote, f"{page.text}\n{page.excerpts}"):
             rejected.append({"quote": passage.quote, "reason": "not on the page", "url": page.url})
             continue
+        heading = passage.table_heading.strip()
+        if heading and not any(
+            is_heading_of(heading, passage.quote, text) for text in (page.text, page.excerpts)
+        ):
+            reason = "not the heading above the quoted row"
+            rejected.append({"quote": heading, "reason": reason, "url": page.url})
+            heading = ""
         kept.append(
             Evidence(
                 finding=number,
                 supports=passage.supports,
                 point=passage.point,
                 quote=passage.quote,
+                table_heading=heading,
                 url=page.url,
                 title=page.title,
                 published=page.published,
@@ -176,8 +184,12 @@ async def read_pages(
         )
     run.trail.add(
         who,
-        f"Read {len(pages)} pages, kept {len(kept)} quotes, rejected {len(rejected)}",
-        kept=[item.model_dump(include={"quote", "url", "supports", "score"}) for item in kept],
+        f"Read {count(len(pages), 'page')}, kept {count(len(kept), 'quote')}, "
+        f"rejected {len(rejected)}",
+        kept=[
+            item.model_dump(include={"quote", "table_heading", "url", "supports", "score"})
+            for item in kept
+        ],
         rejected=rejected,
         concern=answer.concern,
     )
@@ -194,7 +206,7 @@ def numbered(evidence: list[Evidence]) -> list[str]:
         f"[{number}] {'FOR' if item.supports else 'AGAINST'} statement {item.finding + 1}, "
         f"source score {item.score}, {site(item.url)}, "
         f"published {item.published or 'date unknown'}\n"
-        f"Page: {item.title}\nQuote: {item.quote}\nShows: {item.point}"
+        f"Page: {item.title}\nQuote: {item.words}\nShows: {item.point}"
         for number, item in enumerate(evidence, 1)
     ]
 
@@ -252,7 +264,8 @@ async def judge(
     )
     run.trail.add(
         "Judge",
-        ", ".join(f"finding {v.finding + 1}: {v.verdict.replace('_', ' ')}" for v in verdicts),
+        "Verdicts: "
+        + ", ".join(f"claim {v.finding + 1} {v.verdict.replace('_', ' ')}" for v in verdicts),
         **judgement.model_dump(),
     )
     return judgement
@@ -261,7 +274,7 @@ async def judge(
 def _without_unknown_figures(run: Run, text: str, plan: Plan, evidence: list[Evidence]) -> str:
     """Empty if the judge used a figure that is in no quote. References like [3] are not figures."""
     known = [plan.question, *(finding.text for finding in plan.findings)]
-    known += [f"{item.quote} {item.published or ''}" for item in evidence]
+    known += [f"{item.words} {item.published or ''}" for item in evidence]
     unknown = unknown_numbers(_without_references(text, range(1, len(evidence) + 1)), known)
     if not unknown:
         return text
@@ -329,8 +342,8 @@ async def write(
         for part in answer.findings
         if 1 <= part.statement <= len(plan.findings)
     }
-    count = len(answer.answer) + sum(len(sentences) for sentences in details.values())
-    run.trail.add("Writer", f"Wrote {count} sentences")
+    written = len(answer.answer) + sum(len(sentences) for sentences in details.values())
+    run.trail.add("Writer", f"Wrote {count(written, 'sentence')}")
     return Draft(answer.answer, details, answer.would_change)
 
 
@@ -347,7 +360,7 @@ async def check_sentences(
 
     for sentence in [*draft.answer, *(s for part in draft.details.values() for s in part)]:
         quotes = quotes_of(sentence)
-        known = [*asked_about, *(f"{item.quote} {item.published or ''}" for item in quotes)]
+        known = [*asked_about, *(f"{item.words} {item.published or ''}" for item in quotes)]
         unknown = unknown_numbers(_without_references(sentence.text, sentence.evidence), known)
         if not quotes or len(quotes) < len(sentence.evidence):
             removed.append({"sentence": sentence.text, "reason": "no evidence given"})
@@ -363,7 +376,7 @@ async def check_sentences(
             f"Sentence {number}: {sentence.text}\n"
             + "\n".join(
                 f"- {site(item.url)}, {item.title}, {item.published or 'date unknown'}: "
-                f'"{item.quote}"'
+                f'"{item.words}"'
                 for item in quotes_of(sentence)
             )
             for number, sentence in enumerate(to_check, 1)
@@ -392,11 +405,11 @@ async def check_sentences(
 
     run.trail.add(
         "Sentence check",
-        f"Kept {len(supported)} sentences, removed {len(removed)}",
+        f"Kept {count(len(supported), 'sentence')}, removed {len(removed)}",
         removed=removed,
     )
     in_doubt = unknown_numbers(
-        draft.would_change, [*asked_about, *(item.quote for item in evidence)]
+        draft.would_change, [*asked_about, *(item.words for item in evidence)]
     )
     return Draft(
         answer=[s for s in draft.answer if id(s) in supported],

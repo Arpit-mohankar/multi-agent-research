@@ -59,6 +59,31 @@ async def find(session: AsyncSession, user: User, question_id: UUID) -> Question
     return question
 
 
+async def find_shared(session: AsyncSession, question_id: UUID) -> Question:
+    question = await session.get(Question, question_id)
+    if question is None or not question.is_shared or question.status != Status.DONE:
+        raise _not_found()
+    return question
+
+
+async def share(session: AsyncSession, user: User, question_id: UUID, shared: bool) -> None:
+    async with session.begin():
+        question = await find(session, user, question_id)
+        if question.status != Status.DONE:
+            raise NotAllowed("not_done", "You can share a report once it is finished.")
+        question.is_shared = shared
+
+
+async def examples(session: AsyncSession, settings: Settings) -> list[Question]:
+    query = select(Question).where(
+        col(Question.id).in_(settings.example_ids),
+        col(Question.is_shared),
+        col(Question.status) == Status.DONE,
+    )
+    found = {row.id: row for row in (await session.execute(query)).scalars()}
+    return [found[example] for example in settings.example_ids if example in found]
+
+
 async def expire_plans(session: AsyncSession, settings: Settings) -> None:
     oldest = now() - timedelta(hours=settings.site.hours_to_approve)
     await session.execute(

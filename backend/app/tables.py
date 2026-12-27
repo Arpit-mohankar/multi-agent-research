@@ -66,6 +66,7 @@ class Question(Job, table=True):
     parent_id: UUID | None = Field(default=None, foreign_key="questions.id")  # digs deeper into it
     plan: dict[str, Any] | None = Field(default=None, sa_type=JSONB)
     planned_at: datetime | None = Field(default=None, sa_type=DateTime(timezone=True))
+    is_shared: bool = Field(default=False, sa_column_kwargs={"server_default": "false"})
 
 
 class FollowUp(Job, table=True):

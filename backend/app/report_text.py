@@ -68,7 +68,7 @@ def report_text(report: Report) -> str:
             "",
             f"[{number}] {side} {item.finding + 1}, source score {item.score}/4, {site(item.url)}, "
             f"{item.published or 'no date'}",
-            _wrap(f'"{" ".join(item.quote.split())}"', "    "),
+            _wrap(f'"{" ".join(item.words.split())}"', "    "),
             f"    {item.url}",
         ]
     return "\n".join(lines)

@@ -4,11 +4,11 @@ The plan is in [PLAN.md](PLAN.md). To resume: read "Now", then continue at the f
 Tick a box only when its check has passed, then update "Now" and add a line to the log.
 
 ## Now
-- **Phase:** 3, on the branch `phase-3-pages`. Phase 2 is merged: database, API, approval, Google sign-in,
-  follow-ups, dig deeper, saved steps. The second look from phase 1 is kept as a safety check and gap
-  filler, not as something that "catches wrong findings"
-- **Next step:** the first unticked box of phase 3
-- **Waiting on the owner:** nothing now. Before phase 5: a Google sign-in client. Signing in with a real
+- **Phase:** 3 is finished on the branch `phase-3-pages`: the React pages in `frontend/`. The second look
+  from phase 1 is kept as a safety check and gap filler, not as something that "catches wrong findings"
+- **Next step:** merge phase 3, then phase 4, deployment setup
+- **Waiting on the owner:** nothing now. Before phase 5: a Google sign-in client and a contact email for
+  the privacy page (`CONTACT_EMAIL`). Signing in with a real
   Google account is the one part of phase 2 that isn't tested yet
 
 ## Phases
@@ -47,6 +47,15 @@ Tick a box only when its check has passed, then update "Now" and add a line to t
 - [ ] Sign in with a real Google account (needs the owner's Google client; before phase 5)
 
 ### 3. React pages
+- [x] Ask, sign in, history; a question typed before signing in is kept
+- [x] Plan editor: change, swap, remove, undo, start, cancel
+- [x] Live progress, with the browser connecting again by itself
+- [x] Report: both sides, quotes behind every number, follow-ups, dig deeper
+- [x] Audit page: what was searched, kept, rejected and removed, and why
+- [x] Sharing with a link that can be switched off; no name and no follow-ups in it
+- [x] PDF through the browser's print window; privacy and terms pages
+- [x] Tests for the pages, checked by breaking the code on purpose
+- [x] Check: works in a real browser, on a phone size, in dark mode and with the keyboard only
 ### 4. Deployment setup
 ### 5. Go live
 ### 6. Full eval, hand labels, final README
@@ -120,3 +129,25 @@ Tick a box only when its check has passed, then update "Now" and add a line to t
   source references such as [3]; a follow-up about the report itself was searched on the web.
 - Real numbers: question 33 s, 6 searches, 9 AI calls, $0.007. Follow-up from the report: 3 s, no search,
   $0.0003. Follow-up with a small round: 25 s, 2 searches, 7 AI calls, $0.005.
+- 2026-12-27: phase 3 done. Decided here:
+  - The PDF is the browser's own "save as PDF" with a print layout, so the server needs no PDF program.
+  - A shared report shows the answer, the evidence and the steps. Follow-ups stay private.
+  - The pages call the thing being tested a "claim"; the code calls it a "finding".
+- Checked in Chrome only, with stand-in agents for the live parts and one saved real report for the rest.
+  An automatic accessibility check (axe) finds nothing on the pages it was run on, light and dark.
+- 2026-12-28: the owner's first question on the site ("main cause of road accidents in India") showed two
+  weaknesses, both fixed with tests:
+  - The conclusion named the top of one category (over-speeding, 46,075) and never mentioned the larger
+    figure in the same document (driver distraction, 1,51,526). The judge now lists all candidates with
+    their figures before it concludes, and a plan for such a question must test an answer to the whole of it.
+  - The sentences with both figures were written but removed: a table row was quoted without its column
+    names, and "4,82,124,46,075" was read as one number. A quoted row now carries its table heading, and code
+    checks that the heading stands above that row on the page.
+- Replayed on the same plan: before, 0 of 2 written answers gave both figures; after, 3 of 3, and with the
+  candidate list 5 of 5 conclusions did too (one full run, four of the judge and writer alone). One
+  question only, so a hint and not proof. About $0.07.
+- The verdict instructions didn't change, but the evidence can now hold table headings. The evals from
+  2026-12-27 were run without that; phase 6 runs them again.
+- Known limit: the answer depends on the years in the plan. With "through July 2026" the agents used
+  provisional figures where 82 percent of accidents are filed under "Others"; a new plan for the same
+  question used the full year 2025 and found over-speeding in 70.2 percent.
