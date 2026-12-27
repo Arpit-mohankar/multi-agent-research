@@ -11,6 +11,7 @@ with a confidence level, the evidence on both sides, and what would change it.
 
 **Status:** in development. The agents, the API and the web pages work; it isn't online yet.
 Plan: [docs/PLAN.md](docs/PLAN.md). Progress: [docs/PROGRESS.md](docs/PROGRESS.md).
+Deployment: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Try it
 

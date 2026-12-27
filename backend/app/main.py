@@ -17,6 +17,7 @@ from app.api import dev_router, router
 from app.config import Settings
 from app.jobs import Jobs
 from app.login import NotSignedIn
+from app.logs import use_json_logs
 from app.models import Models
 from app.questions import NotAllowed
 from app.search import SearchEngine, Tavily
@@ -31,6 +32,8 @@ def create_app(
 ) -> FastAPI:
     settings = settings or Settings()
     turn_on_tracing(settings)
+    if not settings.is_local:
+        use_json_logs()
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:

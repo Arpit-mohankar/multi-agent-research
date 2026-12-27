@@ -17,6 +17,8 @@ uv run python -m evals.second_look hard   # shows the cost; --run runs it, ask t
 In `frontend/`: `npm run dev` (http://localhost:5174, needs the API on port 8000), `npm test`,
 `npm run lint`, `npm run format`, `npm run build`.
 
+`bash deploy/scripts/test_deploy.sh`: deploys, breaks and rolls back with real containers (2-4 minutes).
+
 ## Rules
 - **Never copy code or prompts from DeepDive**, or from the parts of `../multi-agent-ai-research` that
   came from it (agents, prompts, database, API, tests, evals). It has no licence. Write these new.
@@ -39,6 +41,8 @@ In `frontend/`: `npm run dev` (http://localhost:5174, needs the API on port 8000
 ## How the API works
 - Everything that starts paid work goes through `questions.py`, holds its database lock and checks the
   limits first. Jobs live in the API process: run one process only.
+- **Database changes only add things** (a table, a column that may be empty): after a rollback the old
+  version runs on the newer database. `migrate.py` applies them on the server.
 - After changing `tables.py`: `uv run alembic revision --autogenerate -m "..."`. A test compares both.
 
 ## Pages (`frontend/src/`)
@@ -47,6 +51,11 @@ In `frontend/`: `npm run dev` (http://localhost:5174, needs the API on port 8000
   new"). Change those texts in the backend and here together.
 - Yellow only marks words found in a source or the current step; green, amber and red only mean a verdict.
 - Everything from an AI or a web page is shown as text, and links go through `safeUrl()`.
+
+## Deployment (`deploy/`, guide in `docs/DEPLOYMENT.md`)
+- Shares AutoShield's server. Never touch its files, containers, ports (8000, 8080) or Nginx site.
+- A new outside address in the pages must also be allowed in the security header in `deploy/nginx/`.
+- Ask the owner before anything that touches the server or GitHub.
 
 ## How the budget works (`app/budget.py`)
 - Research can't use what the judge, writer and sentence check need (`reserved_*` in `app/config.py`), so

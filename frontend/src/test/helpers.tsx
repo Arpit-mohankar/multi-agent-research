@@ -46,11 +46,13 @@ export function open(path: string) {
 
 /** Stands in for the browser's EventSource; the test sends the events. */
 export class FakeEvents extends EventTarget {
+  static CLOSED = 2
   static all: FakeEvents[] = []
   static get last() {
     return FakeEvents.all[FakeEvents.all.length - 1]
   }
   url: string
+  readyState = 1
   close = vi.fn()
   constructor(url: string) {
     super()

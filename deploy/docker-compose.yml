@@ -1,0 +1,71 @@
+# The whole site: Postgres, the API and the pages. Run from the repo root:
+#   docker compose -f deploy/docker-compose.yml --env-file backend/.env up -d --build
+# Only this machine can reach the API (127.0.0.1:8001) and the pages (127.0.0.1:8081); the host's Nginx
+# puts them together. AutoShield runs on the same server and uses 8000 and 8080.
+#
+# On the server, deploy.sh sets APP_IMAGE and WEB_IMAGE to the images built by GitHub Actions. Docker
+# starts everything again after a reboot. The memory limits protect AutoShield: 2 GB for both sites.
+
+name: multi-agent-research
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: 10m, max-file: "3" }
+
+x-api: &api
+  image: ${APP_IMAGE:-multi-agent-research-app:local}
+  env_file: ../backend/.env
+  environment:
+    DATABASE_URL: postgresql+psycopg://research:${POSTGRES_PASSWORD}@db:5432/research
+  mem_limit: 600m
+  read_only: true
+  tmpfs: [/tmp]
+  security_opt: ["no-new-privileges:true"]
+  logging: *logging
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    mem_limit: 300m
+    environment:
+      POSTGRES_USER: research
+      POSTGRES_PASSWORD: # from backend/.env
+      POSTGRES_DB: research
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U research"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    logging: *logging
+
+  # Changes the database and stops. The API only starts if this worked.
+  migrate:
+    <<: *api
+    command: ["python", "-m", "app.migrate"]
+    healthcheck: { disable: true }
+    depends_on:
+      db: { condition: service_healthy }
+
+  app:
+    <<: *api
+    build: ../backend
+    restart: unless-stopped
+    stop_grace_period: 20s # time to mark running questions as stopped
+    depends_on:
+      db: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+    ports: ["127.0.0.1:${APP_PORT:-8001}:8000"]
+
+  web:
+    image: ${WEB_IMAGE:-multi-agent-research-web:local}
+    build: ../frontend
+    restart: unless-stopped
+    mem_limit: 64m
+    security_opt: ["no-new-privileges:true"]
+    ports: ["127.0.0.1:${WEB_PORT:-8081}:8080"]
+    logging: *logging
+
+volumes:
+  db:

@@ -4,12 +4,11 @@ The plan is in [PLAN.md](PLAN.md). To resume: read "Now", then continue at the f
 Tick a box only when its check has passed, then update "Now" and add a line to the log.
 
 ## Now
-- **Phase:** 3 is finished on the branch `phase-3-pages`: the React pages in `frontend/`. The second look
-  from phase 1 is kept as a safety check and gap filler, not as something that "catches wrong findings"
-- **Next step:** merge phase 3, then phase 4, deployment setup
-- **Waiting on the owner:** nothing now. Before phase 5: a Google sign-in client and a contact email for
-  the privacy page (`CONTACT_EMAIL`). Signing in with a real
-  Google account is the one part of phase 2 that isn't tested yet
+- **Phase:** 4 is finished on the branch `phase-4-deployment`. Nothing is on a server or on GitHub yet
+- **Next step:** merge phase 4, then phase 5, go live. The steps are in [DEPLOYMENT.md](DEPLOYMENT.md)
+- **Waiting on the owner, before phase 5:** a public GitHub repo, a DuckDNS name, a Google sign-in client,
+  a contact email for the privacy page (`CONTACT_EMAIL`), separate keys for the server and a monthly
+  spending limit at OpenAI and Anthropic
 
 ## Phases
 ### 0. Project setup and the limits
@@ -56,7 +55,16 @@ Tick a box only when its check has passed, then update "Now" and add a line to t
 - [x] PDF through the browser's print window; privacy and terms pages
 - [x] Tests for the pages, checked by breaking the code on purpose
 - [x] Check: works in a real browser, on a phone size, in dark mode and with the keyboard only
+
 ### 4. Deployment setup
+- [x] Images for the API and the pages, run without root and with memory limits
+- [x] Nginx site with HTTPS, security headers, a request limit and live progress that isn't held back
+- [x] Server setup script that leaves AutoShield's files alone and takes a broken Nginx site out again
+- [x] Deploy script: backup, database change, new version, health check, back to the old one if it fails
+- [x] GitHub Actions: tests, a real deploy and rollback on GitHub's machine, build, deploy
+- [x] Logs as one JSON object a line, with the time, calls and cost of every question
+- [x] Check: deploy and rollback work locally, with real containers
+
 ### 5. Go live
 ### 6. Full eval, hand labels, final README
 - [ ] Skeptic test on new statements, with and without the stricter rule for evidence against (see PLAN.md)
@@ -151,3 +159,17 @@ Tick a box only when its check has passed, then update "Now" and add a line to t
 - Known limit: the answer depends on the years in the plan. With "through July 2026" the agents used
   provisional figures where 82 percent of accidents are filed under "Others"; a new plan for the same
   question used the full year 2025 and found over-speeding in 70.2 percent.
+- 2026-12-28: phase 4 done. Decided here:
+  - Database changes only ever add things, so an older version still works after going back.
+  - The database is changed before the containers are replaced. The first version of the script let Docker
+    do both, and a failing change had already stopped the working site. The deploy test found it.
+  - The deploy key can only run `deploy.sh`, and only for commits on `main`.
+- Found by running the whole site behind the real Nginx settings, both fixed:
+  - While the API restarts, Nginx sends an error page, and a browser then stops reconnecting for good. The
+    page said "Trying again" and never did. It now reconnects by itself (with a test).
+  - The security header blocked the styles of Google's button. Styles written inside the page are allowed
+    now; scripts still aren't.
+- Measured on this computer: 180 MB of memory for the API, 26 MB for the database, 12 MB for the pages;
+  live steps reach the page in about a second.
+- Not tested yet: the ARM images (GitHub builds them), a real certificate, GitHub Actions itself, and
+  signing in with a real Google account. These need phase 5.
