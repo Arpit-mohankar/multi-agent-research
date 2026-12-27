@@ -9,7 +9,7 @@ would change it.
 
 ![How the agents work](docs/agent-flow.png)
 
-**Status:** in development. The agents work in the terminal; there is no website yet. Plan: [docs/PLAN.md](docs/PLAN.md). Progress:
+**Status:** in development. The agents and the API work; there are no web pages yet. Plan: [docs/PLAN.md](docs/PLAN.md). Progress:
 [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Try it
@@ -24,7 +24,15 @@ cp .env.example .env        # fill in the keys
 uv run python -m app.cli "What are the cyber crime trends in India in the last 5 years?"
 ```
 
-Tests need no keys and make no network calls: `uv run pytest -q`
+Or run the API, with its documentation at http://localhost:8000/api/docs:
+
+```bash
+docker compose -f ../docker-compose.dev.yml up -d --wait
+uv run alembic upgrade head
+DEV_LOGIN=true uv run uvicorn app.main:create_app --factory
+```
+
+Tests need the database but no keys, and never call a paid service: `uv run pytest -q`
 
 ## Thanks
 

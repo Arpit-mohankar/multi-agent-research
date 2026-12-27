@@ -19,12 +19,13 @@ from pathlib import Path
 
 from app.agents import Run
 from app.budget import LimitReached, RunBudget
-from app.cli import RUNS_FOLDER, turn_on_tracing
+from app.cli import RUNS_FOLDER
 from app.config import Settings
 from app.graph import research
 from app.models import Models
 from app.search import SearchCache, Tavily
 from app.steps import AuditStep, AuditTrail
+from app.tracing import turn_on_tracing
 from app.types import Finding, Plan
 
 FOLDER = Path(__file__).parent

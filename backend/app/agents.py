@@ -1,6 +1,7 @@
 """One function for each agent. They know nothing about the order of the work; see graph.py."""
 
 import re
+from collections.abc import Collection
 from dataclasses import dataclass, field
 from datetime import date
 from typing import Protocol
@@ -71,7 +72,12 @@ class CannotResearch(Exception):
     """The question can't be researched. The message is for the user."""
 
 
-async def make_plan(run: Run, question: str) -> Plan:
+class ServiceDown(Exception):
+    """Our side failed. The message is for the user."""
+
+
+async def make_plan(run: Run, question: str, earlier: str = "") -> Plan:
+    """`earlier` is the question this one digs deeper into."""
     # Without the year, the search returns older articles and the plan misses the newest figures.
     pages = await run.search(
         "Lead agent", f"{question[:300]} latest official figures {run.today:%Y}"
@@ -84,14 +90,15 @@ async def make_plan(run: Run, question: str) -> Plan:
             instructions=prompts.LEAD,
             text=(
                 f"Today is {run.today:%-d %B %Y}.\n\nQuestion: {question}\n\n"
-                f"<search_results>\n{found}\n</search_results>"
+                + (f"It digs deeper into an earlier question: {earlier}\n\n" if earlier else "")
+                + f"<search_results>\n{found}\n</search_results>"
             ),
             answer_type=prompts.LeadAnswer,
             max_tokens=4000,
         ),
     )
     if answer is None:
-        raise CannotResearch("The AI service is not answering. Please try again later.")
+        raise ServiceDown("The AI service is not answering. Please try again later.")
     if answer.cannot_research or not answer.findings:
         raise CannotResearch(answer.cannot_research or "No plan could be made for this question.")
     plan = Plan(
@@ -255,7 +262,7 @@ def _without_unknown_figures(run: Run, text: str, plan: Plan, evidence: list[Evi
     """Empty if the judge used a figure that is in no quote. References like [3] are not figures."""
     known = [plan.question, *(finding.text for finding in plan.findings)]
     known += [f"{item.quote} {item.published or ''}" for item in evidence]
-    unknown = unknown_numbers(re.sub(r"\[[\d, ]+\]", "", text), known)
+    unknown = unknown_numbers(_without_references(text, range(1, len(evidence) + 1)), known)
     if not unknown:
         return text
     run.trail.add(
@@ -264,6 +271,15 @@ def _without_unknown_figures(run: Run, text: str, plan: Plan, evidence: list[Evi
         removed=[{"sentence": text, "reason": "figure not in the evidence"}],
     )
     return ""
+
+
+def _without_references(text: str, allowed: Collection[int]) -> str:
+    """[3] names a piece of evidence and is not a figure, if that evidence was given."""
+    return re.sub(
+        r"\[(\d+(?:, ?\d+)*)\]",
+        lambda found: "" if all(int(n) in allowed for n in found[1].split(",")) else found[0],
+        text,
+    )
 
 
 def _has_basis(verdict: str, sides: set[bool]) -> bool:
@@ -319,7 +335,7 @@ async def write(
 
 
 async def check_sentences(
-    run: Run, plan: Plan, evidence: list[Evidence], draft: Draft
+    run: Run, plan: Plan, evidence: list[Evidence], draft: Draft, step: Step = Step.CHECK
 ) -> Draft | None:
     """The draft without unsupported sentences. None means the check itself failed."""
     asked_about = [plan.question, *(finding.text for finding in plan.findings)]
@@ -332,7 +348,7 @@ async def check_sentences(
     for sentence in [*draft.answer, *(s for part in draft.details.values() for s in part)]:
         quotes = quotes_of(sentence)
         known = [*asked_about, *(f"{item.quote} {item.published or ''}" for item in quotes)]
-        unknown = unknown_numbers(sentence.text, known)
+        unknown = unknown_numbers(_without_references(sentence.text, sentence.evidence), known)
         if not quotes or len(quotes) < len(sentence.evidence):
             removed.append({"sentence": sentence.text, "reason": "no evidence given"})
         elif unknown:
@@ -353,7 +369,7 @@ async def check_sentences(
             for number, sentence in enumerate(to_check, 1)
         )
         answer = await run.ask(
-            Step.CHECK,
+            step,
             Request(
                 model=run.settings.checker_model,
                 instructions=prompts.CHECKER,

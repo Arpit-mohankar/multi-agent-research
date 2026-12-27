@@ -98,6 +98,16 @@ class FakeModels:
             would_change="Newer official figures.",
         )
 
+    def FollowUpAnswer(self, request):
+        return prompts.FollowUpAnswer(
+            cannot_answer="",
+            enough=True,
+            answer=[Sentence(text="Fraud leads.", evidence=[1])],
+            statement="",
+            search_for="",
+            search_against="",
+        )
+
     def CheckerAnswer(self, request):
         count = request.text.count("\nSentence ")
         return prompts.CheckerAnswer(

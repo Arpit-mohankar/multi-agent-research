@@ -3,7 +3,6 @@
 import argparse
 import asyncio
 import json
-import os
 import signal
 import sys
 from datetime import datetime
@@ -12,7 +11,7 @@ from pathlib import Path
 from langsmith import traceable
 from langsmith.run_trees import get_cached_client
 
-from app.agents import CannotResearch, Run, make_plan
+from app.agents import CannotResearch, Run, ServiceDown, make_plan
 from app.budget import LimitReached, RunBudget, StopReason, TooManyFindings
 from app.config import Settings
 from app.graph import research
@@ -20,6 +19,7 @@ from app.models import Models
 from app.report_text import plan_text, report_text
 from app.search import SearchCache, Tavily
 from app.steps import AuditStep, AuditTrail
+from app.tracing import turn_on_tracing
 from app.types import Plan
 
 RUNS_FOLDER = Path(__file__).parents[1] / "runs"
@@ -28,15 +28,6 @@ CHOICES = "[a]pprove, [e]dit <number>, [s]wap <number> <left-out number>, [c]anc
 
 def show(step: AuditStep) -> None:
     print(f"{step.seconds:6.1f}s  {step.who:17}  {step.text}", flush=True)
-
-
-def turn_on_tracing(settings: Settings) -> None:
-    """LangGraph and LangSmith read these from the environment, not from our settings."""
-    on = settings.langsmith_tracing and bool(settings.langsmith_api_key.get_secret_value())
-    os.environ["LANGSMITH_TRACING"] = str(on).lower()
-    if on:
-        os.environ["LANGSMITH_API_KEY"] = settings.langsmith_api_key.get_secret_value()
-        os.environ["LANGSMITH_PROJECT"] = settings.langsmith_project
 
 
 def ask_for_approval(plan: Plan) -> Plan | None:
@@ -94,7 +85,7 @@ async def main(question: str, approve: bool) -> int:
         run.budget = RunBudget(settings.run, planned)
         loop.add_signal_handler(signal.SIGINT, run.budget.stop, StopReason.CANCELLED)
         report = await research(run, plan)
-    except (CannotResearch, TooManyFindings) as problem:
+    except (CannotResearch, ServiceDown, TooManyFindings) as problem:
         print(f"\n{problem}")
         return 1
     except LimitReached as stop:

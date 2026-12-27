@@ -4,10 +4,12 @@ The plan is in [PLAN.md](PLAN.md). To resume: read "Now", then continue at the f
 Tick a box only when its check has passed, then update "Now" and add a line to the log.
 
 ## Now
-- **Phase:** 2, on the branch `phase-2-api`. Phase 1 is merged; the second look is kept as a safety check
-  and gap filler, not as something that "catches wrong findings"
-- **Next step:** the first unticked box of phase 2
-- **Waiting on the owner:** nothing
+- **Phase:** 3, on the branch `phase-3-pages`. Phase 2 is merged: database, API, approval, Google sign-in,
+  follow-ups, dig deeper, saved steps. The second look from phase 1 is kept as a safety check and gap
+  filler, not as something that "catches wrong findings"
+- **Next step:** the first unticked box of phase 3
+- **Waiting on the owner:** nothing now. Before phase 5: a Google sign-in client. Signing in with a real
+  Google account is the one part of phase 2 that isn't tested yet
 
 ## Phases
 ### 0. Project setup and the limits
@@ -34,12 +36,15 @@ Tick a box only when its check has passed, then update "Now" and add a line to t
 - [x] Checkpoint: the skeptic didn't help enough, so the design was changed and tested again
 
 ### 2. Database, API, approval step, Google sign-in
-- [ ] Feed the site limits from the database
-- [ ] Plans expire after 24 hours; a double click starts one run; a restart marks runs as failed
-- [ ] Decide whether a cancelled plan uses up one of the user's free questions
-- [ ] Follow-ups with their own limits, each tested; dig deeper
-- [ ] Steps saved for the audit page
-- [ ] Check: a run can be planned, approved, cancelled, read back and followed up
+- [x] Tables, first migration, a small local database for development and tests
+- [x] Feed the site limits from the database; two requests at once can't both take the last place
+- [x] Plans expire after 24 hours; a double click starts one run; a restart marks runs as failed
+- [x] Decide whether a cancelled plan uses up one of the user's free questions (yes, see the log)
+- [x] Google sign-in, tested with a stand-in for Google; a developer login that only works on localhost
+- [x] Follow-ups with their own limits, each tested; dig deeper
+- [x] Steps saved for the audit page, and shown live
+- [x] Check: a run can be planned, approved, cancelled, read back and followed up, with real services
+- [ ] Sign in with a real Google account (needs the owner's Google client; before phase 5)
 
 ### 3. React pages
 ### 4. Deployment setup
@@ -104,3 +109,14 @@ Tick a box only when its check has passed, then update "Now" and add a line to t
   statement (Indian astronaut on the space station) went from accepted to undecided in both runs. The test
   has only 24 different statements, so these are hints, not proof.
 - Searches: 4.4 a question in this test, plus 1 for the lead agent. The old design needed at least 6 plus 1.
+- 2026-12-27: phase 2 done. Decided here:
+  - A cancelled, expired or refused question uses up one of the 5, because its search was paid for. Our own
+    failures don't.
+  - One question or follow-up at a time for each user. What is running counts at its full cost limit.
+  - Jobs run inside the API process, so it must stay one process. After a restart they are marked failed.
+  - A follow-up the report covers never searches the web, even if its answer fails the check.
+- 2026-12-27: real runs through the API found what the fake services couldn't, all fixed with tests: the figure
+  check rejected "12-meter" for "twelve-meter", "30 lakh" from "20-30 lakh", "31" from "31st March" and
+  source references such as [3]; a follow-up about the report itself was searched on the web.
+- Real numbers: question 33 s, 6 searches, 9 AI calls, $0.007. Follow-up from the report: 3 s, no search,
+  $0.0003. Follow-up with a small round: 25 s, 2 searches, 7 AI calls, $0.005.

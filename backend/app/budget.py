@@ -33,7 +33,8 @@ class StopReason(StrEnum):
     COST = "cost"
     NO_SEARCH_CREDIT = "no_search_credit"  # no more searching, but the later steps still run
     NO_AI_CREDIT = "no_ai_credit"  # nothing can run any more
-    CANCELLED = "cancelled"  # nothing may run any more
+    CANCELLED = "cancelled"  # by the user: nothing may run any more
+    RESTART = "restart"  # the server is stopping: nothing may run any more
 
 
 class LimitReached(Exception):
