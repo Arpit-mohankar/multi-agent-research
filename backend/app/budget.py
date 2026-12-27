@@ -1,7 +1,7 @@
 """The budget of one question. Every search and AI call goes through it, so no agent can overspend.
 
-Research must leave enough for the judge and the writer, and the judge must leave enough for the
-writer. A question that reaches a limit therefore still ends with an answer.
+Each step must leave enough for the steps after it, so a question that reaches a limit still ends
+with a checked answer.
 """
 
 import asyncio
@@ -17,12 +17,13 @@ from app.config import RunLimits
 
 
 class Step(StrEnum):
-    RESEARCH = "research"  # lead, research, skeptic and extra search
+    RESEARCH = "research"  # lead, research and second look
     JUDGE = "judge"
     WRITE = "write"
+    CHECK = "check"  # does the evidence support each sentence?
 
 
-STEPS_STILL_TO_COME = {Step.RESEARCH: 2, Step.JUDGE: 1, Step.WRITE: 0}
+STEPS_STILL_TO_COME = {Step.RESEARCH: 3, Step.JUDGE: 2, Step.WRITE: 1, Step.CHECK: 0}
 
 
 class StopReason(StrEnum):
@@ -30,7 +31,7 @@ class StopReason(StrEnum):
     AI_CALLS = "ai_calls"
     TIME = "time"
     COST = "cost"
-    NO_SEARCH_CREDIT = "no_search_credit"  # no more searching, but judge and writer still run
+    NO_SEARCH_CREDIT = "no_search_credit"  # no more searching, but the later steps still run
     NO_AI_CREDIT = "no_ai_credit"  # nothing can run any more
     CANCELLED = "cancelled"  # nothing may run any more
 
@@ -51,7 +52,7 @@ class Usage:
 
     searches: int = 0
     ai_calls: int = 0
-    extra_rounds: int = 0
+    second_looks: int = 0
     seconds: float = 0
     cost_usd: Decimal = Decimal(0)
 
@@ -75,7 +76,7 @@ class RunBudget:
         self.cut_short_by: StopReason | None = None  # the first limit reached, shown in the report
         self._searches = used.searches
         self._ai_calls = used.ai_calls
-        self._extra_rounds = used.extra_rounds
+        self._second_looks = used.second_looks
         self._cost_usd = used.cost_usd
         self._clock = clock
         self._started = clock() - used.seconds
@@ -88,10 +89,15 @@ class RunBudget:
         return Usage(
             searches=self._searches,
             ai_calls=self._ai_calls,
-            extra_rounds=self._extra_rounds,
+            second_looks=self._second_looks,
             seconds=self._clock() - self._started,
             cost_usd=self._cost_usd,
         )
+
+    @property
+    def stopped(self) -> bool:
+        """Cancelled or out of AI credit: not even the writer may run."""
+        return self._stopped_by is not None
 
     def check_findings(self, count: int) -> None:
         """Call before showing a plan and again before running it: the user can edit it."""
@@ -130,17 +136,17 @@ class RunBudget:
                 if call.cost_usd is not None:
                     self._cost_usd += call.cost_usd - max_cost_usd
 
-    def start_extra_round(self) -> bool:
-        """True if the unsure judge may have one more search. Counts the round."""
+    def start_second_look(self) -> bool:
+        """True if the first verdicts may be tested with one more search each. Counts it."""
         if self._stopped_by or self.cut_short_by:
             return False
-        if self._extra_rounds >= self.limits.max_extra_rounds:
+        if self._second_looks >= self.limits.max_second_looks:
             return False
         short_of = self._short_of()
         if short_of:
             self.cut_short_by = short_of
             return False
-        self._extra_rounds += 1
+        self._second_looks += 1
         return True
 
     def search_credit_gone(self) -> None:

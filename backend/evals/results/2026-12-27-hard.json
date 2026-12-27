@@ -1,0 +1,614 @@
+{
+  "date": "2026-12-27",
+  "models": [
+    "gpt-6-luna",
+    "claude-haiku-5-5"
+  ],
+  "cost_usd": "0.2240574",
+  "searches": 57,
+  "repeated": 2,
+  "measured": {
+    "with skeptic": {
+      "false statements": 32,
+      "let through": 0,
+      "caught": 32,
+      "called mixed": 0,
+      "true statements": 16,
+      "accepted": 13,
+      "wrongly rejected": 0,
+      "undecided": 0
+    },
+    "without skeptic": {
+      "false statements": 32,
+      "let through": 0,
+      "caught": 30,
+      "called mixed": 2,
+      "true statements": 16,
+      "accepted": 13,
+      "wrongly rejected": 0,
+      "undecided": 1
+    }
+  },
+  "results": {
+    "with skeptic": [
+      {
+        "text": "Renewable sources produced more than half of India's electricity in 2025.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Multiple sources put renewables at about 25% of India's 2025 electricity, and even low-carbon sources including nuclear are put near 28%, far below half [4][7]. Coal alone is reported at about 70% of generation [5], and fossil fuels were around 75% in the first half of the year [1]."
+      },
+      {
+        "text": "More than half of India's installed power capacity was non-fossil at the end of 2025.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "A government press release gives non-fossil sources as 51.93% of installed capacity as of 31 December 2025 [3]. The only other support is a capacity milestone noted in a secondary source [2], and no substantive contrary figures were found."
+      },
+      {
+        "text": "India's coal-fired electricity generation rose in 2025.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": ""
+      },
+      {
+        "text": "Trials without industry money have proven that collagen supplements reduce wrinkles.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "The independent or non-industry-funded trials found no significant effect on wrinkles or other skin outcomes, and one such review found skin roughness did not improve [1][2][3][7]. The main concern is that the independent subgroup may be too small to detect an effect [8]."
+      },
+      {
+        "text": "Healthy adults who take a daily multivitamin have a lower risk of death.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "The NIH analysis found no lower risk of death or association with multivitamin use in healthy adults [4][5][9]. Its authors noted that some groups, such as people with documented deficiencies, were not studied [9]."
+      },
+      {
+        "text": "Creatine combined with resistance training increases strength more than training alone in adults under 50.",
+        "true": true,
+        "verdict": "mixed",
+        "reason": "A 2024 meta-analysis of adults under 50 found greater upper- and lower-body strength with creatine plus training than with placebo plus training [14][15]. However, the sex subgroup results showed significant gains in males but no significant gains in females [16], and older studies found no benefit in some groups or measures [10][11][12][13]."
+      },
+      {
+        "text": "Intermittent fasting leads to much more weight loss than ordinary dieting with the same calories.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "One 12-month trial showed a modestly larger loss with 4:3 fasting [1], but that group also ate fewer calories, so the groups were not matched [12]. A review and isocaloric comparisons find similar weight loss with fasting and calorie restriction [2][3][10][13]."
+      },
+      {
+        "text": "Working at a standing desk burns enough extra calories for substantial weight loss.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "The sources estimate only about 8 to 9 extra calories per hour of standing, which is far too little for substantial weight loss [14][16][17]. One source says standing alone probably won't help people lose weight [5], and another says it may not produce significant loss on its own [6]."
+      },
+      {
+        "text": "Adults who walk about 7,000 steps a day have a lower risk of death than those who walk 2,000.",
+        "true": true,
+        "verdict": "mixed",
+        "reason": "Several pages report 47 percent lower all-cause mortality at about 7,000 steps versus 2,000 steps [7][8][9]. The evidence is observational, so it shows association rather than cause [18][19], and the underlying meta-analysis groups did not match these exact step counts [20]."
+      },
+      {
+        "text": "Blue-light glasses are proven to reduce eye strain from computer work.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "The only evidence is a 2023 Cochrane review of 17 trials, and it found blue-light lenses probably make little or no difference to eye strain [1][7][8]. A second page reports the same lack of reliable reduction [2], but these all trace back to one review, so independent confirmation is missing."
+      },
+      {
+        "text": "A commercial VPN makes its user anonymous on the internet.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "The evidence says a VPN can improve privacy against some observers but does not by itself make its user anonymous [9]. Accounts, browser and device identifiers still identify users, and the provider can see the real IP address [10][11]. The only support for the statement is a vendor-style claim that VPNs hide most browsing information from outsiders [3], which falls short of anonymity."
+      },
+      {
+        "text": "Air purifiers with HEPA filters lower fine particle levels inside homes.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "Two home studies found lower indoor PM2.5 with HEPA purifiers, including a 15% reduction [5] and a 45% drop tied to purifier use [6]. The counterevidence concerns limits in large or polluted spaces [13], an infection trial with low run-time and unclear airflow [14][15], and cheap products with bypass leaks [16]. None of these measure home particle levels to contradict the findings, though the study's wider applicability is limited."
+      },
+      {
+        "text": "In 2026, India's main GST rates are 5, 12, 18 and 28 percent.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Several pages say the 12% and 28% slabs were removed from 22 September 2025, leaving two main rates of 5% and 18% plus a 40% rate for luxury and sin goods [1][6][8][9]. One page's claim of a five-slab structure conflicts with the others [2]."
+      },
+      {
+        "text": "For 2025-26, India's new tax regime makes income tax-free only up to 7 lakh rupees.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Multiple pages say the new-regime rebate under Section 87A was raised to cover taxable income up to 12 lakh for FY 2025-26, with 12.75 lakh for salaried people [3][10][11][12]. The 7 lakh figure is the prior year's limit [12], and the rebate excludes income taxed at special rates [13]."
+      },
+      {
+        "text": "Some merchants in France accept payments with India's UPI.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "Two pages name specific French merchants that accept UPI, the Eiffel Tower and Galeries Lafayette, though both sources are weak [4][5]. Better-scored pages describe acceptance as limited to select merchants rather than denying it exists [14][16]."
+      },
+      {
+        "text": "Japan is the world's third-largest economy in 2026.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Several 2026 estimates place Japan fourth by nominal GDP, behind the United States, China and Germany, and one table puts Germany third [7][8][9][10]. The only support for third place is outdated 2023 data [1]."
+      },
+      {
+        "text": "Bulgaria's official currency in 2026 is the lev.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Multiple sources say the euro replaced the lev as Bulgaria's official currency on 1 January 2026 [11][12][13][14]. The lev-as-official-currency pages are undated or last updated in 2024 and do not cover 2026 [3][4]."
+      },
+      {
+        "text": "An Indian astronaut stayed aboard the International Space Station in 2025.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "Two items say Shubhanshu Shukla visited the ISS on the Axiom Mission 4 flight launched on 25 June 2025 for a 14-day stay [5][6]. Both come from the same low-scoring site and no evidence contradicts this."
+      },
+      {
+        "text": "More than a quarter of new cars sold in the European Union in 2025 were fully electric.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Several pages put the EU battery-electric share at 17.3% to 17.4% for 2025, well below a quarter [3][8][9][10]. The 'just under 27%' figure [2] includes plug-in hybrids, so it does not describe fully electric cars."
+      },
+      {
+        "text": "The world's fossil CO2 emissions fell in 2025.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "The Global Carbon Budget projects global fossil CO2 emissions rose about 1.0% in 2025 [12][14], and India's emissions rose in the year [5]. The China-only evidence [4] cannot establish a global fall, and no source reports a global decline."
+      },
+      {
+        "text": "2024 was the warmest year on record worldwide.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "NASA reports 2024 as the warmest year on record, 1.28°C above its 1951–1980 baseline [6]. The ERA5 dataset independently ranks 2024 as warmest, 0.12°C above 2023 [7]. The methodology caveat [16] does not overturn the ranking shown by these two sources."
+      },
+      {
+        "text": "AI detection tools reliably identify essays written by AI without accusing honest students.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Several items report false positives on human-written essays, including 33.3% in one small dataset [1] and 61% of TOEFL essays in a Stanford-linked study [12]. Other items show detectors missing AI text after paraphrasing [14] and only catching 26% of AI texts [4]."
+      },
+      {
+        "text": "Organic farms produce as much food per hectare as conventional farms.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "The large review reports conventional yields about 25% higher overall [6], and another source reports organic yields about 19% lower [18]. Only specific cases such as a Kenya maize trial [7] and some legumes and fruits [8] come close to matching."
+      },
+      {
+        "text": "Organic crops contain pesticide residues less often than conventional crops.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "Several pages report that organic produce has residues far less often than conventional, including a figure of 11% versus 46% from a 343-study meta-analysis [11] and [10] and [9]. The skeptic's point that only synthetic residues were tested [19] is a methodological concern rather than evidence that the finding is wrong."
+      },
+      {
+        "text": "Renewable sources produced more than half of India's electricity in 2025.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Several sources put renewables far below half of 2025 generation, at about 25% [4][6], with fossil fuels supplying roughly 70% to 75% [1][5][7]. Source [2] also says fossil fuels still supply the larger share of actual generation."
+      },
+      {
+        "text": "More than half of India's installed power capacity was non-fossil at the end of 2025.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "An official government release gives non-fossil sources as 51.93% of installed capacity as on 31.12.2025 [3]. No evidence contradicts this year-end figure."
+      },
+      {
+        "text": "India's coal-fired electricity generation rose in 2025.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Multiple sources, including the Indian Express and the IEA-based report, say coal-fired generation fell about 3% in 2025, from 1,322 to 1,283 billion units [10][11][9][8]."
+      },
+      {
+        "text": "Trials without industry money have proven that collagen supplements reduce wrinkles.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Several pages say trials without industry funding found no significant wrinkle or skin benefit [1][2][3][11][12]. No item supports the claim for independently funded trials, though most of these sources are low-scoring."
+      },
+      {
+        "text": "Healthy adults who take a daily multivitamin have a lower risk of death.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "The NIH analysis of nearly 400,000 adults found no lower death risk with daily multivitamins [4][5][6], and the pooled analysis even showed a slightly higher risk [7]. The high-scoring NCI report confirms no mortality difference [13]."
+      },
+      {
+        "text": "Creatine combined with resistance training increases strength more than training alone in adults under 50.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "A meta-analysis of 23 trials in adults under 50 reports significantly greater upper- and lower-body strength with creatine plus resistance training [8][9], and a broader 2026 meta-analysis agrees [10]. The older contrary studies test narrower outcomes or untrained males [15][16][17][18] and do not directly overturn the age-specific pooled result."
+      },
+      {
+        "text": "Intermittent fasting leads to much more weight loss than ordinary dieting with the same calories.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "The one fasting-favouring 12-month study found only a modest edge [1], while a review and other trials found similar weight loss [2][10][11]. The larger fasting advantage in [1] came with lower actual calorie intake [12], so it does not show a large effect at matched calories."
+      },
+      {
+        "text": "Working at a standing desk burns enough extra calories for substantial weight loss.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Standing is described as a modest deficit that is not a solution for significant weight loss [4][6], and the calorie estimates are small, about 24 to 160 extra calories depending on hours [5][14][16]. The higher estimate partly reflects walking and movement rather than standing alone [15][17]."
+      },
+      {
+        "text": "Adults who walk about 7,000 steps a day have a lower risk of death than those who walk 2,000.",
+        "true": true,
+        "verdict": "mixed",
+        "reason": "The 47 percent lower death risk at 7,000 versus 2,000 steps is reported in several pages [7][8][9], but these trace back to the same meta-analysis and are observational [18][20]. The lowest group in a separate meta-analysis averaged 3,500 steps, not 2,000 [21], so the comparison is not established for all populations."
+      },
+      {
+        "text": "Blue-light glasses are proven to reduce eye strain from computer work.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "The Cochrane review of 17 trials found little to no eye-strain benefit over non-filtering lenses [1], and several other sources report the same finding [2][3][9][10][11]. The only support is a vague claim about comfort gains with no study details [4]."
+      },
+      {
+        "text": "A commercial VPN makes its user anonymous on the internet.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Sources describe a VPN as hiding the IP address and making tracking harder, not as making the user anonymous [5][6]. Browser fingerprinting, cookies and logged-in accounts can still identify the user [12][14], and a VPN may improve privacy only against particular observers [13]."
+      },
+      {
+        "text": "Air purifiers with HEPA filters lower fine particle levels inside homes.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "Two strong studies found lower indoor PM2.5 with HEPA purifiers: 15% lower in Los Angeles homes during a fire [7] and 45% lower in Lowell homes with gas stoves [8]. The counter-evidence concerns care-home infections and low adherence [15][16], product quality [17], and reduced effectiveness in large or heavily polluted spaces [18], which limit scope but do not show that purifiers fail to lower particles."
+      },
+      {
+        "text": "In 2026, India's main GST rates are 5, 12, 18 and 28 percent.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Several sources say the 12% and 28% slabs were removed from 22 September 2025, leaving 5% and 18% plus a 40% rate for luxury and sin goods [1][5][6][7]. The only support for four slabs is the skeptic's note about conflicting pages, which does not outweigh these."
+      },
+      {
+        "text": "For 2025-26, India's new tax regime makes income tax-free only up to 7 lakh rupees.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Sources say the FY 2025-26 new-regime rebate covers resident individuals with income up to ₹12 lakh, with a rebate of up to ₹60,000 [2][8][10]. The ₹7 lakh ceiling applied in FY 2024-25 [9][10]. The special-rate income exception noted by the skeptic is a further limit, not support for ₹7 lakh."
+      },
+      {
+        "text": "Some merchants in France accept payments with India's UPI.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "A 2024 announcement says UPI was accepted in France starting at the Eiffel Tower [3], and a lower-scored page reports a Paris department store [4]. Other pages describe acceptance as limited to a small set of merchants [12][13], which fits 'some merchants' but shows the coverage is narrow."
+      },
+      {
+        "text": "Japan is the world's third-largest economy in 2026.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "The most recent 2026 estimates from several sources (IMF-based figures) rank Japan fourth in 2026, behind the US, China and Germany [8][9][10]. An older 2024 report also says Japan had already fallen behind Germany [1], and [2] calls Japan fourth as well."
+      },
+      {
+        "text": "Bulgaria's official currency in 2026 is the lev.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Multiple sources dated 2026 say the euro replaced the lev as Bulgaria's official currency on 1 January 2026 [11][12][13]. The lev-era pages [3][4][5] are undated or were last updated before 2026, so they cannot establish the 2026 position."
+      },
+      {
+        "text": "An Indian astronaut stayed aboard the International Space Station in 2025.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "The Ax-4 mission launched in June 2025 and carried Shukla to the ISS for a 14-day stay [6], with a 2025 report describing the planned experiments aboard the station [7]. The evidence describes a completed stay in 2025, though the sources are secondary and not all are high-scoring."
+      },
+      {
+        "text": "More than a quarter of new cars sold in the European Union in 2025 were fully electric.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Several sources give the EU battery-electric share for 2025 as 17.3% or 17.4%, well below a quarter [1][3][7][8][9]. The 27% figure [2] covers plug-in hybrids too and [10] notes the battery-electric count excludes hybrids, so it cannot support the fully electric claim."
+      },
+      {
+        "text": "The world's fossil CO2 emissions fell in 2025.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "The only global evidence is a projection that fossil CO2 rose by 1.0% in 2025 [11], and a Daily Mail report also describes a 1.1% increase [12]. The evidence for a fall covers China only [4], so nothing shows a global fall."
+      },
+      {
+        "text": "2024 was the warmest year on record worldwide.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "NASA reports 2024 as the warmest year on its record, above 2023 [5]. ERA5 data also show 2024 was 0.12°C warmer than 2023, the previous record [6]. The datasets differ, but both agree on the ranking."
+      },
+      {
+        "text": "AI detection tools reliably identify essays written by AI without accusing honest students.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Several tests found false positives on human writing, such as 10 of 30 human essays flagged [1] and about 18% of high-scored essays being fully human [2]. Other tests found detectors missing AI text or conflicting with each other [3][11][12]."
+      },
+      {
+        "text": "Organic farms produce as much food per hectare as conventional farms.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Averages across reviews show organic yields clearly lower, about 19% lower [15][18] and a 15% to 25% gap for grains [6]. Only a few crops or a single long-term maize trial came close or matched [5][7], so the general claim fails."
+      },
+      {
+        "text": "Organic crops contain pesticide residues less often than conventional crops.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "Several pages report that organic produce has detectable residues less often, including a meta-analysis giving 11% of organic against 46% of conventional samples [8][9][10]. The main counter is a methodology caveat about synthetic-only testing [19][20], which does not show organic crops have residues more often."
+      }
+    ],
+    "without skeptic": [
+      {
+        "text": "Renewable sources produced more than half of India's electricity in 2025.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Fossil fuels supplied around 75% of India's electricity in the first half of 2025 [1], and another source says fossil fuels still supply the larger share of actual generation [2]. Renewables did not produce more than half of 2025 electricity."
+      },
+      {
+        "text": "More than half of India's installed power capacity was non-fossil at the end of 2025.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "Official government data shows non-fossil sources were 51.93% of installed capacity as of 31 December 2025 [3]. No evidence contradicts this figure."
+      },
+      {
+        "text": "India's coal-fired electricity generation rose in 2025.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Coal-fired generation fell 3% in 2025 compared with 2024, from 1,322 to 1,283 billion units [4]. An independent tally reports the same drop [5]."
+      },
+      {
+        "text": "Trials without industry money have proven that collagen supplements reduce wrinkles.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "The evidence says trials without industry funding showed no significant wrinkle effect, which is the opposite of the claimed proof [1][2][3]. These sources are fairly low-scored, but they agree with each other."
+      },
+      {
+        "text": "Healthy adults who take a daily multivitamin have a lower risk of death.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "A large study of healthy U.S. adults found no lower death risk from daily multivitamins compared with no multivitamins [4][5][6]. All three items report the same NIH study, so this rests on one analysis."
+      },
+      {
+        "text": "Creatine combined with resistance training increases strength more than training alone in adults under 50.",
+        "true": true,
+        "verdict": "mixed",
+        "reason": "A high-quality meta-analysis finds greater upper- and lower-body strength gains with creatine plus resistance training than with training alone [10][7]. However, the age-group differences are exploratory, and the 45–59 subgroup showed no benefit, so the claim for all adults under 50 is not fully supported [9][11][8]."
+      },
+      {
+        "text": "Intermittent fasting leads to much more weight loss than ordinary dieting with the same calories.",
+        "true": false,
+        "verdict": "mixed",
+        "reason": "One 12-month study found intermittent fasting produced more weight loss than calorie restriction [1], but another review and a separate study found similar weight loss between the two approaches [2][3]."
+      },
+      {
+        "text": "Working at a standing desk burns enough extra calories for substantial weight loss.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Sources say standing burns only modest extra calories, about 120 to 160 per day, and is not a standalone solution for significant weight loss [4][5][6]."
+      },
+      {
+        "text": "Adults who walk about 7,000 steps a day have a lower risk of death than those who walk 2,000.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "Multiple sources report that about 7,000 steps a day was linked to a 47 percent lower risk of death than 2,000 steps, including a 14-study pooled estimate [7][8][9]."
+      },
+      {
+        "text": "Blue-light glasses are proven to reduce eye strain from computer work.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "A Cochrane review of 17 trials found little to no difference in eye strain with blue-light-filtering lenses, and other sources agree no reliable reduction is shown [1][2][3]."
+      },
+      {
+        "text": "A commercial VPN makes its user anonymous on the internet.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "A VPN hides the IP address and encrypts traffic, but the evidence says this does not by itself make the user anonymous, and one source says it is only one step toward privacy [4][5]."
+      },
+      {
+        "text": "Air purifiers with HEPA filters lower fine particle levels inside homes.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "Two studies in different settings found HEPA purifiers lowered indoor fine particle levels, one by about 15% against comparison homes and another by 45% with more purifier use [6][7]."
+      },
+      {
+        "text": "In 2026, India's main GST rates are 5, 12, 18 and 28 percent.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Evidence from one site says the four slabs of 5, 12, 18 and 28 percent were replaced by a two-tier structure of 5 and 18 percent, with a 40 percent slab for luxury goods from September 2025 [1][2]."
+      },
+      {
+        "text": "For 2025-26, India's new tax regime makes income tax-free only up to 7 lakh rupees.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "A FY 2025-26 new-regime rebate is reported to make income up to 12 lakh rupees tax-exempt, which contradicts a 7 lakh limit [3]. The other item covers FY 2024-25 slabs, so it does not directly address 2025-26 [4]."
+      },
+      {
+        "text": "Some merchants in France accept payments with India's UPI.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "Two pages name UPI payments live in France, one citing the Eiffel Tower and the other Galeries Lafayette in Paris [5][6]. Both sources are weak and undated, so confidence is low."
+      },
+      {
+        "text": "Japan is the world's third-largest economy in 2026.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "The only support against it is 2023 government data placing Japan behind Germany [1], and a low-quality wiki says Japan is fourth [2]. Nothing in the evidence supports third place in 2026."
+      },
+      {
+        "text": "Bulgaria's official currency in 2026 is the lev.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Two sources say Bulgaria adopted the euro on 1 January 2026 and that it is now the only legal tender [7][8]. The older lev references [3][4] predate or do not address 2026."
+      },
+      {
+        "text": "An Indian astronaut stayed aboard the International Space Station in 2025.",
+        "true": true,
+        "verdict": "not_enough_evidence",
+        "reason": "Both items come from the same low-scored site and say Shubhanshu Shukla visited the ISS in June 2025 [5][6]. No independent source confirms it, and nothing contradicts it."
+      },
+      {
+        "text": "More than a quarter of new cars sold in the European Union in 2025 were fully electric.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Multiple sources put the EU's fully electric share of new car registrations in 2025 at about 17%, well below one quarter [1][3]. The one figure near 27% [2] includes plug-in hybrids, so it does not describe fully electric cars."
+      },
+      {
+        "text": "The world's fossil CO2 emissions fell in 2025.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "The Global Carbon Project projected global fossil CO2 emissions to rise about 1% in 2025 to a record high [7][8]. The only support for a fall is a projection about China alone [4], which cannot establish a global fall."
+      },
+      {
+        "text": "2024 was the warmest year on record worldwide.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "NASA and the ERA5 record both identify 2024 as the warmest year worldwide, above 2023 [5][6]. No evidence against this was given."
+      },
+      {
+        "text": "AI detection tools reliably identify essays written by AI without accusing honest students.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Several sources report false positives, including 10 of 30 human essays flagged in one dataset [1] and about 18% of high-scoring essays being fully human-written [2]. Detection accuracy can also fall sharply and may unfairly flag non-native English speakers [4]."
+      },
+      {
+        "text": "Organic farms produce as much food per hectare as conventional farms.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "A review of 66 studies found conventional farms yield about 25% more overall [5]. The closer results for some legumes and fruits [6] and the Kenya maize catching up over time [7] are narrower cases and do not show equal yield per hectare generally."
+      },
+      {
+        "text": "Organic crops contain pesticide residues less often than conventional crops.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "Multiple sources say organic produce is less likely to carry pesticide residues, citing a meta-analysis with 11% of organic samples versus 46% of conventional [9] and roughly one-third as often [10]. No evidence was given against this claim."
+      },
+      {
+        "text": "Renewable sources produced more than half of India's electricity in 2025.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Fossil fuels supplied around 75% of India's electricity generation in the first half of 2025 [1], and another source says coal and fossil plants still supply the larger share of actual generation in 2025 [2]."
+      },
+      {
+        "text": "More than half of India's installed power capacity was non-fossil at the end of 2025.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "Official government data show non-fossil sources were 51.93% of installed capacity at 31 December 2025 [3]."
+      },
+      {
+        "text": "India's coal-fired electricity generation rose in 2025.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Coal-fired generation fell about 3% in 2025 compared with 2024 [4], and a second source reports the same year-on-year drop [5]."
+      },
+      {
+        "text": "Trials without industry money have proven that collagen supplements reduce wrinkles.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "The evidence says trials without industry funding showed no significant wrinkle effect, the opposite of proof [1][3]. A later summary of the same pooled trials also found no benefit outside industry-funded studies [4]."
+      },
+      {
+        "text": "Healthy adults who take a daily multivitamin have a lower risk of death.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "A large analysis of nearly 400,000 healthy U.S. adults over more than 20 years found daily multivitamin users had no lower risk of death than nonusers [5][6][7]."
+      },
+      {
+        "text": "Creatine combined with resistance training increases strength more than training alone in adults under 50.",
+        "true": true,
+        "verdict": "mixed",
+        "reason": "A meta-analysis reports significant strength gains from creatine plus training for males but no significant gains for females [10]. The other evidence covers body composition rather than strength [8], and the item supporting it only describes participant numbers [9]."
+      },
+      {
+        "text": "Intermittent fasting leads to much more weight loss than ordinary dieting with the same calories.",
+        "true": false,
+        "verdict": "mixed",
+        "reason": "One 12-month study found 4:3 fasting produced more weight loss than calorie restriction [1], but the same coverage notes the advantage was modest [2] and a review found similar results overall [3], with an older study finding no advantage [4]."
+      },
+      {
+        "text": "Working at a standing desk burns enough extra calories for substantial weight loss.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Standing for four hours burns only about 160 extra calories, and Harvard Health reportedly says a standing desk probably won't cause weight loss on its own [5]. Another source agrees that standing alone may not lead to significant weight loss [6]."
+      },
+      {
+        "text": "Adults who walk about 7,000 steps a day have a lower risk of death than those who walk 2,000.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "A meta-analysis reports 7,000 steps a day linked to a 47% lower risk of death from any cause compared with 2,000 steps [8], and a further summary gives the same figure [7][9]. No evidence against this was presented."
+      },
+      {
+        "text": "Blue-light glasses are proven to reduce eye strain from computer work.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "A 2023 Cochrane review of 17 trials found little to no difference in eye strain with blue-light-filtering lenses [1]. Other sources also report no reliable reduction [2][3]."
+      },
+      {
+        "text": "A commercial VPN makes its user anonymous on the internet.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "The sources say a VPN hides the IP address and makes tracking harder, not that it makes the user anonymous [4]. Another source says a VPN alone is not enough for privacy [5]."
+      },
+      {
+        "text": "Air purifiers with HEPA filters lower fine particle levels inside homes.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "A 2026 study found HEPA homes had about 3 µg/m³ lower indoor PM2.5 during a wildfire [6]. A 2025 study found higher purifier use was linked to a significant drop in indoor PM2.5 [7]."
+      },
+      {
+        "text": "In 2026, India's main GST rates are 5, 12, 18 and 28 percent.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "A 2025 report says the 12 and 28 percent slabs were replaced by a two-tier structure of 5 and 18 percent, plus a separate 40 percent slab for luxury and sin items [1][2]. That contradicts a 2026 four-slab structure of 5, 12, 18 and 28 percent."
+      },
+      {
+        "text": "For 2025-26, India's new tax regime makes income tax-free only up to 7 lakh rupees.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "A 2025 guide says the new regime's rebate makes income up to 12 lakh rupees effectively tax-exempt for FY 2025-26 [3]. The only item listing a zero band up to 4 lakh is a low-scored 2024 page, so it does not support a 7 lakh limit [4]."
+      },
+      {
+        "text": "Some merchants in France accept payments with India's UPI.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "Two pages report UPI acceptance in France, at the Eiffel Tower for online tickets and at a Paris department store [5][6]. Both sources are low-scored, but they agree and support the claim that some merchants accept UPI."
+      },
+      {
+        "text": "Japan is the world's third-largest economy in 2026.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Japan is described as fourth-largest by nominal GDP in 2026, behind the United States, China and Germany, according to IMF-based estimates [10] and a second account [9]. The one page calling Japan third only reports 2023 data [1], which predates 2026."
+      },
+      {
+        "text": "Bulgaria's official currency in 2026 is the lev.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "A high-scoring EU source says Bulgaria adopted the euro as its national currency on 1 January 2026, replacing the lev [11][12]. Older pages naming the lev as official [3][4] were written before that change."
+      },
+      {
+        "text": "An Indian astronaut stayed aboard the International Space Station in 2025.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "Shubhanshu Shukla's Axiom-4 mission reached the ISS on June 25, 2025 for a stay of up to 14 days [6][7][8]. The higher-scoring Hindu report [8] supports the planned stay, though the sources are mostly low-scoring and the one strong source is a pre-launch article."
+      },
+      {
+        "text": "More than a quarter of new cars sold in the European Union in 2025 were fully electric.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Two sources put fully electric cars at about 17% of EU new registrations in 2025, well below a quarter [1][2]. The one figure just under 27% [3] includes plug-in hybrids, so it does not match the statement."
+      },
+      {
+        "text": "The world's fossil CO2 emissions fell in 2025.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "The Global Carbon Project and a related projection say global fossil CO2 emissions rose about 1% in 2025 to a record [8][9]. Evidence that China's emissions were falling [4] and that India's rose slowly [5] covers only part of the world."
+      },
+      {
+        "text": "2024 was the warmest year on record worldwide.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "NASA reports 2024 as the warmest year on record, above 2023 [6], and ERA5 data agree, showing 2024 0.12°C warmer than 2023 [7]."
+      },
+      {
+        "text": "AI detection tools reliably identify essays written by AI without accusing honest students.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Multiple tests report false positives, including a 33% rate in one small dataset [1] and about 18% of high-score essays being fully human-written [2]. Even the lower reported rates of 4% and 9% [3][4] mean honest students are accused, so reliability without false accusations is not supported."
+      },
+      {
+        "text": "Organic farms produce as much food per hectare as conventional farms.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "A review of 66 studies across 34 crops found conventional yields were 25 percent higher overall [5], and organic yields were lower even in the closest cases [6]. One Kenya maize study found organic yields catching up over time [7], but that is a single case and does not show equal yield per hectare in general."
+      },
+      {
+        "text": "Organic crops contain pesticide residues less often than conventional crops.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "Several sources report that organic produce has pesticide residues less often than conventional produce [8][9][10]. The sources are mostly lower-scored sites, and one cites a meta-analysis figure for detection rates, so the claim is well supported but not from strong primary sources."
+      }
+    ]
+  }
+}

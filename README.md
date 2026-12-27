@@ -3,25 +3,28 @@
 A research agent that argues with itself before it answers.
 
 Ask a question. It suggests 2-3 answers or findings to test and shows you the plan. After you approve,
-one group of agents looks for evidence for each one, another looks for proof that it is wrong, and a
-judge weighs both sides. You get an answer with a confidence level, the evidence on both sides, and what
+agents look for evidence for each one and a judge gives a first verdict. What it is about to accept gets a
+second look: a skeptic searches for proof that it is wrong, and the judge decides again. You get an answer with a confidence level, the evidence on both sides, and what
 would change it.
 
 ![How the agents work](docs/agent-flow.png)
 
-**Status:** in development. So far there are the project setup and the limits that keep a question from
-using too much time or money. Plan: [docs/PLAN.md](docs/PLAN.md). Progress:
+**Status:** in development. The agents work in the terminal; there is no website yet. Plan: [docs/PLAN.md](docs/PLAN.md). Progress:
 [docs/PROGRESS.md](docs/PROGRESS.md).
 
-## Run the tests
+## Try it
 
-Needs [uv](https://docs.astral.sh/uv/). No API keys and no network calls.
+Needs [uv](https://docs.astral.sh/uv/) and API keys for OpenAI, Anthropic and Tavily. A question costs about
+one cent and stops at five.
 
 ```bash
 cd backend
 uv sync
-uv run pytest -q
+cp .env.example .env        # fill in the keys
+uv run python -m app.cli "What are the cyber crime trends in India in the last 5 years?"
 ```
+
+Tests need no keys and make no network calls: `uv run pytest -q`
 
 ## Thanks
 

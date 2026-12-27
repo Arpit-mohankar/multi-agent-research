@@ -4,8 +4,8 @@
 
 ## What it is
 A research agent that argues with itself. It turns a question into 2-3 answers or findings, looks for
-evidence for **and** against each one, and says which hold up and how sure it is. It works for choices
-("Should I...") and open questions ("What are the trends...").
+evidence for each one, tries to prove wrong what it is about to accept, and says which hold up and how
+sure it is. It works for choices ("Should I...") and open questions ("What are the trends...").
 
 ## How it works
 ![How the agents work](agent-flow.png)
@@ -15,9 +15,8 @@ evidence for **and** against each one, and says which hold up and how sure it is
 | Lead agent | One quick search, then 2-3 findings to test, search words for both sides, and the topics it left out | OpenAI |
 | Your approval | Edit, swap in a left-out topic, approve or cancel | none |
 | Research agents | One per finding, at the same time: best evidence for it | OpenAI |
-| Skeptic agents | One per finding, at the same time: best evidence against it | OpenAI |
-| Judge | Strong, mixed, weak or unsure, with the reason | Claude, so OpenAI doesn't mark its own work |
-| Extra search | Once at most, only for what the judge is missing | OpenAI |
+| Judge | Holds up, mixed, does not hold up or not enough evidence, with the reason and a conclusion | Claude, so OpenAI doesn't mark its own work |
+| Second look, once at most | A **skeptic** searches against each finding the judge is about to accept; an **extra search** fills the gap where the judge couldn't decide. Then the judge decides again | OpenAI, then Claude |
 | Writer | Answer, confidence, both sides, what would change it, topics not covered | OpenAI |
 | Sentence check | Removes every sentence its evidence doesn't support | Claude |
 
@@ -34,11 +33,11 @@ and speed.
 | Limit | One question | Normal use | Follow-up |
 |---|---|---|---|
 | Findings | 3 | 2-3 | 1 |
-| Web searches | 10 | 7 | 2 |
-| AI calls, retries included | 25 | 10-12 | 10 |
-| Extra rounds | 1 | 0-1 | 0 |
-| Time, not counting the wait for approval | 3 minutes | to measure | 1 minute |
-| AI cost | $0.05 | 1-2 cents expected, to measure | $0.02 |
+| Web searches, retries included | 7 | 3-7 | 2 |
+| AI calls, retries included | 25 | 6-11 | 10 |
+| Second looks | 1 | 0-1 | 0 |
+| Time, not counting the wait for approval | 3 minutes | 33-45 seconds | 1 minute |
+| AI cost | $0.05 | about 1 cent | $0.02 |
 
 - Code enforces these, and each gets a test proving the run stops. Enough budget is always kept for the
   judge, the writer and the sentence check. A report cut short says "Stopped at the limit, evidence is
@@ -47,9 +46,9 @@ and speed.
 - For the whole site: 5 questions per user, 10 questions an hour, and AI spending of at most $1 a day.
 - An unapproved plan expires after 24 hours. A double click starts one run. A run cut off by a restart is
   marked failed and never restarts by itself. If API credit runs out, the run stops at once.
-- **Tavily:** 1,000 free credits a month; a basic search costs 1, so 100-140 questions a month. We use
-  basic search only. Keep Tavily's pay-as-you-go **off**: at $0.008 a search, 10 searches would cost
-  $0.08, more than the AI.
+- **Tavily:** 1,000 free credits a month; a basic search costs 1, so at least 140 questions a month. We use
+  basic search only. Keep Tavily's pay-as-you-go **off**: at $0.008 a search, 7 searches would cost
+  about $0.06, more than the AI.
 
 ## Digging deeper
 - **Question about a report** (5 per report): answered from the saved evidence if possible. If not, one
@@ -85,6 +84,15 @@ and speed.
 
 **Checkpoint after phase 1:** the small eval runs the same questions with and without the skeptic. If the
 skeptic doesn't catch more wrong findings, the agents are fixed before any page is built.
+
+**Skeptic test in phase 6:** the small evals showed no gain from the skeptic and a little harm: news of a
+delay made the judge doubt a true statement. So:
+1. Write new statements, and take findings the lead agent wrote for real questions, labelled by the owner.
+2. Fix the rule for success, then compare the skeptic as it is with one general rule added for the skeptic
+   and the judge: evidence against must show the statement is wrong; news from before the event or general
+   criticism is not enough.
+3. If the skeptic still catches nothing, remove it, keep the extra search and describe the project
+   differently.
 
 **Closed to new features after this list.** Later, if ever: reusing old research with pgvector, admin
 pages, reading PDFs, smarter detection of copied news stories.

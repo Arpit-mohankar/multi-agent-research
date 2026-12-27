@@ -1,4 +1,4 @@
-"""Each limit of one question really stops it, and the judge and writer can still finish."""
+"""Each limit of one question really stops it, and the later steps can still finish."""
 
 import asyncio
 from decimal import Decimal
@@ -10,6 +10,7 @@ from app.config import RunLimits
 
 CENT = Decimal("0.01")
 SMALL = Decimal("0.0001")
+SECONDS = [(Step.RESEARCH, 120), (Step.JUDGE, 140), (Step.WRITE, 160), (Step.CHECK, 180)]
 
 
 class Clock:
@@ -51,19 +52,19 @@ def test_findings(budget):
 
 
 async def test_searches(budget):
-    for _ in range(10):
+    for _ in range(7):
         async with budget.search():
             pass
     with pytest.raises(LimitReached) as stop:
         async with budget.search():
-            pytest.fail("the 11th search ran")
+            pytest.fail("the 8th search ran")
     assert stop.value.reason == StopReason.SEARCHES
     assert budget.cut_short_by == StopReason.SEARCHES
-    assert budget.usage.searches == 10
+    assert budget.usage.searches == 7
 
 
 async def test_failed_searches_count_too(budget):
-    for _ in range(10):
+    for _ in range(7):
         with pytest.raises(OSError):
             async with budget.search():
                 raise OSError
@@ -72,18 +73,20 @@ async def test_failed_searches_count_too(budget):
             pass
 
 
-async def test_ai_calls_leave_enough_for_judge_and_writer(budget):
-    assert await calls_until_refused(budget, Step.RESEARCH) == 19
+async def test_ai_calls_leave_enough_for_the_later_steps(budget):
+    assert await calls_until_refused(budget, Step.RESEARCH) == 16
     assert await calls_until_refused(budget, Step.JUDGE) == 3
     assert await calls_until_refused(budget, Step.WRITE) == 3
+    assert await calls_until_refused(budget, Step.CHECK) == 3
     assert budget.usage.ai_calls == 25
     assert budget.cut_short_by == StopReason.AI_CALLS
 
 
-async def test_cost_leaves_enough_for_judge_and_writer(budget):
-    assert await calls_until_refused(budget, Step.RESEARCH, CENT) == 3
+async def test_cost_leaves_enough_for_the_later_steps(budget):
+    assert await calls_until_refused(budget, Step.RESEARCH, CENT) == 2
     assert await calls_until_refused(budget, Step.JUDGE, CENT) == 1
     assert await calls_until_refused(budget, Step.WRITE, CENT) == 1
+    assert await calls_until_refused(budget, Step.CHECK, CENT) == 1
     assert budget.usage.cost_usd == Decimal("0.05")
     assert budget.cut_short_by == StopReason.COST
 
@@ -98,8 +101,8 @@ async def test_agents_at_the_same_time_cannot_overspend_together(budget):
             return False
         return True
 
-    assert sum(await asyncio.gather(*(agent() for _ in range(10)))) == 3
-    assert budget.usage.cost_usd == Decimal("0.03")
+    assert sum(await asyncio.gather(*(agent() for _ in range(10)))) == 2
+    assert budget.usage.cost_usd == Decimal("0.02")
 
 
 async def test_real_cost_replaces_the_estimate(budget):
@@ -116,8 +119,8 @@ async def test_unknown_cost_is_charged_in_full(budget):
     assert budget.usage.cost_usd == CENT
 
 
-async def test_time_leaves_enough_for_judge_and_writer(budget, clock):
-    for step, seconds in [(Step.RESEARCH, 120), (Step.JUDGE, 150), (Step.WRITE, 180)]:
+async def test_time_leaves_enough_for_the_later_steps(budget, clock):
+    for step, seconds in SECONDS:
         clock.now = 1000 + seconds - 1
         await call(budget, step)
         clock.now = 1000 + seconds
@@ -144,28 +147,29 @@ async def test_a_timeout_of_the_service_is_not_our_limit(budget):
     assert budget.cut_short_by is None
 
 
-async def test_only_one_extra_round(budget):
-    assert budget.start_extra_round()
-    assert not budget.start_extra_round()
-    assert budget.usage.extra_rounds == 1
+async def test_only_one_second_look(budget):
+    assert budget.start_second_look()
+    assert not budget.start_second_look()
+    assert budget.usage.second_looks == 1
     assert budget.cut_short_by is None
 
 
 @pytest.mark.parametrize(
     ("used", "reason"),
     [
-        (Usage(searches=10), StopReason.SEARCHES),
-        (Usage(ai_calls=19), StopReason.AI_CALLS),
-        (Usage(cost_usd=Decimal("0.03")), StopReason.COST),
+        (Usage(searches=7), StopReason.SEARCHES),
+        (Usage(ai_calls=16), StopReason.AI_CALLS),
+        (Usage(cost_usd=Decimal("0.029")), StopReason.COST),
         (Usage(seconds=120), StopReason.TIME),
     ],
 )
-async def test_no_extra_round_without_budget_for_it(clock, used, reason):
+async def test_no_second_look_without_budget_for_it(clock, used, reason):
     budget = RunBudget(RunLimits(), used, clock)
-    assert not budget.start_extra_round()
+    assert not budget.start_second_look()
     assert budget.cut_short_by == reason
     await call(budget, Step.JUDGE)
     await call(budget, Step.WRITE)
+    await call(budget, Step.CHECK)
 
 
 async def test_waiting_for_approval_costs_no_time_but_keeps_the_count(budget, clock):
@@ -199,17 +203,18 @@ async def test_cancel_ends_waiting_calls_at_once_and_blocks_new_ones(budget):
     with pytest.raises(LimitReached):
         async with budget.search():
             pass
-    assert not budget.start_extra_round()
+    assert not budget.start_second_look()
     assert budget.usage.ai_calls == 3
 
 
-async def test_without_search_credit_the_judge_and_writer_still_run(budget):
+async def test_without_search_credit_the_later_steps_still_run(budget):
     budget.search_credit_gone()
     with pytest.raises(LimitReached) as stop:
         async with budget.search():
             pass
     assert stop.value.reason == StopReason.NO_SEARCH_CREDIT
-    assert not budget.start_extra_round()
+    assert not budget.start_second_look()
     await call(budget, Step.JUDGE)
     await call(budget, Step.WRITE)
+    await call(budget, Step.CHECK)
     assert budget.cut_short_by == StopReason.NO_SEARCH_CREDIT
