@@ -4,9 +4,9 @@ The plan is in [PLAN.md](PLAN.md). To resume: read "Now", then continue at the f
 Tick a box only when its check has passed, then update "Now" and add a line to the log.
 
 ## Now
-- **Phase:** 1, on the branch `phase-1-agents`, at the checkpoint. The skeptic failed its test, so it
-  and the extra round are now one "second look" (approved by the owner)
-- **Next step:** run the harder test twice on it and compare with the rule at the end of the log
+- **Phase:** 2, on the branch `phase-2-api`. Phase 1 is merged; the second look is kept as a safety check
+  and gap filler, not as something that "catches wrong findings"
+- **Next step:** the first unticked box of phase 2
 - **Waiting on the owner:** nothing
 
 ## Phases
@@ -31,7 +31,7 @@ Tick a box only when its check has passed, then update "Now" and add a line to t
 - [x] Small eval written: 24 statements with known answers, 16 of them false
 - [x] Small eval run with and without the skeptic
 - [x] Skeptic and extra round replaced by one second look
-- [ ] Checkpoint: show that the skeptic helps, or change the design
+- [x] Checkpoint: the skeptic didn't help enough, so the design was changed and tested again
 
 ### 2. Database, API, approval step, Google sign-in
 - [ ] Feed the site limits from the database
@@ -45,6 +45,7 @@ Tick a box only when its check has passed, then update "Now" and add a line to t
 ### 4. Deployment setup
 ### 5. Go live
 ### 6. Full eval, hand labels, final README
+- [ ] Skeptic test on new statements, with and without the stricter rule for evidence against (see PLAN.md)
 
 ## Log
 - 2026-12-27: plan approved; repo named `multi-agent-research`.
@@ -86,3 +87,20 @@ Tick a box only when its check has passed, then update "Now" and add a line to t
   the 16 and rejects none. The second look may be described as "catches wrong findings" only if it lets
   through at least 3 fewer than the first verdicts did. If it only passes the first part, it is kept as a
   cheap safety check and described as that.
+- 2026-12-27: harder test run twice on the second look: $0.107, 7 new searches (the rest were saved results).
+
+  | 32 false and 16 true judgements | First verdicts | After the second look |
+  |---|---|---|
+  | False, let through | 0 | 0 |
+  | False, clearly caught | 25 | 31 |
+  | True, accepted | 14 | 13 |
+  | True, rejected | 0 | 0 |
+  | Undecided | 8 | 2 |
+
+  **First part of the rule met, with nothing to spare (13 of 16): the design is kept. Second part not met:
+  don't write that the second look catches wrong findings.** The first verdicts let none through either.
+- What the second look did, seen afterwards and not part of the rule: the extra search settled all 8
+  undecided verdicts, 7 of them correctly. The skeptic changed 2 verdicts, both for the worse: the same true
+  statement (Indian astronaut on the space station) went from accepted to undecided in both runs. The test
+  has only 24 different statements, so these are hints, not proof.
+- Searches: 4.4 a question in this test, plus 1 for the lead agent. The old design needed at least 6 plus 1.

@@ -85,6 +85,15 @@ and speed.
 **Checkpoint after phase 1:** the small eval runs the same questions with and without the skeptic. If the
 skeptic doesn't catch more wrong findings, the agents are fixed before any page is built.
 
+**Skeptic test in phase 6:** the small evals showed no gain from the skeptic and a little harm: news of a
+delay made the judge doubt a true statement. So:
+1. Write new statements, and take findings the lead agent wrote for real questions, labelled by the owner.
+2. Fix the rule for success, then compare the skeptic as it is with one general rule added for the skeptic
+   and the judge: evidence against must show the statement is wrong; news from before the event or general
+   criticism is not enough.
+3. If the skeptic still catches nothing, remove it, keep the extra search and describe the project
+   differently.
+
 **Closed to new features after this list.** Later, if ever: reusing old research with pgvector, admin
 pages, reading PDFs, smarter detection of copied news stories.
 
