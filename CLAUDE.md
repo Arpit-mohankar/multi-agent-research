@@ -5,7 +5,10 @@ A research agent that argues with itself. Read `docs/PROGRESS.md` first, then `d
 ## Commands (in `backend/`)
 ```bash
 uv sync
+docker compose -f ../docker-compose.dev.yml up -d --wait   # the database, also for the tests
+uv run alembic upgrade head
 uv run pytest -q
+DEV_LOGIN=true uv run uvicorn app.main:create_app --factory --reload   # http://localhost:8000/api/docs
 uv run ruff check . && uv run ruff format .
 uv run python -m app.cli "question"   # a real run, about 1 cent
 uv run python -m evals.second_look hard   # shows the cost; --run runs it, ask the owner first
@@ -26,6 +29,14 @@ uv run python -m evals.second_look hard   # shows the cost; --run runs it, ask t
 - `graph.py` the order of the work, `agents.py` one function per agent, `prompts.py` their instructions
 - `quotes.py` and `sources.py` checks done by code, `steps.py` the audit trail
 - `models.py` and `search.py` the connections, with prices and what each error means
+
+- `api.py` the addresses, `questions.py` the rules for starting anything that costs money, `jobs.py` the work
+  in the background, `follow_up.py`, `login.py`, `tables.py`. `migrations/` changes the database
+
+## How the API works
+- Everything that starts paid work goes through `questions.py`, holds its database lock and checks the
+  limits first. Jobs live in the API process: run one process only.
+- After changing `tables.py`: `uv run alembic revision --autogenerate -m "..."`. A test compares both.
 
 ## How the budget works (`app/budget.py`)
 - Research can't use what the judge, writer and sentence check need (`reserved_*` in `app/config.py`), so

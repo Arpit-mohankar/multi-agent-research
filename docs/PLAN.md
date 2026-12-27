@@ -43,7 +43,8 @@ and speed.
   judge, the writer and the sentence check. A report cut short says "Stopped at the limit, evidence is
   incomplete".
 - It stops early if the judge is sure, nothing new is found, or the user presses Cancel.
-- For the whole site: 5 questions per user, 10 questions an hour, and AI spending of at most $1 a day.
+- For the whole site: 5 questions per user, 10 questions an hour, and AI spending of at most $1 a day. A
+  cancelled plan counts as a question; a failure on our side doesn't. One at a time for each user.
 - An unapproved plan expires after 24 hours. A double click starts one run. A run cut off by a restart is
   marked failed and never restarts by itself. If API credit runs out, the run stops at once.
 - **Tavily:** 1,000 free credits a month; a basic search costs 1, so at least 140 questions a month. We use
@@ -51,8 +52,9 @@ and speed.
   about $0.06, more than the AI.
 
 ## Digging deeper
-- **Question about a report** (5 per report): answered from the saved evidence if possible. If not, one
-  small round: one search for, one against, then judge and writer. It never loops.
+- **Question about a report** (5 per report): answered from the saved evidence if possible. If the
+  report doesn't cover it, one small round: the same steps with one finding and 2 searches at most. It
+  never loops.
 - **Dig deeper** on a finding or a left-out topic: a new question with the topic filled in, linked to the
   first report. Same approval and limits as any question, and it counts as one.
 

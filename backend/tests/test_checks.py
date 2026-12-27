@@ -121,3 +121,21 @@ def test_near_identical_quotes_count_once():
         other_finding,
         different,
     ]
+
+
+@pytest.mark.parametrize(
+    ("sentence", "source"),
+    [
+        ("A 12-meter bus costs ₹1.8 crore.", "Electric bus twelve-meter model costs ₹1.8 crore."),
+        ("Often around ₹20\u201330 lakh.", "around ₹20-30 lakh under PM E-DRIVE"),
+        ("It ends on 31 March 2026.", "to run until 31st March 2026"),
+        ("It costs 1.35 crore.", "reduces the cost to ₹1.25-1.35 crore"),
+    ],
+)
+def test_the_same_figure_written_differently_is_known(sentence, source):
+    assert unknown_numbers(sentence, [source]) == []
+
+
+def test_every_number_of_a_range_is_checked():
+    assert unknown_numbers("It costs 20-90 lakh.", ["It costs 20 lakh."]) == ["90 lakh"]
+    assert unknown_numbers("A 13-meter bus.", ["A twelve-meter bus."]) == ["13"]

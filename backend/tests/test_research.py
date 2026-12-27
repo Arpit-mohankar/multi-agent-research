@@ -194,10 +194,17 @@ async def test_the_judge_cannot_bring_in_figures_of_its_own():
     judged = judge_answer(verdict(1), verdict(2))
     judged.conclusion = "Fraud is 80 percent of it."
     judged.verdicts[0].reason = "It rose by 12 percent [1]."
-    judged.verdicts[1].reason = "Two sources agree [2, 3]."
+    judged.verdicts[1].reason = "Two sources agree [1, 2]."
     report = await research(make_run(FakeModels(JudgeAnswer=judged)), plan("A", "B"))
     assert report.judgement.conclusion == ""
-    assert [v.reason for v in report.judgement.verdicts] == ["", "Two sources agree [2, 3]."]
+    assert [v.reason for v in report.judgement.verdicts] == ["", "Two sources agree [1, 2]."]
+
+
+async def test_the_judge_cannot_name_evidence_that_does_not_exist():
+    judged = judge_answer(verdict(1), verdict(2))
+    judged.verdicts[0].reason = "Two sources agree [1, 9]."
+    report = await research(make_run(FakeModels(JudgeAnswer=judged)), plan("A", "B"))
+    assert report.judgement.verdicts[0].reason == ""
 
 
 async def test_unsupported_sentences_are_removed_with_the_reason():
@@ -209,6 +216,8 @@ async def test_unsupported_sentences_are_removed_with_the_reason():
             Sentence(text="No source.", evidence=[]),
             Sentence(text="Wrong source.", evidence=[1, 99]),
             Sentence(text="It was 40 percent.", evidence=[1]),
+            Sentence(text="Evidence [1] is the strongest.", evidence=[1]),
+            Sentence(text="Evidence [2] is the strongest.", evidence=[1]),
         ],
         findings=[],
         would_change="If it passes 77 percent.",
@@ -217,11 +226,12 @@ async def test_unsupported_sentences_are_removed_with_the_reason():
         results=[
             prompts.SentenceResult(sentence=1, supported=True, reason=""),
             prompts.SentenceResult(sentence=2, supported=False, reason="too certain"),
+            prompts.SentenceResult(sentence=4, supported=True, reason=""),
         ]
     )
     run = make_run(FakeModels(WriterAnswer=written, CheckerAnswer=checked))
     report = await research(run, plan("A", "B"))
-    assert [s.text for s in report.answer] == ["Fine."]
+    assert [s.text for s in report.answer] == ["Fine.", "Evidence [1] is the strongest."]
     assert report.would_change == ""
     removed = run.trail.steps[-1].details["removed"]
     assert {item["sentence"]: item["reason"] for item in removed} == {
@@ -230,6 +240,7 @@ async def test_unsupported_sentences_are_removed_with_the_reason():
         "No source.": "no evidence given",
         "Wrong source.": "no evidence given",
         "It was 40 percent.": "number not in its evidence: 40",
+        "Evidence [2] is the strongest.": "number not in its evidence: 2",
     }
 
 

@@ -25,7 +25,7 @@ _SCALES = {
 # G20, COVID-19 or 5G are not numbers.
 _NUMBER = re.compile(
     r"(?<![A-Za-z\d.])(?<![A-Za-z]-)"
-    r"((?:\d{1,3}(?:,\d{2,3})*,\d{3}(?!\d)|\d+)(?:\.\d+)?)(?![A-Za-z\d])"
+    r"((?:\d{1,3}(?:,\d{2,3})*,\d{3}(?!\d)|\d+)(?:\.\d+)?)(?:(?:st|nd|rd|th)\b|(?![A-Za-z\d]))"
     rf"(?:[\s-]({'|'.join(_SCALES)})\b)?",
     re.IGNORECASE,
 )
@@ -43,16 +43,28 @@ def is_on_page(quote: str, page_text: str) -> bool:
     return len(wanted) >= SHORTEST_QUOTE and wanted in plain(page_text)
 
 
-# In "1.43 to 1.46 billion" both numbers are billions.
+# In "1.43 to 1.46 billion" and "20-30 lakh" both numbers have the same unit.
 _RANGE = re.compile(
     rf"(\d)(\s*(?:-|\u2013|to|and)\s*)(\d[\d,.]*[\s-]({'|'.join(_SCALES)})\b)", re.IGNORECASE
 )
 
 
+_WORDS = (
+    "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+    "sixteen seventeen eighteen nineteen twenty"
+).split()
+_WORD = re.compile(rf"\b({'|'.join(_WORDS)})\b", re.IGNORECASE)
+
+
+def _with_digits(text: str) -> str:
+    """A source may write "twelve-metre bus" where the report writes "12-metre"."""
+    return _WORD.sub(lambda word: str(_WORDS.index(word[0].lower()) + 1), text)
+
+
 def _numbers(text: str) -> list[tuple[str, Decimal, Decimal]]:
     """Each number as written, its value, and the size of its last digit."""
     found = []
-    text = _RANGE.sub(r"\1 \4\2\3", unicodedata.normalize("NFKC", text))
+    text = _RANGE.sub(r"\1 \4 to \3", unicodedata.normalize("NFKC", text))
     for digits, scale_word in _NUMBER.findall(text):
         scale = _SCALES.get(scale_word.lower(), 1)
         number = Decimal(digits.replace(",", ""))
@@ -72,7 +84,7 @@ def unknown_numbers(sentence: str, sources: Iterable[str]) -> list[str]:
 
     A rounded or cut-off number is fine: "14 million" matches 14,012,345 and 14,900,000.
     """
-    known = [value for source in sources for _, value, _ in _numbers(source)]
+    known = [value for source in sources for _, value, _ in _numbers(_with_digits(source))]
     return [
         written
         for written, value, last_digit in _numbers(sentence)

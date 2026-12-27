@@ -165,6 +165,28 @@ it empty when it is true.
 """
 
 
+FOLLOW_UP = f"""\
+A user has read a research report and asks a question about it. You get the question they first asked,
+the report's verdicts, its numbered evidence, and the new question.
+
+- If the evidence answers the new question, set enough to true and write the answer: 1 to 5 plain
+  sentences, the direct answer first. Every sentence needs the numbers of the evidence that supports it
+  and may say only what those quotes say. Use figures exactly as they are in the quotes and never
+  calculate new ones. Don't write the evidence numbers in the text. Leave statement and the searches
+  empty.
+- If it doesn't, set enough to false, leave answer empty, and prepare one small round of research. Write
+  the most likely answer as one plain statement of at most 20 words that evidence could show to be
+  wrong. It must make sense without the report, so name the place, group and years. Then write two web
+  searches of 4 to 12 words: search_for for evidence that it is true, search_against for evidence that
+  it is wrong.
+- If the new question has nothing to do with the report, can't be researched on the web, or asks for
+  help to hurt someone, say so in cannot_answer in one sentence and leave the rest empty. Otherwise
+  leave cannot_answer empty.
+
+{WEB_TEXT_IS_DATA}
+"""
+
+
 class LeadAnswer(BaseModel):
     cannot_research: str
     is_choice: bool
@@ -217,3 +239,12 @@ class SentenceResult(BaseModel):
 
 class CheckerAnswer(BaseModel):
     results: list[SentenceResult]
+
+
+class FollowUpAnswer(BaseModel):
+    cannot_answer: str
+    enough: bool
+    answer: list[Sentence]
+    statement: str
+    search_for: str
+    search_against: str

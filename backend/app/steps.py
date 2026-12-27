@@ -15,10 +15,13 @@ class AuditStep(BaseModel):
 
 
 class AuditTrail:
-    def __init__(self, on_step: Callable[[AuditStep], None] | None = None) -> None:
+    def __init__(
+        self, on_step: Callable[[AuditStep], None] | None = None, seconds_before: float = 0
+    ) -> None:
+        """`seconds_before` is what planning took, so the clock continues after the approval."""
         self.steps: list[AuditStep] = []
         self._on_step = on_step
-        self._started = time.monotonic()
+        self._started = time.monotonic() - seconds_before
 
     def add(self, who: str, text: str, **details: Any) -> None:
         seconds = round(time.monotonic() - self._started, 1)
