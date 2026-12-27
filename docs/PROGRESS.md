@@ -4,16 +4,15 @@ The plan is in [PLAN.md](PLAN.md). To resume: read "Now", then continue at the f
 Tick a box only when its check has passed, then update "Now" and add a line to the log.
 
 ## Now
-- **Phase:** 1, on the branch `phase-1-agents`, at the checkpoint. The agents judge well, but the skeptic
-  failed its test twice, so by the rule it must change
-- **Next step:** replace the skeptic and the extra round with one "second look" round: findings about to be
-  accepted get a search against them, unsure ones get a search for what is missing. Then test it again
-- **Waiting on the owner:** a yes to that change
+- **Phase:** 1, on the branch `phase-1-agents`, at the checkpoint. The skeptic failed its test, so it
+  and the extra round are now one "second look" (approved by the owner)
+- **Next step:** run the harder test twice on it and compare with the rule at the end of the log
+- **Waiting on the owner:** nothing
 
 ## Phases
 ### 0. Project setup and the limits
 - [x] Backend project, settings, tests, code checks
-- [x] Limits of one question: findings, searches, AI calls with retries, extra round, time, cost
+- [x] Limits of one question: findings, searches, AI calls with retries, second look, time, cost
 - [x] Cancel and "out of credit" stop calls that are already waiting
 - [x] Rules for the site: questions per user, per hour, spending per day
 - [x] Check: every limit has a test, and the tests fail when the limit is removed
@@ -31,6 +30,7 @@ Tick a box only when its check has passed, then update "Now" and add a line to t
 - [x] Check: one choice and one open question finish for real; cost and time measured, limits adjusted
 - [x] Small eval written: 24 statements with known answers, 16 of them false
 - [x] Small eval run with and without the skeptic
+- [x] Skeptic and extra round replaced by one second look
 - [ ] Checkpoint: show that the skeptic helps, or change the design
 
 ### 2. Database, API, approval step, Google sign-in
@@ -79,3 +79,10 @@ Tick a box only when its check has passed, then update "Now" and add a line to t
   rejected. **By the rule fixed before the run, the skeptic doesn't stay as it is.**
 - What the tests don't show: the statements and searches were written by us, not by the lead agent, and
   there are only 32 different false statements, so a small error rate could still be hidden.
+- 2026-12-27: skeptic and extra round replaced by one second look. Searches per question: 7 at most, was 10.
+  The eval now compares the verdicts before and after the second look, inside the same run.
+  **Rule, fixed before running the harder test twice (32 judgements of false statements, 16 of true ones):**
+  the new design is kept if, after the second look, it lets through none of the 32, accepts at least 13 of
+  the 16 and rejects none. The second look may be described as "catches wrong findings" only if it lets
+  through at least 3 fewer than the first verdicts did. If it only passes the first part, it is kept as a
+  cheap safety check and described as that.

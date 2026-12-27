@@ -3,8 +3,8 @@
 A research agent that argues with itself before it answers.
 
 Ask a question. It suggests 2-3 answers or findings to test and shows you the plan. After you approve,
-one group of agents looks for evidence for each one, another looks for proof that it is wrong, and a
-judge weighs both sides. You get an answer with a confidence level, the evidence on both sides, and what
+agents look for evidence for each one and a judge gives a first verdict. What it is about to accept gets a
+second look: a skeptic searches for proof that it is wrong, and the judge decides again. You get an answer with a confidence level, the evidence on both sides, and what
 would change it.
 
 ![How the agents work](docs/agent-flow.png)

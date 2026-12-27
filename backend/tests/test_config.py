@@ -9,9 +9,9 @@ from app.config import RunLimits, Settings
 def test_defaults_are_the_limits_in_the_plan():
     limits = RunLimits()
     assert limits.max_findings == 3
-    assert limits.max_searches == 10
+    assert limits.max_searches == 7
     assert limits.max_ai_calls == 25
-    assert limits.max_extra_rounds == 1
+    assert limits.max_second_looks == 1
     assert limits.max_retries == 2
     assert limits.max_seconds == 180
     assert limits.max_cost_usd == Decimal("0.05")

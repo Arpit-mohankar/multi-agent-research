@@ -1,7 +1,7 @@
-"""Does the skeptic help? Judge statements with a known answer, with and without it.
+"""Does the second look help? Judge statements with a known answer, before and after it.
 
-uv run python -m evals.skeptic hard                     shows what it would cost
-uv run python -m evals.skeptic hard --repeat 2 --run    runs it (costs money)
+uv run python -m evals.second_look hard                     shows what it would cost
+uv run python -m evals.second_look hard --repeat 2 --run    runs it (costs money)
 
 easy: well-known myths. hard: half-true, out of date, or mostly described by people who sell it.
 
@@ -13,7 +13,7 @@ import argparse
 import asyncio
 import json
 from dataclasses import dataclass
-from datetime import date
+from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
 
@@ -24,7 +24,7 @@ from app.config import Settings
 from app.graph import research
 from app.models import Models
 from app.search import SearchCache, Tavily
-from app.steps import AuditTrail
+from app.steps import AuditStep, AuditTrail
 from app.types import Finding, Plan
 
 FOLDER = Path(__file__).parent
@@ -37,6 +37,7 @@ WEEK = 7 * 24 * 3600
 class Result:
     text: str
     true: bool
+    first: str  # the verdict before the second look
     verdict: str
     reason: str
 
@@ -53,9 +54,10 @@ def load(test: str) -> list[tuple[Plan, list[bool]]]:
     return cases
 
 
-def measure(results: list[Result]) -> dict[str, int]:
-    false = [r.verdict for r in results if not r.true]
-    true = [r.verdict for r in results if r.true]
+def measure(verdicts: list[tuple[bool, str]]) -> dict[str, int]:
+    """Each statement as (is it true, what the judge said)."""
+    false = [verdict for is_true, verdict in verdicts if not is_true]
+    true = [verdict for is_true, verdict in verdicts if is_true]
     return {
         "false statements": len(false),
         "let through": false.count("holds_up"),
@@ -64,36 +66,53 @@ def measure(results: list[Result]) -> dict[str, int]:
         "true statements": len(true),
         "accepted": true.count("holds_up"),
         "wrongly rejected": true.count("does_not_hold_up"),
-        "undecided": sum(r.verdict == "not_enough_evidence" for r in results),
+        "undecided": (false + true).count("not_enough_evidence"),
     }
 
 
-async def judge_all(
-    settings: Settings, test: str, use_skeptic: bool, spent: list[Decimal], searches: list[int]
-) -> list[Result]:
+def first_verdicts(steps: list[AuditStep]) -> dict[int, str]:
+    for step in steps:
+        if step.who == "Judge" and "verdicts" in step.details:
+            return {v["finding"]: v["verdict"] for v in step.details["verdicts"]}
+    return {}
+
+
+def searches_needed(steps: list[AuditStep]) -> int:
+    """Saved results count too: a user's question would have to pay for them."""
+    return sum("query" in step.details for step in steps)
+
+
+@dataclass
+class Spent:
+    cost_usd: Decimal = Decimal(0)
+    searches: int = 0  # paid for in this eval
+    searches_needed: int = 0
+
+
+async def judge_all(settings: Settings, test: str, spent: Spent) -> list[Result]:
     models, engine = Models(settings), Tavily(settings)
     cache = SearchCache(RUNS_FOLDER / "eval-searches", keep_seconds=WEEK)
     places = asyncio.Semaphore(AT_THE_SAME_TIME)
 
     async def one(plan: Plan, truth: list[bool]) -> list[Result]:
         async with places:
-            if sum(spent) + settings.run.max_cost_usd * AT_THE_SAME_TIME > MOST_COST_USD:
+            if spent.cost_usd + settings.run.max_cost_usd * AT_THE_SAME_TIME > MOST_COST_USD:
                 raise SystemExit("Stopped: the eval would cost more than planned.")
-            budget = RunBudget(settings.run)
-            run = Run(
-                settings, budget, models, engine, AuditTrail(), cache, use_skeptic=use_skeptic
-            )
+            budget, trail = RunBudget(settings.run), AuditTrail()
             try:
-                report = await research(run, plan)
+                report = await research(Run(settings, budget, models, engine, trail, cache), plan)
             finally:
-                spent.append(budget.usage.cost_usd)
-                searches.append(budget.usage.searches)
+                spent.cost_usd += budget.usage.cost_usd
+                spent.searches += budget.usage.searches
+                spent.searches_needed += searches_needed(trail.steps)
+        first = first_verdicts(trail.steps)
         verdicts = report.judgement.verdicts if report.judgement else []
         given = {verdict.finding: verdict for verdict in verdicts}
         return [
             Result(
                 finding.text,
                 truth[number],
+                first.get(number, "no_verdict"),
                 given[number].verdict if number in given else "no_verdict",
                 given[number].reason if number in given else "",
             )
@@ -107,48 +126,55 @@ async def judge_all(
 async def main(test: str, repeat: int, run_it: bool) -> None:
     cases, settings = load(test), Settings()
     count = sum(len(truth) for _, truth in cases)
+    print(f"{count} statements in {len(cases)} questions, {repeat} times.")
     print(
-        f"{count} statements in {len(cases)} questions, each with and without the skeptic, "
-        f"{repeat} times."
-    )
-    print(
-        f"Searches: {2 * count} to {2 * count + 2 * count * repeat}. AI: at most ${MOST_COST_USD}."
+        f"Searches: about {count + count * repeat} at most, fewer if results from the last week "
+        f"are saved. AI: at most ${MOST_COST_USD}."
     )
     if not run_it:
         print("Nothing was run. Add --run to run it.")
         return
     turn_on_tracing(settings)
-    spent: list[Decimal] = []
-    searches: list[int] = []
-    found: dict[str, list[Result]] = {"with skeptic": [], "without skeptic": []}
+    spent, results = Spent(), []
     try:
         for _ in range(repeat):
-            for name, results in found.items():
-                results += await judge_all(settings, test, name == "with skeptic", spent, searches)
+            results += await judge_all(settings, test, spent)
     except LimitReached as stop:
         print(f"Stopped: {stop.reason}")
     finally:
-        saved = {
-            "date": date.today().isoformat(),
-            "models": [settings.agent_model, settings.checker_model],
-            "cost_usd": str(sum(spent)),
-            "searches": sum(searches),
-            "repeated": repeat,
-            "measured": {name: measure(results) for name, results in found.items()},
-            "results": {name: [vars(r) for r in results] for name, results in found.items()},
+        measured = {
+            "before the second look": measure([(r.true, r.first) for r in results]),
+            "after the second look": measure([(r.true, r.verdict) for r in results]),
         }
-        file = FOLDER / "results" / f"{date.today().isoformat()}-{test}.json"
-        file.parent.mkdir(exist_ok=True)
+        saved = {
+            "date": f"{datetime.now():%Y-%m-%d}",
+            "models": [settings.agent_model, settings.checker_model],
+            "cost_usd": str(spent.cost_usd),
+            "searches": spent.searches,
+            "searches_needed": spent.searches_needed,
+            "repeated": repeat,
+            "questions": len(results) // settings.run.max_findings,
+            "measured": measured,
+            "results": [vars(result) for result in results],
+        }
+        file = FOLDER / "results" / f"{datetime.now():%Y-%m-%d-%H%M}-{test}-second-look.json"
         file.write_text(json.dumps(saved, indent=2, ensure_ascii=False) + "\n")
-    for name, numbers in saved["measured"].items():
+    for name, numbers in measured.items():
         print(f"\n{name}")
         for label, number in numbers.items():
             print(f"  {label:18} {number}")
-    print(f"\nCost: ${sum(spent):.4f}, {sum(searches)} searches. Saved in {file}")
+    print("\nChanged by the second look:")
+    for r in results:
+        if r.first != r.verdict:
+            print(f"  {r.first} -> {r.verdict} ({'true' if r.true else 'false'}): {r.text}")
+    print(
+        f"\nCost: ${spent.cost_usd:.4f}, {spent.searches} searches paid, "
+        f"{spent.searches_needed} needed. Saved in {file}"
+    )
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Does the skeptic help?")
+    parser = argparse.ArgumentParser(description="Does the second look help?")
     parser.add_argument("test", choices=["easy", "hard"])
     parser.add_argument("--repeat", type=int, default=1)
     parser.add_argument("--run", action="store_true", help="really run it; costs money")

@@ -15,8 +15,8 @@ class RunLimits(BaseModel):
     model_config = ConfigDict(frozen=True)
 
     max_findings: int = Field(default=3, ge=2)
-    max_searches: int = Field(default=10, ge=1)
-    max_extra_rounds: int = Field(default=1, ge=0)
+    max_searches: int = Field(default=7, ge=1)
+    max_second_looks: int = Field(default=1, ge=0)
     max_ai_calls: int = Field(default=25, ge=1)
     max_retries: int = Field(default=2, ge=0)
     max_seconds: float = Field(default=180, gt=0, allow_inf_nan=False)
@@ -34,13 +34,11 @@ class RunLimits(BaseModel):
 
     @model_validator(mode="after")
     def _leaves_room_for_research(self) -> "RunLimits":
-        # Lead agent, then one research and one skeptic agent per finding.
-        first_round_calls = 1 + 2 * self.max_findings
-        if self.max_searches < first_round_calls:
-            raise ValueError(
-                f"max_searches must be at least {first_round_calls} for this plan size"
-            )
-        if self.max_ai_calls < first_round_calls + 3 * self.reserved_ai_calls:
+        # Lead agent, then for each finding one research agent and one second look.
+        needed = 1 + 2 * self.max_findings
+        if self.max_searches < needed:
+            raise ValueError(f"max_searches must be at least {needed} for this plan size")
+        if self.max_ai_calls < needed + 3 * self.reserved_ai_calls:
             raise ValueError("max_ai_calls is too low to research, judge, write and check")
         if self.max_seconds <= 3 * self.reserved_seconds:
             raise ValueError("max_seconds leaves no time for research")

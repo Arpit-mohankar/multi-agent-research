@@ -45,7 +45,6 @@ class Run:
     trail: AuditTrail
     cache: SearchCache = field(default_factory=SearchCache)
     today: date = field(default_factory=date.today)
-    use_skeptic: bool = True  # off only in the evals, to measure what the skeptic adds
     retry_wait: float = 1.0
 
     async def ask[T: BaseModel](self, step: Step, request: Request[T]) -> T | None:

@@ -105,8 +105,8 @@ async def main(question: str, approve: bool) -> int:
     print(report_text(report))
     used = run.budget.usage
     print(
-        f"\nUsed: {used.searches} searches, {used.ai_calls} AI calls, {used.extra_rounds} extra "
-        f"rounds, {used.seconds:.0f} s, ${used.cost_usd:.4f}"
+        f"\nUsed: {used.searches} searches, {used.ai_calls} AI calls, "
+        f"{used.second_looks} second look, {used.seconds:.0f} s, ${used.cost_usd:.4f}"
     )
     RUNS_FOLDER.mkdir(exist_ok=True)
     file = RUNS_FOLDER / f"{datetime.now():%Y%m%d-%H%M%S}.json"
