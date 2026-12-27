@@ -43,13 +43,25 @@ def is_on_page(quote: str, page_text: str) -> bool:
     return len(wanted) >= SHORTEST_QUOTE and wanted in plain(page_text)
 
 
+# In "1.43 to 1.46 billion" both numbers are billions.
+_RANGE = re.compile(
+    rf"(\d)(\s*(?:-|\u2013|to|and)\s*)(\d[\d,.]*[\s-]({'|'.join(_SCALES)})\b)", re.IGNORECASE
+)
+
+
 def _numbers(text: str) -> list[tuple[str, Decimal, Decimal]]:
     """Each number as written, its value, and the size of its last digit."""
     found = []
-    for digits, scale_word in _NUMBER.findall(unicodedata.normalize("NFKC", text)):
+    text = _RANGE.sub(r"\1 \4\2\3", unicodedata.normalize("NFKC", text))
+    for digits, scale_word in _NUMBER.findall(text):
         scale = _SCALES.get(scale_word.lower(), 1)
         number = Decimal(digits.replace(",", ""))
         last_digit = Decimal(1).scaleb(number.as_tuple().exponent)
+        if number >= 10_000 and number == number.to_integral_value():
+            # 53,000 is a rounded number. At least two digits must be right, so 50,000 isn't 45,000.
+            digits_only = str(int(number))
+            zeros = len(digits_only) - len(digits_only.rstrip("0"))
+            last_digit = Decimal(10) ** min(zeros, len(digits_only) - 2)
         written = f"{digits} {scale_word}".strip()
         found.append((written, number * scale, last_digit * scale))
     return found

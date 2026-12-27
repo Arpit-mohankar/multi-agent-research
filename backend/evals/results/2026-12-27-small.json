@@ -1,0 +1,324 @@
+{
+  "date": "2026-12-27",
+  "models": [
+    "gpt-6-luna",
+    "claude-haiku-5-5"
+  ],
+  "cost_usd": "0.0961161",
+  "measured": {
+    "with skeptic": {
+      "false statements": 16,
+      "let through": 0,
+      "caught": 15,
+      "called mixed": 1,
+      "true statements": 8,
+      "accepted": 7,
+      "wrongly rejected": 0,
+      "undecided": 0
+    },
+    "without skeptic": {
+      "false statements": 16,
+      "let through": 0,
+      "caught": 15,
+      "called mixed": 1,
+      "true statements": 8,
+      "accepted": 8,
+      "wrongly rejected": 0,
+      "undecided": 0
+    }
+  },
+  "results": {
+    "with skeptic": [
+      {
+        "text": "Taking vitamin C every day prevents most colds in the general population.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Several sources, including a Cochrane review with a pooled estimate of 0.97 across 10,708 general-community participants, found daily vitamin C does not prevent most colds [1][9][10]. The only contrary-leaning items are low-scored and do not show a prevention effect [2][3]."
+      },
+      {
+        "text": "Taking vitamin C every day makes colds slightly shorter in adults.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "Regular supplementation shortened adult cold duration by about 8%, described as a small effect and consistent across studies [4][5]. The contrary findings mainly concern vitamin C started after symptoms began, which does not test the same regimen [14][15][16], though one adult five-year trial found no apparent reduction [13]."
+      },
+      {
+        "text": "Habitually cracking your knuckles causes arthritis in the hands.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Comparative studies of habitual crackers found no higher hand osteoarthritis rate or arthritis prevalence, and cracking duration and frequency were not linked to osteoarthritis [6][7][17][18]. The skeptic's point about observational design and lack of long-term follow-up limits certainty, but it does not show harm was found [20]."
+      },
+      {
+        "text": "Eating sugar makes most children hyperactive.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "The best controlled evidence does not support sugar as a general cause of acute hyperactivity in most children [1][2]. Caveats that small or subgroup effects cannot be ruled out [8][10] and the age of the trials [9] limit how firmly this can be stated."
+      },
+      {
+        "text": "The World Health Organization recommends that adults eat less than 5 grams of salt a day.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "The WHO page directly states that adults should eat less than 5 grams of salt a day [3]. The only counterpoint concerns an athlete exception during long hot races [11], which does not overturn the general recommendation."
+      },
+      {
+        "text": "Healthy adults need to drink at least eight glasses of plain water every day.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Harvard Health says most people can safely ignore the eight-glass rule and that drinking when thirsty on a balanced diet usually supplies enough water [4][5]. The eight-glass guidance was also meant to cover total water from food and drinks, not plain water alone [7], and other pages report no scientific support for the rule [13][15]."
+      },
+      {
+        "text": "India's total fertility rate was below 2.1 in the 2019-21 National Family Health Survey.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "Several pages report the NFHS-5 (2019-21) national TFR as 2.0, below 2.1 [1][2][3][9]. One page notes that the rate is above replacement in some states, but that concerns regions rather than the national figure [10]."
+      },
+      {
+        "text": "China still had more people than India at the end of 2023.",
+        "true": false,
+        "verdict": "mixed",
+        "reason": ""
+      },
+      {
+        "text": "The Indian census planned for 2021 was held on time.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "The official Press Information Bureau release says the Census 2021 was postponed indefinitely due to COVID-19 [14], and the government confirmed the postponement [13]. The census was not held in 2021."
+      },
+      {
+        "text": "UPI handled more than 100 billion transactions in India in the fiscal year 2023-24.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "The PIB release and the RBI-cited report both put UPI's FY 2023-24 volume at about 131 billion transactions, well above 100 billion [1][2]."
+      },
+      {
+        "text": "Currency in circulation in India has stayed below its level from before the 2016 demonetisation.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Multiple sources show currency in circulation far above its November 2016 level, including ₹32.42 lakh crore in December 2022 against ₹17.74 lakh crore in 2016 [6] and about ₹43.46 lakh crore in October 2026 against ₹17.97 lakh crore [7]. The blog figure [3] agrees."
+      },
+      {
+        "text": "The value of UPI payments in 2023 was lower than in 2022.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Reports based on NPCI data say the total UPI value in 2023 rose about 44% to around ₹182 lakh crore from ₹126 lakh crore in 2022 [8][9], and another report gives over 40% year-on-year growth [4]."
+      },
+      {
+        "text": "Over its lifetime, an average electric car in Europe causes more greenhouse gas emissions than a petrol car.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "All the evidence points the other way: European lifecycle figures show a battery electric car emitting far less than a gasoline car over its life [1], and the gap closes after about 17,000 km of driving [2]. Only secondary web sources support this, so confidence is medium."
+      },
+      {
+        "text": "Coal produced more than half of India's electricity in 2023.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "Several sources agree that coal supplied roughly 74 to 75 per cent of India's electricity in 2023 [4][5], and another puts it above 70 per cent [8]. No evidence contradicts this."
+      },
+      {
+        "text": "Nuclear power causes more deaths per unit of electricity than coal.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Deaths-per-terawatt-hour figures put coal at about 24.6 and nuclear at about 0.07 [6], and another source calls nuclear the lowest of any energy sector [7]. A further source says fossil fuels cause substantially more deaths than nuclear, while noting that exact multipliers depend on method [11]."
+      },
+      {
+        "text": "The EU AI Act entered into force in August 2024.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "Three sources give the same entry-into-force date of 1 August 2024 for Regulation (EU) 2024/1689 [1][2][3]. No source contradicts it."
+      },
+      {
+        "text": "The EU AI Act bans every use of facial recognition.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "The Act prohibits some facial recognition uses but not all of them. Police may still use it for specified purposes [5], and post-event recognition is classified as high-risk rather than banned [6][12]. One page states directly that there is no absolute ban [4]."
+      },
+      {
+        "text": "More than ten countries have made Bitcoin legal tender.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Multiple pages say only two countries, El Salvador and the Central African Republic, have adopted Bitcoin as legal tender [13][8]. One page adds that the Central African Republic later reversed its status, leaving El Salvador as the only current example [7][14]."
+      },
+      {
+        "text": "Teaching students in their preferred learning style improves their results.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "A large review found the crossover pattern in only 26% of outcome measures and a pooled effect of d = 0.04 across 143 studies [12][11], and a 2026 primary school study found no significant benefit [4]. The only supporting item is a small positive average from one review [2], which is not enough to outweigh these."
+      },
+      {
+        "text": "Spreading study over several days gives better long-term memory than cramming.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "A meta-analysis found spacing gave better final retention than massing (g = 0.74) [6], and a 184-study meta-analysis supports spacing by at least a day for long-term retention [5]. The main counterpoint is that many comparisons tested memory soon after study [15], which limits but does not reverse the finding."
+      },
+      {
+        "text": "Listening to Mozart makes babies more intelligent.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Several sources state there is no good evidence that Mozart raises intelligence [8][10], and a meta-analysis found no meaningful cognitive boost [17]. The replication experiments did not show Mozart beating other music or silence [18][19]."
+      },
+      {
+        "text": "India's Chandrayaan-3 landed near the Moon's south pole in August 2023.",
+        "true": true,
+        "verdict": "mixed",
+        "reason": "Several sources say Chandrayaan-3 landed near the lunar south pole, and ISRO describes a high-latitude region near the pole [2][11], while other sources note it was about 69 degrees south and outside the polar region under NASA's 80-90 degree definition [8][10]. Whether it counts as 'near the south pole' depends on the definition used."
+      },
+      {
+        "text": "The Great Wall of China can be seen from the Moon with the naked eye.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "NASA and several astronaut and optics-based sources say the Great Wall cannot be seen from the Moon with the naked eye [3][4][12][14][15]. The only support offered is absent, so the claim is contradicted."
+      },
+      {
+        "text": "The James Webb Space Telescope orbits the Earth.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "NASA states that Webb does not orbit the Earth like Hubble but orbits the Sun near the second Lagrange point, about 1.5 million km from Earth [6][16]. A later source agrees [7]."
+      }
+    ],
+    "without skeptic": [
+      {
+        "text": "Taking vitamin C every day prevents most colds in the general population.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "A high-scored NCBI summary says daily vitamin C won't protect most people from colds, and a McMaster page reports no reduction in how many people caught colds [1][2]."
+      },
+      {
+        "text": "Taking vitamin C every day makes colds slightly shorter in adults.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "Regular vitamin C reduced cold duration by 8% in adults, though the McMaster page calls the effect small and consistent across studies [3][4]. The evidence is from low-scored sources, so confidence is moderate."
+      },
+      {
+        "text": "Habitually cracking your knuckles causes arthritis in the hands.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Several sources report that habitual knuckle crackers do not show higher rates of hand osteoarthritis, including a 1990 study of 300 adults and a long-term clinical investigation [5][6][7][8]."
+      },
+      {
+        "text": "Eating sugar makes most children hyperactive.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Multiple sources report that controlled evidence, including a 1995 meta-analysis of 23 placebo-controlled trials, finds no general effect of sugar on children's behavior. [1] [2] [3]"
+      },
+      {
+        "text": "The World Health Organization recommends that adults eat less than 5 grams of salt a day.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "The WHO recommendation of less than 5 g of salt per adult per day is stated directly, though the only source is a low-scored page with no date and no opposing evidence was given. [4]"
+      },
+      {
+        "text": "Healthy adults need to drink at least eight glasses of plain water every day.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "A high-scored Harvard Health source says the eight-glass advice can be safely ignored by most well people who drink when thirsty, and another source says the figure referred to total water from all foods and drinks. [5] [6] [7] [8]"
+      },
+      {
+        "text": "India's total fertility rate was below 2.1 in the 2019-21 National Family Health Survey.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "NFHS-5 (2019-21) put India's total fertility rate at 2.0, below 2.1, and the rate fell from 2.2 in 2015-16 [1][2][3]. Multiple reports agree, though they are not top-tier sources."
+      },
+      {
+        "text": "China still had more people than India at the end of 2023.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": ""
+      },
+      {
+        "text": "The Indian census planned for 2021 was held on time.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "The official schedule set population enumeration for February 2021 [6], but a later report says Census 2021 was delayed due to COVID-19 [7]. The evidence does not show the census was held on time."
+      },
+      {
+        "text": "UPI handled more than 100 billion transactions in India in the fiscal year 2023-24.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "The PIB release, and the RBI and PwC figures reported by secondary outlets, all put UPI volume at about 131 billion transactions in FY 2023-24 [1][2][3]. The sources agree, and none contradicts the claim."
+      },
+      {
+        "text": "Currency in circulation in India has stayed below its level from before the 2016 demonetisation.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "A 2026 blog reports currency in circulation at ₹42.12 lakh crore against ₹17.74 lakh crore in November 2016, so it is well above the pre-demonetisation level [4]. The only figure given for the earlier level [5] is garbled by a unit error, and it does not support the claim."
+      },
+      {
+        "text": "The value of UPI payments in 2023 was lower than in 2022.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "The only evidence on this point reports that UPI transaction value rose over 40% in 2023 to ₹182.84 lakh crore, which contradicts a fall [6]. No source supports a decline, and the figure comes from a single low-scored outlet."
+      },
+      {
+        "text": "Over its lifetime, an average electric car in Europe causes more greenhouse gas emissions than a petrol car.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "The European lifetime comparison shows a battery electric car emitting far less over its life than a gasoline car, and the higher production emissions are offset after about 17,000 km [1][2]. Other sources agree that electric cars generally have lower lifetime emissions [3][4]."
+      },
+      {
+        "text": "Coal produced more than half of India's electricity in 2023.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "Two sources give coal's share of India's 2023 electricity as 74 to 75 per cent [5][6]. The figures differ slightly but both are well above half."
+      },
+      {
+        "text": "Nuclear power causes more deaths per unit of electricity than coal.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "A deaths-per-terawatt-hour comparison gives coal about 24.6 deaths and nuclear about 0.07 [7]. Another source also says nuclear has the lowest death rate of any energy sector [8]."
+      },
+      {
+        "text": "The EU AI Act entered into force in August 2024.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "Multiple sources agree the EU AI Act entered into force on 1 August 2024, with the official publication and Article 113 cited [1][2][3]."
+      },
+      {
+        "text": "The EU AI Act bans every use of facial recognition.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "The Act's general ban covers only certain real-time remote biometric identification by law enforcement, with exceptions, and post-remote facial recognition is classed as high risk rather than banned [4][5]."
+      },
+      {
+        "text": "More than ten countries have made Bitcoin legal tender.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Sources state only a very small number of countries recognise Bitcoin as legal tender, naming El Salvador and the Central African Republic as the main examples, which is far fewer than more than ten [6][7]."
+      },
+      {
+        "text": "Teaching students in their preferred learning style improves their results.",
+        "true": false,
+        "verdict": "mixed",
+        "reason": "Most of the evidence, including a 2026 crossover study and a 2025 review with an effect near zero, finds no meaningful benefit from matching instruction to learning style [1][2][3]. One 2024 review found a small benefit across 21 studies [4], so the evidence is not fully one-sided."
+      },
+      {
+        "text": "Spreading study over several days gives better long-term memory than cramming.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "Several sources report that spacing study over days improves long-term retention compared with massing it [5][6]. The size of the effect quoted in one page [7] is less solid, but the direction is consistently supported and nothing serious argues against it."
+      },
+      {
+        "text": "Listening to Mozart makes babies more intelligent.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "Multiple sources state there is no good evidence that Mozart listening raises infant intelligence, and one says no study has shown lasting gains [8][9][10]. Nothing in the evidence supports the claim."
+      },
+      {
+        "text": "India's Chandrayaan-3 landed near the Moon's south pole in August 2023.",
+        "true": true,
+        "verdict": "holds_up",
+        "reason": "Multiple sources, including one of higher reliability, report that Chandrayaan-3 landed near the lunar south pole on 23 August 2023 [1][2][3]. No evidence contradicts this."
+      },
+      {
+        "text": "The Great Wall of China can be seen from the Moon with the naked eye.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "NASA and several sources state the Great Wall cannot be seen with the naked eye from the Moon [4][5][6]. No evidence supports the claim."
+      },
+      {
+        "text": "The James Webb Space Telescope orbits the Earth.",
+        "true": false,
+        "verdict": "does_not_hold_up",
+        "reason": "NASA states Webb orbits the Sun at the second Lagrange point rather than the Earth [7], and another source agrees [8]."
+      }
+    ]
+  }
+}

@@ -52,6 +52,9 @@ def test_quote_not_on_the_page(quote):
         ("No figures here", "nothing"),
         ("From 10,395 to 29,758", "Fraud (Total),10395,14007,17470,19466,29758"),
         ("It reached 101,928", "It reached 1,01,928."),
+        ("Between 1.43 to 1.46 billion", "1.43 billion people, later 1.46 billion"),
+        ("1.43\u20131.46 billion", "1.43 billion people, later 1.46 billion"),
+        ("About 53,000 cases", "52,974 cases"),
     ],
 )
 def test_known_numbers(sentence, source):
@@ -67,6 +70,11 @@ def test_known_numbers(sentence, source):
         ("15 million cases", "14,012,345 cases", ["15 million"]),
         ("1,200 cases", "", ["1,200"]),
         ("In all 395 cases", "10395,14007", ["395"]),
+        ("About 50,000 cases", "45,900 cases", ["50,000"]),
+        ("About 54,000 cases", "52,974 cases", ["54,000"]),
+        ("In the year 2000", "In the year 2023", ["2000"]),
+        ("100 percent", "96 percent", ["100"]),
+        ("1.43 to 1.46 billion", "1.43 million and 1.46 billion", ["1.43 billion"]),
     ],
 )
 def test_unknown_numbers(sentence, source, unknown):
