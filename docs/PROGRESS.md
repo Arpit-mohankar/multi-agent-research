@@ -4,8 +4,9 @@ The plan is in [PLAN.md](PLAN.md). To resume: read "Now", then continue at the f
 Tick a box only when its check has passed, then update "Now" and add a line to the log.
 
 ## Now
-- **Phase:** 0 finished on the branch `phase-0-setup`. Next is phase 1
-- **Waiting on the owner:** API keys in `backend/.env`, and monthly spending limits at OpenAI and Anthropic
+- **Phase:** 1, on the branch `phase-1-agents`. The agents work; the small eval is written but not run
+- **Next step:** run the small eval (`uv run python -m evals.small --run` in `backend/`), then the checkpoint
+- **Waiting on the owner:** a yes to the eval: 48-96 Tavily searches, about $0.20 of AI, $0.50 at most
 
 ## Phases
 ### 0. Project setup and the limits
@@ -16,16 +17,18 @@ Tick a box only when its check has passed, then update "Now" and add a line to t
 - [x] Check: every limit has a test, and the tests fail when the limit is removed
 
 ### 1. The agents, run from the terminal
-- [ ] OpenAI, Claude and Tavily connections, with their own built-in retries off
-- [ ] A time limit for each single call
-- [ ] Budget also kept for the sentence check
-- [ ] A repeated search uses the saved result; long pages are cut
-- [ ] Lead, research, skeptic, judge, extra search, writer, sentence check
-- [ ] Code checks: quotes are really on the page, numbers are in the evidence, source scores
-- [ ] Every step recorded in plain words; LangSmith tracing
-- [ ] Decide what the user sees if the judge or the writer fails every try
-- [ ] Check: one choice and one open question finish for real; cost and time measured, limits adjusted
-- [ ] Small eval, with and without the skeptic (ask the owner first), then the checkpoint
+- [x] OpenAI, Claude and Tavily connections, with their own built-in retries off
+- [x] A time limit for each single call
+- [x] Budget also kept for the sentence check
+- [x] A repeated search uses the saved result; long pages are cut
+- [x] Lead, research, skeptic, judge, extra search, writer, sentence check
+- [x] Code checks: quotes are really on the page, numbers are in the evidence, source scores
+- [x] Every step recorded in plain words; LangSmith tracing
+- [x] If the judge fails, the evidence is shown without a verdict; if the writer or the sentence check
+      fails, only the conclusion and verdicts are shown. Unchecked sentences are never shown
+- [x] Check: one choice and one open question finish for real; cost and time measured, limits adjusted
+- [x] Small eval written: 24 statements with known answers, 16 of them false
+- [ ] Small eval run, with and without the skeptic (ask the owner first), then the checkpoint
 
 ### 2. Database, API, approval step, Google sign-in
 - [ ] Feed the site limits from the database
@@ -47,3 +50,12 @@ Tick a box only when its check has passed, then update "Now" and add a line to t
   the writer.
 - 2026-12-27: plan extended with follow-ups, dig deeper, sentence check, audit trail, sharing, PDF and an
   earlier small eval. Cut: pgvector, admin pages, smart detection of copied stories.
+- 2026-12-27: phase 1 agents done. Five real runs of two questions: 33-45 s, 7-9 searches, 10-13 AI calls,
+  $0.009-0.012 each. The extra round ran in three of them, once each. LangSmith's cost matched ours.
+- 2026-12-27: found by reading the real reports and fixed: a table row such as "10395,14007" was read as one
+  number; social media posts used as evidence; plans that couldn't be proved wrong; plans that missed the
+  newest year; a direct answer removed because no source states an opinion (now the judge's conclusion is
+  shown first, with its figures checked).
+- Known limits: the source score is a list of known sites, so good unknown sites score low. A quote that
+  joins a table's heading with a later row is rejected. The agents see the best parts and the first 6,000
+  characters of a page, not all of it.

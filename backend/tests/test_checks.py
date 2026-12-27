@@ -1,0 +1,115 @@
+"""Checks done by code: quotes, numbers, source scores, copies."""
+
+from datetime import date
+
+import pytest
+
+from app.quotes import is_on_page, unknown_numbers
+from app.sources import score, without_copies
+from app.types import Evidence
+
+PAGE = """# Report
+Fraud made up **65%** of all cases – the “largest” share, says [the bureau](https://x.org/a).
+It   rose
+in 2023."""  # noqa: RUF001
+
+
+@pytest.mark.parametrize(
+    "quote",
+    [
+        "Fraud made up 65% of all cases",
+        'all cases - the "largest" share, says the bureau.',
+        "the bureau. It rose in 2023",
+        "FRAUD MADE UP 65% OF ALL",
+    ],
+)
+def test_quote_on_the_page(quote):
+    assert is_on_page(quote, PAGE)
+
+
+@pytest.mark.parametrize(
+    "quote",
+    [
+        "Fraud made up 56% of all cases",
+        "Fraud made up most of all cases",
+        "Fraud made up 65% ... It rose in 2023",
+        "in 2023",  # too short to prove anything
+        "",
+    ],
+)
+def test_quote_not_on_the_page(quote):
+    assert not is_on_page(quote, PAGE)
+
+
+@pytest.mark.parametrize(
+    ("sentence", "source"),
+    [
+        ("About 14 million cases", "14,012,345 cases"),
+        ("22.7 lakh complaints", "2,268,346 complaints"),
+        ("₹22,845 crore was lost", "a loss of Rs 22,845.73 crore"),
+        ("It was 65% in 2023.", "65 percent in 2023"),
+        ("COVID-19 and 5G and G20", "nothing"),
+        ("No figures here", "nothing"),
+        ("From 10,395 to 29,758", "Fraud (Total),10395,14007,17470,19466,29758"),
+        ("It reached 101,928", "It reached 1,01,928."),
+    ],
+)
+def test_known_numbers(sentence, source):
+    assert unknown_numbers(sentence, [source]) == []
+
+
+@pytest.mark.parametrize(
+    ("sentence", "source", "unknown"),
+    [
+        ("It was 66% in 2023", "65 percent in 2023", ["66"]),
+        ("It rose in 2022", "It rose in 2023", ["2022"]),
+        ("14 million cases", "14 thousand cases", ["14 million"]),
+        ("15 million cases", "14,012,345 cases", ["15 million"]),
+        ("1,200 cases", "", ["1,200"]),
+        ("In all 395 cases", "10395,14007", ["395"]),
+    ],
+)
+def test_unknown_numbers(sentence, source, unknown):
+    assert unknown_numbers(sentence, [source]) == unknown
+
+
+@pytest.mark.parametrize(
+    ("url", "published", "points"),
+    [
+        ("https://www.ncrb.gov.in/report", "2026-01-05", 4),
+        ("https://www.ncrb.gov.in/report", "2019-01-05", 3),
+        ("https://timesofindia.indiatimes.com/a", None, 2),
+        ("https://blog.example.com/a", "2026-01-05", 2),
+        ("https://blog.example.com/a", "not a date", 1),
+        ("https://sansad.in/a.pdf", None, 3),
+        ("https://notgov.in/a", None, 1),
+        ("https://fakereuters.com/a", None, 1),
+    ],
+)
+def test_source_score(url, published, points):
+    assert score(url, published, date(2026, 12, 27)) == points
+
+
+def test_near_identical_quotes_count_once():
+    def item(finding: int, quote: str) -> Evidence:
+        return Evidence(
+            finding=finding,
+            supports=True,
+            point="",
+            quote=quote,
+            url="https://a.org",
+            title="",
+            published=None,
+            score=1,
+        )
+
+    first = item(0, "Fraud made up 65 percent of all reported cases in 2023, officials said.")
+    copy = item(0, "Fraud made up 65 percent of all reported cases in 2023, officials say.")
+    other_finding = item(1, first.quote)
+    part = item(0, "made up 65 percent of all reported cases in 2023")
+    different = item(0, "Complaints on the national portal doubled within a single year.")
+    assert without_copies([first, copy, part, other_finding, different]) == [
+        first,
+        other_finding,
+        different,
+    ]

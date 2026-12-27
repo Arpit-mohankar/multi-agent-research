@@ -1,7 +1,7 @@
 """The budget of one question. Every search and AI call goes through it, so no agent can overspend.
 
-Research must leave enough for the judge and the writer, and the judge must leave enough for the
-writer. A question that reaches a limit therefore still ends with an answer.
+Each step must leave enough for the steps after it, so a question that reaches a limit still ends
+with a checked answer.
 """
 
 import asyncio
@@ -20,9 +20,10 @@ class Step(StrEnum):
     RESEARCH = "research"  # lead, research, skeptic and extra search
     JUDGE = "judge"
     WRITE = "write"
+    CHECK = "check"  # does the evidence support each sentence?
 
 
-STEPS_STILL_TO_COME = {Step.RESEARCH: 2, Step.JUDGE: 1, Step.WRITE: 0}
+STEPS_STILL_TO_COME = {Step.RESEARCH: 3, Step.JUDGE: 2, Step.WRITE: 1, Step.CHECK: 0}
 
 
 class StopReason(StrEnum):
@@ -30,7 +31,7 @@ class StopReason(StrEnum):
     AI_CALLS = "ai_calls"
     TIME = "time"
     COST = "cost"
-    NO_SEARCH_CREDIT = "no_search_credit"  # no more searching, but judge and writer still run
+    NO_SEARCH_CREDIT = "no_search_credit"  # no more searching, but the later steps still run
     NO_AI_CREDIT = "no_ai_credit"  # nothing can run any more
     CANCELLED = "cancelled"  # nothing may run any more
 
@@ -92,6 +93,11 @@ class RunBudget:
             seconds=self._clock() - self._started,
             cost_usd=self._cost_usd,
         )
+
+    @property
+    def stopped(self) -> bool:
+        """Cancelled or out of AI credit: not even the writer may run."""
+        return self._stopped_by is not None
 
     def check_findings(self, count: int) -> None:
         """Call before showing a plan and again before running it: the user can edit it."""

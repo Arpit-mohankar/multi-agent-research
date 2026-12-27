@@ -11,5 +11,6 @@ flowchart TD
     D -->|no, only 1 extra round| X[Extra search<br/>looks only for what the judge is missing]
     X --> J
     D -->|yes, or a limit is reached| W[Writer<br/>uses only the judged evidence]
-    W --> OUT[Answer + confidence level<br/>+ both sides + what would change it<br/>+ topics not covered]
+    W --> S[Sentence check<br/>removes what the evidence does not support]
+    S --> OUT[Conclusion + confidence level<br/>+ both sides + what would change it<br/>+ topics not covered]
 ```

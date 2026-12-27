@@ -10,3 +10,6 @@ __pycache__/
 # node
 node_modules/
 dist/
+
+# questions run from the terminal
+/backend/runs/

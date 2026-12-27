@@ -58,7 +58,7 @@ async def test_retries_cannot_pass_the_call_limit(budget):
     with pytest.raises(LimitReached):
         for _ in range(20):
             await ask(budget, Step.RESEARCH, model, Decimal(0), wait=0)
-    assert model.calls == 19
+    assert model.calls == 16
 
 
 async def test_out_of_credit_stops_everything_without_a_retry(budget):

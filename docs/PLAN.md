@@ -16,7 +16,7 @@ evidence for **and** against each one, and says which hold up and how sure it is
 | Your approval | Edit, swap in a left-out topic, approve or cancel | none |
 | Research agents | One per finding, at the same time: best evidence for it | OpenAI |
 | Skeptic agents | One per finding, at the same time: best evidence against it | OpenAI |
-| Judge | Strong, mixed, weak or unsure, with the reason | Claude, so OpenAI doesn't mark its own work |
+| Judge | Holds up, mixed, does not hold up or not enough evidence, with the reason and a conclusion | Claude, so OpenAI doesn't mark its own work |
 | Extra search | Once at most, only for what the judge is missing | OpenAI |
 | Writer | Answer, confidence, both sides, what would change it, topics not covered | OpenAI |
 | Sentence check | Removes every sentence its evidence doesn't support | Claude |
@@ -34,11 +34,11 @@ and speed.
 | Limit | One question | Normal use | Follow-up |
 |---|---|---|---|
 | Findings | 3 | 2-3 | 1 |
-| Web searches | 10 | 7 | 2 |
-| AI calls, retries included | 25 | 10-12 | 10 |
+| Web searches | 10 | 7-9 | 2 |
+| AI calls, retries included | 25 | 10-14 | 10 |
 | Extra rounds | 1 | 0-1 | 0 |
-| Time, not counting the wait for approval | 3 minutes | to measure | 1 minute |
-| AI cost | $0.05 | 1-2 cents expected, to measure | $0.02 |
+| Time, not counting the wait for approval | 3 minutes | 33-45 seconds | 1 minute |
+| AI cost | $0.05 | about 1 cent | $0.02 |
 
 - Code enforces these, and each gets a test proving the run stops. Enough budget is always kept for the
   judge, the writer and the sentence check. A report cut short says "Stopped at the limit, evidence is

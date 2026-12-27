@@ -28,9 +28,9 @@ def test_one_limit_can_be_changed_from_the_environment(monkeypatch):
     "mistake",
     [
         {"max_searches": 6},
-        {"max_ai_calls": 12},
+        {"max_ai_calls": 15},
         {"max_seconds": 60},
-        {"max_cost_usd": "0.02"},
+        {"max_cost_usd": "0.021"},
         {"max_cost_usd": "NaN"},
         {"max_cost_usd": "Infinity"},
         {"max_seconds": "inf"},

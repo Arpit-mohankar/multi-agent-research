@@ -3,7 +3,7 @@
 from decimal import Decimal
 from pathlib import Path
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ENV_FILE = Path(__file__).parents[1] / ".env"
@@ -22,10 +22,10 @@ class RunLimits(BaseModel):
     max_seconds: float = Field(default=180, gt=0, allow_inf_nan=False)
     max_cost_usd: Decimal = Field(default=Decimal("0.05"), gt=0)
 
-    # Kept back from the research so the judge and the writer can always finish. Each gets this
-    # much, for one call and all its retries.
-    reserved_seconds: float = Field(default=30, ge=0, allow_inf_nan=False)
-    reserved_cost_usd: Decimal = Field(default=Decimal("0.01"), ge=0)
+    # Kept back from the research so the judge, the writer and the sentence check can always finish.
+    # Each gets this much, for one call and all its retries.
+    reserved_seconds: float = Field(default=20, ge=0, allow_inf_nan=False)
+    reserved_cost_usd: Decimal = Field(default=Decimal("0.007"), ge=0)
 
     @property
     def reserved_ai_calls(self) -> int:
@@ -40,11 +40,11 @@ class RunLimits(BaseModel):
             raise ValueError(
                 f"max_searches must be at least {first_round_calls} for this plan size"
             )
-        if self.max_ai_calls < first_round_calls + 2 * self.reserved_ai_calls:
-            raise ValueError("max_ai_calls is too low to research, judge and write")
-        if self.max_seconds <= 2 * self.reserved_seconds:
+        if self.max_ai_calls < first_round_calls + 3 * self.reserved_ai_calls:
+            raise ValueError("max_ai_calls is too low to research, judge, write and check")
+        if self.max_seconds <= 3 * self.reserved_seconds:
             raise ValueError("max_seconds leaves no time for research")
-        if self.max_cost_usd <= 2 * self.reserved_cost_usd:
+        if self.max_cost_usd <= 3 * self.reserved_cost_usd:
             raise ValueError("max_cost_usd leaves no money for research")
         return self
 
@@ -64,3 +64,17 @@ class Settings(BaseSettings):
 
     run: RunLimits = RunLimits()
     site: SiteLimits = SiteLimits()
+
+    openai_api_key: SecretStr = SecretStr("")
+    anthropic_api_key: SecretStr = SecretStr("")
+    tavily_api_key: SecretStr = SecretStr("")
+
+    langsmith_tracing: bool = False
+    langsmith_api_key: SecretStr = SecretStr("")
+    langsmith_project: str = "multi-agent-research"
+
+    # The judge and the sentence check come from another company than the agents they check.
+    agent_model: str = "gpt-6-luna"
+    checker_model: str = "claude-haiku-5-5"
+    call_timeout_seconds: float = Field(default=40, gt=0)
+    pages_per_search: int = Field(default=5, ge=1, le=20)

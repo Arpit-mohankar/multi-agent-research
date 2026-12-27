@@ -11,7 +11,14 @@ SECONDS_BEFORE_RETRY = 1.0
 
 
 class TemporaryFailure(Exception):
-    """Slow or busy service: worth another try."""
+    """Slow or busy service, or a reply we can't use: worth another try.
+
+    `cost_usd` is what the failed try cost. None means unknown, so the full estimate is charged.
+    """
+
+    def __init__(self, message: str = "", cost_usd: Decimal | None = None) -> None:
+        super().__init__(message)
+        self.cost_usd = cost_usd
 
 
 class OutOfCredit(Exception):
@@ -36,7 +43,11 @@ async def ask[R: Reply](
             async with budget.ai_call(step, max_cost_usd) as call:
                 if attempt:
                     await asyncio.sleep(wait)
-                reply = await send()
+                try:
+                    reply = await send()
+                except TemporaryFailure as failure:
+                    call.cost_usd = failure.cost_usd
+                    raise
                 call.cost_usd = reply.cost_usd
                 return reply
         except TemporaryFailure:
