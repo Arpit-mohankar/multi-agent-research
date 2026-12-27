@@ -4,10 +4,11 @@ The plan is in [PLAN.md](PLAN.md). To resume: read "Now", then continue at the f
 Tick a box only when its check has passed, then update "Now" and add a line to the log.
 
 ## Now
-- **Phase:** 1, on the branch `phase-1-agents`, at the checkpoint. **Not passed yet:** the skeptic made no
-  difference in the small eval, so no pages are built until this is settled
-- **Next step:** a harder test, where one-sided sources can mislead
-- **Waiting on the owner:** a yes to writing and running it
+- **Phase:** 1, on the branch `phase-1-agents`, at the checkpoint. The agents judge well, but the skeptic
+  failed its test twice, so by the rule it must change
+- **Next step:** replace the skeptic and the extra round with one "second look" round: findings about to be
+  accepted get a search against them, unsure ones get a search for what is missing. Then test it again
+- **Waiting on the owner:** a yes to that change
 
 ## Phases
 ### 0. Project setup and the limits
@@ -72,3 +73,9 @@ Tick a box only when its check has passed, then update "Now" and add a line to t
   as it is if it lets through at least 3 fewer false statements and doesn't reject more true ones. If not,
   it only checks findings the judge is about to accept, and the project isn't described as "the skeptic
   cuts wrong findings".
+- 2026-12-27: harder test run twice each way: 57 searches, $0.224. False statements let through: 0 of 32
+  with the skeptic, 0 of 32 without. Clearly caught: 32 with, 30 without; the difference is one statement
+  (intermittent fasting), called mixed both times. True statements accepted: 13 of 16 both ways, none
+  rejected. **By the rule fixed before the run, the skeptic doesn't stay as it is.**
+- What the tests don't show: the statements and searches were written by us, not by the lead agent, and
+  there are only 32 different false statements, so a small error rate could still be hidden.
