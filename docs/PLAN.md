@@ -16,56 +16,81 @@ evidence for **and** against each one, and says which hold up and how sure it is
 | Your approval | Edit, swap in a left-out topic, approve or cancel | none |
 | Research agents | One per finding, at the same time: best evidence for it | OpenAI |
 | Skeptic agents | One per finding, at the same time: best evidence against it | OpenAI |
-| Judge | Strong, mixed or weak, with the reason | Claude, so OpenAI doesn't mark its own work |
+| Judge | Strong, mixed, weak or unsure, with the reason | Claude, so OpenAI doesn't mark its own work |
 | Extra search | Once at most, only for what the judge is missing | OpenAI |
 | Writer | Answer, confidence, both sides, what would change it, topics not covered | OpenAI |
+| Sentence check | Removes every sentence its evidence doesn't support | Claude |
 
-**Checked by code, not by AI:** every quote must really be on its page. Each source gets a score for who
-published it, whether it is the original, how recent it is, and whether separate sources agree. Copies of
-one report count once.
+**Checked by code, not by AI:** every quote must really be on its page, and every number in the report
+must be in the evidence it cites. Each source gets a score for who published it and how recent it is;
+near-identical texts count once.
 
-## Limits for one question
-| Limit | Maximum | Normal use |
-|---|---|---|
-| Findings | 3 | 2-3 |
-| Web searches | 10 | 7 |
-| AI calls, retries included | 25 | 9-11 |
-| Extra rounds | 1 | 0-1 |
-| Time, not counting the wait for approval | 3 minutes | to measure |
-| AI cost | $0.05 | 1-2 cents expected, to measure |
+**Audit trail:** every agent records each step in plain words: searches, pages, quotes kept or rejected
+with the reason, the judge's reasons, removed sentences, time and cost. The same records feed the live
+progress and the "How we got this answer" page. LangSmith is the developer's view: full prompts, errors
+and speed.
+
+## Limits
+| Limit | One question | Normal use | Follow-up |
+|---|---|---|---|
+| Findings | 3 | 2-3 | 1 |
+| Web searches | 10 | 7 | 2 |
+| AI calls, retries included | 25 | 10-12 | 10 |
+| Extra rounds | 1 | 0-1 | 0 |
+| Time, not counting the wait for approval | 3 minutes | to measure | 1 minute |
+| AI cost | $0.05 | 1-2 cents expected, to measure | $0.02 |
 
 - Code enforces these, and each gets a test proving the run stops. Enough budget is always kept for the
-  judge and writer, and a report cut short says "Stopped at the limit, evidence is incomplete".
-- It stops early if the judge is sure, nothing new is found, or you press Cancel.
-- For the whole site: free questions per user, an hourly limit, and AI spending of at most $1 a day.
+  judge, the writer and the sentence check. A report cut short says "Stopped at the limit, evidence is
+  incomplete".
+- It stops early if the judge is sure, nothing new is found, or the user presses Cancel.
+- For the whole site: 5 questions per user, 10 questions an hour, and AI spending of at most $1 a day.
 - An unapproved plan expires after 24 hours. A double click starts one run. A run cut off by a restart is
   marked failed and never restarts by itself. If API credit runs out, the run stops at once.
 - **Tavily:** 1,000 free credits a month; a basic search costs 1, so 100-140 questions a month. We use
   basic search only. Keep Tavily's pay-as-you-go **off**: at $0.008 a search, 10 searches would cost
   $0.08, more than the AI.
 
-## What is new and what is reused
+## Digging deeper
+- **Question about a report** (5 per report): answered from the saved evidence if possible. If not, one
+  small round: one search for, one against, then judge and writer. It never loops.
+- **Dig deeper** on a finding or a left-out topic: a new question with the topic filled in, linked to the
+  first report. Same approval and limits as any question, and it counts as one.
+
+## Tech stack
+| Part | Used |
+|---|---|
+| Agents | Python 3.12, LangGraph, OpenAI `gpt-6-luna`, Claude `claude-haiku-5-5`, Tavily basic search |
+| Backend | FastAPI, Pydantic, SQLModel, PostgreSQL 16, Server-Sent Events, Google sign-in |
+| Frontend | React 19, TypeScript, Vite, Tailwind, shadcn/ui |
+| Monitoring | LangSmith, JSON logs, health checks |
+| Tests | pytest, ruff, Vitest |
+| Deployment | Docker Compose, Nginx, GitHub Actions, GHCR, the AutoShield server, DuckDNS |
+
 - **Written new:** agents, prompts, database, API, tests, evals.
 - **Reused from our own earlier work, each file checked first:** page design, Docker, Nginx, GitHub
   Actions, LangSmith tracing, logs, health checks.
-- **Not copied:** any DeepDive code or prompts. The README will thank it as the inspiration.
-- **Stack:** Python, LangGraph, FastAPI, Postgres, React with shadcn/ui, Docker, on the AutoShield server.
+- **Not copied:** any DeepDive code or prompts. The README thanks it as the inspiration.
 
 ## Phases
 | # | Phase | Done when |
 |---|---|---|
-| 0 | Project setup and the limits | Every limit has a passing test |
-| 1 | The agents, run from the terminal | One choice and one open question finish for real; cost measured |
-| 2 | Database, API, approval step, Google sign-in | A run can be planned, approved, cancelled and read back |
-| 3 | React pages | Plan editor, live progress and report work in a real browser |
+| 0 | Project setup and the limits | Every limit of a question has a passing test |
+| 1 | Agents, sentence check, recorded steps, LangSmith, small eval; run from the terminal | One choice and one open question finish for real; cost measured. **Checkpoint below** |
+| 2 | Database, API, approval, Google sign-in, follow-ups, dig deeper, saved steps | A run can be planned, approved, cancelled, read back and followed up |
+| 3 | React pages: ask, plan editor, live progress, report, audit, history, sharing, PDF, privacy, terms | They work in a real browser, on a phone size and in dark mode |
 | 4 | Deployment setup | Deploy and rollback work locally |
 | 5 | Go live | Site works over HTTPS and AutoShield is still healthy |
-| 6 | Evals | Measured on questions with known answers, including planted wrong findings |
+| 6 | Full eval, about 30 claims labelled by the owner, final README | Real numbers are in the README |
 
-**Not in the first version:** follow-up questions, share links, reading PDFs.
+**Checkpoint after phase 1:** the small eval runs the same questions with and without the skeptic. If the
+skeptic doesn't catch more wrong findings, the agents are fixed before any page is built.
+
+**Closed to new features after this list.** Later, if ever: reusing old research with pgvector, admin
+pages, reading PDFs, smarter detection of copied news stories.
 
 ## Needed from the owner
-- **Before phase 1:** copy the API keys into the new `backend/.env`; set monthly spending limits at OpenAI
-  and Anthropic
+- **Before phase 1:** monthly spending limits at OpenAI and Anthropic
+- **Before each eval:** a yes to its cost
 - **Before phase 5:** a GitHub repo, a DuckDNS name and a Google sign-in client
-- **Before phase 6:** a yes to the eval cost
+- **In phase 6:** labelling about 30 claims
