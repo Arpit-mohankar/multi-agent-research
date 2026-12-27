@@ -89,6 +89,7 @@ class Settings(BaseSettings):
 
     database_url: str = "postgresql+psycopg://research:research@127.0.0.1:5433/research"
     site_url: str = "http://localhost:5174"
+    git_sha: str = "dev"  # the version that is running, set in the Docker image
     contact_email: str = ""  # shown on the privacy page
     example_ids: list[UUID] = []  # shared reports to show on the home page
     session_secret: SecretStr = SecretStr("")

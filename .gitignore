@@ -13,3 +13,6 @@ dist/
 
 # questions run from the terminal
 /backend/runs/
+
+# database backups made by deploy.sh
+/backups/

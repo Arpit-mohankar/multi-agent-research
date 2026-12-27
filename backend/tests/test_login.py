@@ -73,4 +73,7 @@ async def test_the_developer_login_exists_only_when_it_is_on(database_url):
 
 async def test_health_needs_no_login(database_url):
     async with open_site(database_url) as site:
-        assert (await (await site.visitor()).get("/api/health")).json() == {"status": "ok"}
+        assert (await (await site.visitor()).get("/api/health")).json() == {
+            "status": "ok",
+            "commit": "dev",
+        }

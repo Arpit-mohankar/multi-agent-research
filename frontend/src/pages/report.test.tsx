@@ -15,6 +15,21 @@ import {
   step,
 } from '@/test/helpers'
 
+test('live steps connect again after an error page, where the browser gives up', async () => {
+  vi.stubGlobal('EventSource', FakeEvents)
+  let status: 'running' | 'failed' = 'running'
+  serve({ 'GET /api/questions/q1': () => question({ status, problem: 'It was restarted.' }) })
+  open('/questions/q1')
+  await screen.findByText('Finding evidence', { selector: 'mark' })
+  const first = FakeEvents.last
+  first.readyState = FakeEvents.CLOSED
+  act(() => first.send('error'))
+  await waitFor(() => expect(FakeEvents.last).not.toBe(first), { timeout: 4000 })
+  status = 'failed'
+  act(() => FakeEvents.last.send('end', { status }))
+  await screen.findByText(/It was restarted/)
+})
+
 test('live steps appear once, and the report follows when they end', async () => {
   vi.stubGlobal('EventSource', FakeEvents)
   let status: 'running' | 'done' = 'running'

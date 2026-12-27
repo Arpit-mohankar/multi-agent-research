@@ -21,6 +21,8 @@ export function stageOf(steps: Step[]): number {
   return stage
 }
 
+const RETRY_AFTER = 3000
+
 /** Follow the live steps. `onEnd` is called once nothing is running any more. */
 export function useSteps(questionId: string, onEnd: () => void) {
   const [steps, setSteps] = useState<Step[]>([])
@@ -31,20 +33,32 @@ export function useSteps(questionId: string, onEnd: () => void) {
   })
 
   useEffect(() => {
-    // On a dropped connection the browser reconnects and says which step it saw last.
-    const source = new EventSource(`/api/questions/${questionId}/events`)
-    source.addEventListener('step', (message) => {
-      const step = JSON.parse((message as MessageEvent<string>).data) as Step
-      setLost(false)
-      setSteps((old) => (old.some((s) => s.id === step.id) ? old : [...old, step]))
-    })
-    source.addEventListener('end', () => {
+    let source: EventSource
+    let retry: ReturnType<typeof setTimeout>
+    const connect = () => {
+      source = new EventSource(`/api/questions/${questionId}/events`)
+      source.addEventListener('step', (message) => {
+        const step = JSON.parse((message as MessageEvent<string>).data) as Step
+        setLost(false)
+        setSteps((old) => (old.some((s) => s.id === step.id) ? old : [...old, step]))
+      })
+      source.addEventListener('end', () => {
+        source.close()
+        end.current()
+      })
+      source.addEventListener('error', () => {
+        setLost(true)
+        // The browser reconnects after a dropped connection, but gives up after an error page, which
+        // Nginx sends while the API restarts.
+        if (source.readyState === EventSource.CLOSED) retry = setTimeout(connect, RETRY_AFTER)
+      })
+      source.addEventListener('open', () => setLost(false))
+    }
+    connect()
+    return () => {
+      clearTimeout(retry)
       source.close()
-      end.current()
-    })
-    source.addEventListener('error', () => setLost(true))
-    source.addEventListener('open', () => setLost(false))
-    return () => source.close()
+    }
   }, [questionId])
 
   return { steps, lost }

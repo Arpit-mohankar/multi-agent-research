@@ -165,6 +165,19 @@ class Jobs:
             except Exception:
                 log.exception("The result of %s could not be saved", row_id)
         del self._budgets[row_id]
+        used = budget.usage
+        log.info(
+            "Finished",
+            extra={
+                "job": table.__name__,
+                "id": row_id,
+                "status": result["status"],
+                "seconds": round(used.seconds, 1),
+                "searches": used.searches,
+                "ai_calls": used.ai_calls,
+                "cost_usd": used.cost_usd,
+            },
+        )
 
 
 async def _outcome(run: Run, work: Work) -> dict[str, Any]:

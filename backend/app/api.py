@@ -171,9 +171,10 @@ class StepShown(BaseModel, from_attributes=True):
 
 
 @router.get("/health")
-async def health(session: SessionUsed) -> dict[str, str]:
+async def health(session: SessionUsed, settings: SettingsUsed) -> dict[str, str]:
+    """Ready to work: the database answers. A deploy waits until it sees its own commit here."""
     await session.execute(text("select 1"))
-    return {"status": "ok"}
+    return {"status": "ok", "commit": settings.git_sha}
 
 
 @router.get("/site")
