@@ -73,7 +73,7 @@ class SiteLimits(BaseModel):
 
     model_config = ConfigDict(frozen=True)
 
-    questions_per_user: int = Field(default=5, ge=0)
+    questions_per_user: int = Field(default=3, ge=0)
     questions_per_hour: int = Field(default=10, ge=0)
     follow_ups_per_report: int = Field(default=5, ge=0)
     hours_to_approve: float = Field(default=24, gt=0)

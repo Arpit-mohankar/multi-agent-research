@@ -73,7 +73,7 @@ async def test_a_question_from_start_to_finish(database_url):
 
         history = (await user.get("/api/questions")).json()
         assert [(row["text"], row["status"]) for row in history] == [(QUESTION, "done")]
-        assert (await user.get("/api/me")).json()["questions_left"] == 4
+        assert (await user.get("/api/me")).json()["questions_left"] == 2
 
 
 async def test_nobody_else_can_see_or_touch_a_question(database_url):
@@ -215,7 +215,7 @@ async def test_a_question_that_cannot_be_researched_says_why_and_counts(database
         user = await site.visitor("asha")
         question = await wait_for(user, await ask(user), "refused")
         assert question["problem"] == "This is private."
-        assert (await user.get("/api/me")).json()["questions_left"] == 4
+        assert (await user.get("/api/me")).json()["questions_left"] == 2
 
 
 @pytest.mark.parametrize(
@@ -232,7 +232,7 @@ async def test_our_own_failure_does_not_use_up_a_question(database_url, answer, 
         question = await wait_for(user, await ask(user), "failed")
         assert problem in question["problem"]
         assert "a bug" not in question["problem"]
-        assert (await user.get("/api/me")).json()["questions_left"] == 5
+        assert (await user.get("/api/me")).json()["questions_left"] == 3
 
 
 async def test_a_restart_marks_what_was_running_as_failed_and_starts_nothing(database_url):
@@ -282,10 +282,11 @@ async def refused_with(client) -> str:
     return response.json()["code"]
 
 
-async def test_five_questions_a_user_and_cancelled_ones_count(database_url):
+@pytest.mark.parametrize("two_that_count", [("done", "cancelled"), ("expired", "refused")])
+async def test_three_questions_a_user_and_cancelled_ones_count(database_url, two_that_count):
     async with open_site(database_url) as site:
         user, user_id = await site.visitor("asha"), await site.add_user("asha")
-        for status in ("done", "cancelled", "expired", "refused", "failed"):
+        for status in (*two_that_count, "failed"):
             await add_question(site, user_id, status=status)
         assert (await user.get("/api/me")).json()["questions_left"] == 1
         await planned(user)
@@ -490,7 +491,7 @@ async def test_dig_deeper_is_a_new_question_that_knows_the_first(database_url):
         asked = models.asked(prompts.LeadAnswer)
         assert "deeper" not in asked[0].text
         assert QUESTION in asked[1].text
-        assert (await user.get("/api/me")).json()["questions_left"] == 3
+        assert (await user.get("/api/me")).json()["questions_left"] == 1
 
 
 async def test_a_shared_report_can_be_read_by_anyone_until_it_is_unshared(database_url):

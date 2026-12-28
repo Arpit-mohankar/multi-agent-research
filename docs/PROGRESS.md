@@ -8,7 +8,8 @@ Tick a box only when its check has passed, then update "Now" and add a line to t
   live at https://multi-agent-research.duckdns.org
 - **Next step:** the unticked boxes under phase 5, in that order. The details are in
   [DEPLOYMENT.md](DEPLOYMENT.md)
-- **Waiting on the owner:** publishing the Google app and a separate Anthropic key
+- **Waiting on the owner:** a separate Anthropic key, and spending limits on all three
+  accounts
 
 ## Phases
 ### 0. Project setup and the limits
@@ -80,7 +81,7 @@ Then:
 - [x] Server setup: folder, HTTPS certificate, Nginx site, deploy key
 - [x] Keys typed in on the server by the owner
 - [x] First deploy; from now on every push to `main` that passes the tests goes live
-- [ ] Owner: give Google the addresses of the homepage and the privacy page, then publish the app
+- [x] Google has the addresses of the homepage and the privacy page, and the app is published
 - [x] Sign in with a real Google account and ask one real question on the live site
 - [x] Check: the site works over HTTPS and AutoShield is still healthy
 
@@ -204,3 +205,5 @@ Then:
   12 AI calls, $0.012. Its conclusion was removed by mistake: the figure check didn't know that "12 LPA" and
   "₹8L" mean lakh, and never checked a figure such as "₹99L". Both fixed with tests; on the saved data of
   that question all four removed texts now pass.
+- 2026-12-29: the Google app is published, so anyone with a Google account can sign in.
+- 2026-12-29: 3 questions per user instead of 5, decided by the owner. Questions asked before the change count.
