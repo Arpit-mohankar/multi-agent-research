@@ -4,12 +4,11 @@ The plan is in [PLAN.md](PLAN.md). To resume: read "Now", then continue at the f
 Tick a box only when its check has passed, then update "Now" and add a line to the log.
 
 ## Now
-- **Phase:** 5, go live, on the branch `phase-5-go-live`. Phase 4 is merged. Nothing is on a server or on
-  GitHub yet
+- **Phase:** 5, go live, on the branch `phase-5-go-live`. The code is public on GitHub. The site is
+  live at https://multi-agent-research.duckdns.org
 - **Next step:** the unticked boxes under phase 5, in that order. The details are in
   [DEPLOYMENT.md](DEPLOYMENT.md)
-- **Waiting on the owner:** separate keys for the server, the contact email for the
-  privacy page, and a yes to the steps marked "ask first"
+- **Waiting on the owner:** publishing the Google app and a separate Anthropic key
 
 ## Phases
 ### 0. Project setup and the limits
@@ -71,16 +70,19 @@ Owner:
 - [x] DuckDNS name that points to the server: `multi-agent-research.duckdns.org`
 - [x] Google: new project, consent screen (External, no logo), web client with the live address and
       two for localhost
-- [ ] Separate OpenAI, Anthropic and Tavily keys for the server, with monthly limits; Tavily pay-as-you-go off
+- [ ] Separate keys for the server, with monthly limits; Tavily pay-as-you-go off. OpenAI and Tavily have
+      their own key; Anthropic still shares one with development
 
 Then:
-- [ ] Ask first: use GitHub's private address in all local commits, before the repo is public
-- [ ] Ask first: create the public GitHub repo and push `main`; the tests and the ARM images must pass there
+- [x] GitHub's private address used in all commits, before the repo was public
+- [x] Public GitHub repo created and `main` pushed; the tests and the ARM images pass there
 - [x] Looked at free memory (600 MB) and disk space (5 GB) on the server, changing nothing
-- [ ] Ask first: server setup, keys typed in by the owner, deploy key, first deploy
+- [x] Server setup: folder, HTTPS certificate, Nginx site, deploy key
+- [x] Keys typed in on the server by the owner
+- [x] First deploy; from now on every push to `main` that passes the tests goes live
 - [ ] Owner: give Google the addresses of the homepage and the privacy page, then publish the app
-- [ ] Sign in with a real Google account and ask one real question on the live site
-- [ ] Check: the site works over HTTPS and AutoShield is still healthy
+- [x] Sign in with a real Google account and ask one real question on the live site
+- [x] Check: the site works over HTTPS and AutoShield is still healthy
 
 ### 6. Full eval, hand labels, final README
 - [ ] Skeptic test on new statements, with and without the stricter rule for evidence against (see PLAN.md)
@@ -192,3 +194,13 @@ Then:
 - 2026-12-28: a real Google sign-in works on localhost, with a new Google project that has no API keys. The
   app stays in "Testing" for now: Google wants the homepage and privacy page addresses before publishing.
 - 2026-12-29: the server has room: 1,013 MB of memory available and 19 GB of disk space.
+- 2026-12-29: public on GitHub after a scan of the whole history for keys. The tests, the deploy and rollback
+  test and both ARM builds pass there; the deploy job is skipped until the server is set up.
+- 2026-12-29: server set up next to AutoShield, which kept running. The address answers over HTTPS with an
+  error page until the first deploy.
+- 2026-12-29: first deploy. With both sites running the server has 724 MB of memory available; this site's API
+  uses 209 MB just after starting.
+- 2026-12-29: first real question on the live site: 68 s (10 for the plan, 58 for the research), 8 searches,
+  12 AI calls, $0.012. Its conclusion was removed by mistake: the figure check didn't know that "12 LPA" and
+  "₹8L" mean lakh, and never checked a figure such as "₹99L". Both fixed with tests; on the saved data of
+  that question all four removed texts now pass.
