@@ -55,10 +55,25 @@ def is_heading_of(heading: str, quote: str, page_text: str) -> bool:
     return len(between) <= LONGEST_TABLE and not re.search(r"table\d", between)
 
 
-# In "1.43 to 1.46 billion" and "20-30 lakh" both numbers have the same unit.
+_CURRENCY = r"(?:₹|\bRs\.?|\bINR)\s*"
+
+# In "1.43 to 1.46 billion" and "₹20-₹30 lakh" both numbers have the same unit.
 _RANGE = re.compile(
-    rf"(\d)(\s*(?:-|\u2013|to|and)\s*)(\d[\d,.]*[\s-]({'|'.join(_SCALES)})\b)", re.IGNORECASE
+    rf"(\d)(\s*(?:-|\u2013|to|and)\s*)(?:{_CURRENCY})?(\d[\d,.]*[\s-]({'|'.join(_SCALES)})\b)",
+    re.IGNORECASE,
 )
+
+# Indian pay: "12 LPA" is 12 lakh a year, "₹8L" is 8 lakh. A bare "5 L" may be litres, so L and Cr
+# only count after a currency.
+_LPA = re.compile(r"(\d)[\s-]*LPA\b", re.IGNORECASE)
+_SHORT_UNIT = re.compile(
+    rf"({_CURRENCY}\d[\d,.]*(?:\s*(?:-|\u2013|to|and)\s*\d[\d,.]*)?)\s*(L|Cr)\b", re.IGNORECASE
+)
+
+
+def _with_full_units(text: str) -> str:
+    text = _LPA.sub(r"\1 lakh", text)
+    return _SHORT_UNIT.sub(lambda m: f"{m[1]} {'lakh' if m[2].lower() == 'l' else 'crore'}", text)
 
 
 _WORDS = (
@@ -76,7 +91,8 @@ def _with_digits(text: str) -> str:
 def _numbers(text: str) -> list[tuple[str, Decimal, Decimal]]:
     """Each number as written, its value, and the size of its last digit."""
     found = []
-    text = _RANGE.sub(r"\1 \4 to \3", unicodedata.normalize("NFKC", text))
+    text = _with_full_units(unicodedata.normalize("NFKC", text))
+    text = _RANGE.sub(r"\1 \4 to \3", text)
     for digits, scale_word in _NUMBER.findall(text):
         scale = _SCALES.get(scale_word.lower(), 1)
         number = Decimal(digits.replace(",", ""))
