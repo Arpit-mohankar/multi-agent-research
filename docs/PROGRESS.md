@@ -4,11 +4,12 @@ The plan is in [PLAN.md](PLAN.md). To resume: read "Now", then continue at the f
 Tick a box only when its check has passed, then update "Now" and add a line to the log.
 
 ## Now
-- **Phase:** 4 is finished on the branch `phase-4-deployment`. Nothing is on a server or on GitHub yet
-- **Next step:** merge phase 4, then phase 5, go live. The steps are in [DEPLOYMENT.md](DEPLOYMENT.md)
-- **Waiting on the owner, before phase 5:** a public GitHub repo, a DuckDNS name, a Google sign-in client,
-  a contact email for the privacy page (`CONTACT_EMAIL`), separate keys for the server and a monthly
-  spending limit at OpenAI and Anthropic
+- **Phase:** 5, go live, on the branch `phase-5-go-live`. Phase 4 is merged. Nothing is on a server or on
+  GitHub yet
+- **Next step:** the unticked boxes under phase 5, in that order. The details are in
+  [DEPLOYMENT.md](DEPLOYMENT.md)
+- **Waiting on the owner:** separate keys for the server, the contact email for the
+  privacy page, and a yes to the steps marked "ask first"
 
 ## Phases
 ### 0. Project setup and the limits
@@ -43,7 +44,7 @@ Tick a box only when its check has passed, then update "Now" and add a line to t
 - [x] Follow-ups with their own limits, each tested; dig deeper
 - [x] Steps saved for the audit page, and shown live
 - [x] Check: a run can be planned, approved, cancelled, read back and followed up, with real services
-- [ ] Sign in with a real Google account (needs the owner's Google client; before phase 5)
+- [x] Sign in with a real Google account, on localhost
 
 ### 3. React pages
 - [x] Ask, sign in, history; a question typed before signing in is kept
@@ -66,6 +67,21 @@ Tick a box only when its check has passed, then update "Now" and add a line to t
 - [x] Check: deploy and rollback work locally, with real containers
 
 ### 5. Go live
+Owner:
+- [x] DuckDNS name that points to the server: `multi-agent-research.duckdns.org`
+- [x] Google: new project, consent screen (External, no logo), web client with the live address and
+      two for localhost
+- [ ] Separate OpenAI, Anthropic and Tavily keys for the server, with monthly limits; Tavily pay-as-you-go off
+
+Then:
+- [ ] Ask first: use GitHub's private address in all local commits, before the repo is public
+- [ ] Ask first: create the public GitHub repo and push `main`; the tests and the ARM images must pass there
+- [x] Looked at free memory (600 MB) and disk space (5 GB) on the server, changing nothing
+- [ ] Ask first: server setup, keys typed in by the owner, deploy key, first deploy
+- [ ] Owner: give Google the addresses of the homepage and the privacy page, then publish the app
+- [ ] Sign in with a real Google account and ask one real question on the live site
+- [ ] Check: the site works over HTTPS and AutoShield is still healthy
+
 ### 6. Full eval, hand labels, final README
 - [ ] Skeptic test on new statements, with and without the stricter rule for evidence against (see PLAN.md)
 
@@ -173,3 +189,6 @@ Tick a box only when its check has passed, then update "Now" and add a line to t
   live steps reach the page in about a second.
 - Not tested yet: the ARM images (GitHub builds them), a real certificate, GitHub Actions itself, and
   signing in with a real Google account. These need phase 5.
+- 2026-12-28: a real Google sign-in works on localhost, with a new Google project that has no API keys. The
+  app stays in "Testing" for now: Google wants the homepage and privacy page addresses before publishing.
+- 2026-12-29: the server has room: 1,013 MB of memory available and 19 GB of disk space.

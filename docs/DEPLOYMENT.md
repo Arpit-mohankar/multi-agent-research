@@ -40,6 +40,9 @@ doesn't happen within 3 minutes, it puts the previous version back and the job t
    create an OAuth client of type *Web application*. Under **Authorized JavaScript origins** add
    `https://<name>.duckdns.org`. To try it on your own computer, also add `http://localhost` and
    `http://localhost:5174`. No redirect address is needed.
+   Under **Audience** choose *External* and add yourself as a test user. While the app is in testing, only
+   people on that list can sign in. **Publish the app** once the site is live: Google asks for the address
+   of the homepage and of the privacy page first (**Branding**).
 4. **Keys:** make separate keys for the server, each with a low monthly spending limit. Keep Tavily's
    pay-as-you-go off.
 5. **Server** (on the server):
