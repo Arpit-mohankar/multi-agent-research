@@ -166,3 +166,24 @@ def test_numbers_joined_in_a_table_row():
     row = ["Over-speeding,3,45,024,82,124,46,075"]
     assert unknown_numbers("3,45,024, then 82,124 and 46,075", row) == []
     assert unknown_numbers("It was 45,024 or 24,82,124.", row) == ["45,024", "24,82,124"]
+
+
+@pytest.mark.parametrize(
+    ("sentence", "source"),
+    [
+        ("Between about ₹5 and ₹12 lakh.", "Fresher (0\u20132 yrs),₹5 \u2013 12 LPA"),
+        ("Pay starts at ₹4 lakh.", "range from Rs 4-8 LPA"),
+        ("A median of ₹5 lakh.", "₹3.5L \u2013 ₹8L (median ₹5L)"),
+        ("Top pay is ₹14-28 lakh.", "product roles at ₹14\u201328L"),
+        ("Pay of ₹8L.", "₹8 lakh"),
+        ("A budget of Rs 2.5 crore.", "Rs. 2.5Cr"),
+    ],
+)
+def test_short_indian_units(sentence, source):
+    assert unknown_numbers(sentence, [source]) == []
+
+
+def test_short_indian_units_are_still_checked():
+    assert unknown_numbers("Pay reaches ₹99L.", ["₹8L"]) == ["99 lakh"]
+    assert unknown_numbers("Pay reaches 15 LPA.", ["₹5 \u2013 12 LPA"]) == ["15 lakh"]
+    assert unknown_numbers("It costs ₹5 lakh.", ["a 5 L tank"]) == ["5 lakh"]
