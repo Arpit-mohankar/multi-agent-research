@@ -69,7 +69,7 @@ export const site: Site = {
   dev_login: true,
   contact_email: 'help@example.org',
   tracing: false,
-  questions_per_user: 5,
+  questions_per_user: 3,
   examples: [],
 }
 

@@ -43,7 +43,7 @@ and speed.
   judge, the writer and the sentence check. A report cut short says "Stopped at the limit, evidence is
   incomplete".
 - It stops early if the judge is sure, nothing new is found, or the user presses Cancel.
-- For the whole site: 5 questions per user, 10 questions an hour, and AI spending of at most $1 a day. A
+- For the whole site: 3 questions per user, 10 questions an hour, and AI spending of at most $1 a day. A
   cancelled plan counts as a question; a failure on our side doesn't. One at a time for each user.
 - An unapproved plan expires after 24 hours. A double click starts one run. A run cut off by a restart is
   marked failed and never restarts by itself. If API credit runs out, the run stops at once.
