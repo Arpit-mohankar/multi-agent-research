@@ -70,9 +70,8 @@ export function StepsPage({ shared = false }: { shared?: boolean }) {
             })}
           </ol>
           <p className="border-t border-rule pt-3 text-soft">
-            Each claim has its own research agent, and they work at the same time. When the judge is
-            about to accept a claim, a skeptic looks for proof that it is wrong. When it can't
-            decide, one extra search is made.
+            Each claim has its own research agent, and they work at the same time. When the judge
+            can't decide about a claim, one extra search looks for what is missing.
           </p>
         </section>
       )}
@@ -138,6 +137,7 @@ function StepRow({ step, isFollowUp }: { step: Step; isFollowUp: boolean }) {
                   <q className="font-serif">{readableQuote(item.quote)}</q>
                 </p>
               ))}
+              {/* Reports from before 30 December 2026 had a skeptic. */}
               {concern && (
                 <p>
                   <span className="font-semibold">Its concern</span>: {concern}

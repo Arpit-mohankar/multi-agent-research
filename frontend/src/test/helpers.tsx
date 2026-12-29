@@ -78,7 +78,6 @@ export const signedIn = { name: 'Asha', email: 'asha@example.org', questions_lef
 const claim = (name: string) => ({
   text: `Claim ${name}`,
   search_for: `for ${name}`,
-  search_against: `against ${name}`,
 })
 
 export const plan = {

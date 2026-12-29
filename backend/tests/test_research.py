@@ -16,6 +16,7 @@ from app.report_text import report_text
 from app.types import Page, Sentence
 
 ACCEPTED = judge_answer(*(verdict(number, "holds_up") for number in (1, 2, 3)))
+UNDECIDED = judge_answer(*(verdict(n, "not_enough_evidence", f"missing {n}") for n in (1, 2, 3)))
 UNSURE = judge_answer(verdict(1), verdict(2, "not_enough_evidence", "missing year"))
 
 
@@ -48,12 +49,21 @@ def test_swap_keeps_the_number_of_findings_and_can_be_undone():
     assert after.swap(1, 0).findings == before.findings
 
 
+def test_plans_can_be_read_by_the_version_before_and_the_other_way_round():
+    """That version had a skeptic, and a rollback brings it back."""
+    saved = plan("A").model_dump(mode="json")
+    assert saved["findings"][0]["search_against"] == saved["left_out"][0]["search_against"] == ""
+    saved["findings"][0]["search_against"] = "against A"
+    assert type(plan("A")).model_validate(saved) == plan("A")
+    assert "search_against" not in str(prompts.LeadAnswer.model_json_schema())
+
+
 async def test_full_run():
-    run = make_run(FakeModels(JudgeAnswer=ACCEPTED))
+    run = make_run(FakeModels(JudgeAnswer=[UNDECIDED, ACCEPTED]))
     report = await research(run, plan("A", "B", "C"))
 
     assert run.engine.queries[:3] == ["for A", "for B", "for C"]
-    assert sorted(run.engine.queries[3:]) == ["against A", "against B", "against C"]
+    assert sorted(run.engine.queries[3:]) == ["missing 1", "missing 2", "missing 3"]
     assert {(e.finding, e.supports) for e in report.evidence} == {
         (number, side) for number in range(3) for side in (True, False)
     }
@@ -61,42 +71,33 @@ async def test_full_run():
     assert [s.text for s in report.details[0]] == ["Fraud leads."]
     assert report.notes == []
     assert run.budget.usage.searches == 6
-    assert run.budget.usage.ai_calls == 10  # 3 research, judge, 3 skeptic, judge, writer, check
+    assert run.budget.usage.ai_calls == 10  # 3 research, judge, 3 extra, judge, writer, check
     assert run.budget.usage.cost_usd == Decimal("0.010")
 
 
-async def test_the_skeptic_sees_the_evidence_and_the_judge_sees_the_concern():
-    run = make_run(FakeModels(JudgeAnswer=ACCEPTED))
-    await research(run, plan("A", "B"))
-    skeptics = [r for r in run.models.requests if r.instructions == prompts.SKEPTIC]
-    assert "Report for A" in skeptics[0].text
-    assert "Report for B" not in skeptics[0].text
-    first, second = run.models.asked(prompts.JudgeAnswer)
-    assert "Old data" not in first.text
-    assert "Old data" in second.text
-
-
-async def test_each_verdict_gets_the_second_look_that_fits_it():
+async def test_only_an_undecided_finding_gets_an_extra_search():
     judged = judge_answer(
         verdict(1, "holds_up"), verdict(2, "not_enough_evidence", "missing year"), verdict(3)
     )
     run = make_run(FakeModels(JudgeAnswer=judged))
     await research(run, plan("A", "B", "C"))
     assert run.engine.queries[:3] == ["for A", "for B", "for C"]
-    assert sorted(run.engine.queries[3:]) == ["against A", "missing year"]
+    assert sorted(run.engine.queries[3:]) == ["missing year"]
     assert len(run.models.asked(prompts.JudgeAnswer)) == 2
 
 
 async def test_the_second_judging_decides():
     after = judge_answer(verdict(1, "does_not_hold_up"), verdict(2, "holds_up"))
-    run = make_run(FakeModels(JudgeAnswer=[ACCEPTED, after]))
+    run = make_run(FakeModels(JudgeAnswer=[UNDECIDED, after]))
     report = await research(run, plan("A", "B"))
     assert [v.verdict for v in report.judgement.verdicts] == ["does_not_hold_up", "holds_up"]
     assert report.notes == []
 
 
-async def test_no_second_look_when_nothing_is_accepted_or_missing():
-    judged = judge_answer(verdict(1), verdict(2, "not_enough_evidence"))
+@pytest.mark.parametrize(
+    "judged", [ACCEPTED, judge_answer(verdict(1), verdict(2, "not_enough_evidence"))]
+)
+async def test_no_second_look_when_the_judge_asks_for_nothing(judged):
     run = make_run(FakeModels(JudgeAnswer=judged))
     await research(run, plan("A", "B"))
     assert run.engine.queries == ["for A", "for B"]
@@ -105,15 +106,15 @@ async def test_no_second_look_when_nothing_is_accepted_or_missing():
 
 
 async def test_if_the_second_judging_fails_the_first_verdicts_stay_and_the_report_says_so():
-    judged = [ACCEPTED, TemporaryFailure("busy")]
+    judged = [UNSURE, TemporaryFailure("busy")]
     run = make_run(FakeModels(JudgeAnswer=judged))
     report = await research(run, plan("A", "B"))
-    assert [v.verdict for v in report.judgement.verdicts] == ["holds_up", "holds_up"]
+    assert [v.verdict for v in report.judgement.verdicts] == ["mixed", "not_enough_evidence"]
     assert "verdicts rest on the first round" in report.notes[0]
     assert report.answer
 
 
-@pytest.mark.parametrize("judged", [ACCEPTED, UNSURE])
+@pytest.mark.parametrize("judged", [UNDECIDED, UNSURE])
 async def test_never_a_third_look(judged):
     run = make_run(FakeModels(JudgeAnswer=judged))
     await research(run, plan("A", "B"))
@@ -130,11 +131,11 @@ async def test_a_retry_uses_up_a_search_of_the_second_look_and_the_report_says_s
                 raise TemporaryFailure
             return pages
 
-    run = make_run(FakeModels(JudgeAnswer=ACCEPTED), engine=Flaky())
+    run = make_run(FakeModels(JudgeAnswer=UNDECIDED), engine=Flaky())
     run.budget = RunBudget(RunLimits(), Usage(searches=1))
     report = await research(run, plan("A", "B", "C"))
     assert run.budget.usage.searches == 7
-    assert sum(query.startswith("against") for query in run.engine.queries) == 1
+    assert sum(query.startswith("missing") for query in run.engine.queries) == 1
     assert "the limit for web searches" in report.notes[-1]
     assert report.answer
 
@@ -152,7 +153,7 @@ async def test_no_second_judging_when_the_extra_search_finds_nothing():
     class EmptyExtra(FakeModels):
         def ReaderAnswer(self, request):
             if request.instructions == prompts.EXTRA:
-                return prompts.ReaderAnswer(passages=[], concern="")
+                return prompts.ReaderAnswer(passages=[])
             return super().ReaderAnswer(request)
 
     run = make_run(EmptyExtra(JudgeAnswer=UNSURE))
@@ -165,7 +166,7 @@ async def test_made_up_quotes_are_thrown_away():
         page=1, quote="Fraud made up 99 percent of all", table_heading="", point="", supports=1
     )
     no_page = prompts.Passage(page=7, quote=FACT, table_heading="", point="", supports=True)
-    answer = prompts.ReaderAnswer(passages=[made_up, no_page], concern="")
+    answer = prompts.ReaderAnswer(passages=[made_up, no_page])
     run = make_run(FakeModels(ReaderAnswer=answer))
     report = await research(run, plan("A", "B"))
     assert report.evidence == []
@@ -196,7 +197,7 @@ async def test_a_table_row_carries_its_heading_if_it_is_real(heading, kept):
         point="",
         supports=True,
     )
-    models = FakeModels(ReaderAnswer=prompts.ReaderAnswer(passages=[row], concern=""))
+    models = FakeModels(ReaderAnswer=prompts.ReaderAnswer(passages=[row]))
     run = make_run(models, engine=TablePages())
     report = await research(run, plan("A", "B"))
     assert report.evidence[0].table_heading == (heading if kept else "")
@@ -208,7 +209,7 @@ async def test_a_table_row_carries_its_heading_if_it_is_real(heading, kept):
 
 async def test_same_quote_on_two_sites_counts_once():
     copied = prompts.Passage(page=1, quote=FACT, table_heading="", point="Shows it", supports=True)
-    run = make_run(FakeModels(ReaderAnswer=prompts.ReaderAnswer(passages=[copied], concern="")))
+    run = make_run(FakeModels(ReaderAnswer=prompts.ReaderAnswer(passages=[copied])))
     report = await research(run, plan("A", "B"))
     assert [item.finding for item in report.evidence] == [0, 1]
 
@@ -295,13 +296,13 @@ async def test_one_failing_search_does_not_end_the_run():
     class Flaky(FakeSearch):
         async def search(self, query: str) -> list[Page]:
             pages = await super().search(query)
-            if query == "against A":
+            if query == "missing 1":
                 raise TemporaryFailure
             return pages
 
-    run = make_run(FakeModels(JudgeAnswer=ACCEPTED), engine=Flaky())
+    run = make_run(FakeModels(JudgeAnswer=UNDECIDED), engine=Flaky())
     report = await research(run, plan("A", "B"))
-    assert run.engine.queries.count("against A") == 3
+    assert run.engine.queries.count("missing 1") == 3
     assert len(report.evidence) == 3
     assert report.answer
 
@@ -309,12 +310,12 @@ async def test_one_failing_search_does_not_end_the_run():
 async def test_no_search_credit_still_gives_a_report():
     class Empty(FakeSearch):
         async def search(self, query: str) -> list[Page]:
-            if query.startswith("against"):
+            if query.startswith("missing"):
                 raise OutOfCredit
             return await super().search(query)
 
     report = await research(
-        make_run(FakeModels(JudgeAnswer=ACCEPTED), engine=Empty()), plan("A", "B")
+        make_run(FakeModels(JudgeAnswer=UNDECIDED), engine=Empty()), plan("A", "B")
     )
     assert report.answer
     assert "end of this month's web searches" in report.notes[-1]
@@ -346,12 +347,12 @@ async def test_cancel_ends_a_waiting_run_at_once():
 async def test_a_search_that_hangs_cannot_use_the_time_of_the_judge_and_writer():
     class Slow(FakeSearch):
         async def search(self, query: str) -> list[Page]:
-            if query.startswith("against"):
+            if query.startswith("missing"):
                 await asyncio.sleep(60)
             return await super().search(query)
 
     limits = RunLimits(max_seconds=3, reserved_seconds=0.9)
-    run = make_run(FakeModels(JudgeAnswer=ACCEPTED), engine=Slow(), limits=limits)
+    run = make_run(FakeModels(JudgeAnswer=UNDECIDED), engine=Slow(), limits=limits)
     async with asyncio.timeout(3):
         report = await research(run, plan("A", "B"))
     assert report.answer

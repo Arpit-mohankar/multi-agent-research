@@ -7,7 +7,7 @@ Tick a box only when its check has passed, then update "Now" and add a line to t
 - **Phase:** 6, full eval, on the branch `phase-6-eval`. The site is live at
   https://multi-agent-research.duckdns.org
 - **Next step:** the first unticked box under phase 6
-- **Waiting on the owner:** a yes for removing the skeptic, a separate Anthropic key and spending limits on all three accounts
+- **Waiting on the owner:** a yes for the last check and the deploy, a separate Anthropic key and spending limits on all three accounts
 
 ## Phases
 ### 0. Project setup and the limits
@@ -88,8 +88,9 @@ Then:
 - [x] Ask first (about 1 cent): the lead agent writes 30 claims for 10 real questions
 - [x] Owner: label the claims, before any agent has judged them
 - [x] Ask first: run the skeptic test on all of them, twice
-- [ ] Keep, change or remove the skeptic, as the rule says
-- [ ] Final README with the real numbers
+- [x] Keep, change or remove the skeptic, as the rule says: removed
+- [x] Final README with the real numbers
+- [ ] Ask first: check the final version once more, then merge into `main` and deploy
 
 ## Log
 - 2026-12-27: plan approved; repo named `multi-agent-research`.
@@ -237,3 +238,6 @@ Then:
   "mixed". Limit of this test: without a skeptic only 2 false ones got through, so 3 fewer was out of reach.
   The loss of true ones is reason enough by itself: the rule allows 1.
   The extra search did help: statements left undecided went from 11 to 6, and caught false ones from 21 to 24.
+- 2026-12-30: skeptic removed, with the owner's yes: its agent, prompt, "concern" and the search against each
+  claim, also in the plan editor. The extra search stays. Reports saved before still open and show their skeptic
+  steps. New plans keep an empty `search_against`, so the version before can read them after a rollback.

@@ -45,7 +45,6 @@ def to_label(plans: list[Plan]) -> list[dict]:
                     "text": finding.text,
                     "true": "?",
                     "for": finding.search_for,
-                    "against": finding.search_against,
                     "basis": "",
                 }
                 for finding in plan.findings

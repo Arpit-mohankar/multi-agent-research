@@ -49,11 +49,7 @@ async def answer_follow_up(run: Run, report: Report, question: str) -> Report:
             evidence=report.evidence,
         )
 
-    finding = Finding(
-        text=answer.statement or question,
-        search_for=answer.search_for or question,
-        search_against=answer.search_against or question,
-    )
+    finding = Finding(text=answer.statement or question, search_for=answer.search_for or question)
     run.trail.add(WHO, f"The report doesn't answer this, so one small round tests: {finding.text}")
     return await research(run, Plan(question=question, kind="open", findings=[finding]))
 

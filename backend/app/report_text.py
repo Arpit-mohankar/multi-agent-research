@@ -27,8 +27,7 @@ def plan_text(plan: Plan) -> str:
     for number, finding in enumerate(plan.findings, 1):
         lines += [
             _wrap(f"{number}. {finding.text}"),
-            _wrap(f"for:     {finding.search_for}", "     "),
-            _wrap(f"against: {finding.search_against}", "     "),
+            _wrap(f"search: {finding.search_for}", "     "),
         ]
     if plan.left_out:
         lines += ["", "Left out:"]

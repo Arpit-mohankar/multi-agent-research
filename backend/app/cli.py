@@ -42,7 +42,7 @@ def ask_for_approval(plan: Plan) -> Plan | None:
                     return None
                 case ["e", number]:
                     finding = plan.findings[_position(number)]
-                    for name in ("text", "search_for", "search_against"):
+                    for name in ("text", "search_for"):
                         new = input(f"{name} [{getattr(finding, name)}]: ").strip()
                         if new:
                             setattr(finding, name, new)

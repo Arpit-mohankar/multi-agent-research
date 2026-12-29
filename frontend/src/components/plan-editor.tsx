@@ -32,12 +32,8 @@ export function PlanEditor({
   const start = async () => {
     if (plan.findings.some((f) => f.text.trim().length < 5))
       return setError('Write a full statement for each claim.')
-    if (
-      plan.findings.some(
-        (f) => f.search_for.trim().length < 2 || f.search_against.trim().length < 2,
-      )
-    )
-      return setError('Each claim needs both searches.')
+    if (plan.findings.some((f) => f.search_for.trim().length < 2))
+      return setError('Each claim needs a search.')
     setStarting(true)
     setError('')
     try {
@@ -169,28 +165,17 @@ function Claim({
       />
       <details className="mt-3">
         <summary className="text-sm text-soft hover:text-ink">
-          Searches. If you change the claim, change these too.
+          Search. If you change the claim, change this too.
         </summary>
-        <div className="mt-3 grid gap-4 sm:grid-cols-2">
-          <label className="text-sm font-semibold">
-            For it
-            <Input
-              className="mt-1 font-normal"
-              maxLength={380}
-              value={finding.search_for}
-              onChange={(e) => onChange({ search_for: e.target.value })}
-            />
-          </label>
-          <label className="text-sm font-semibold">
-            Against it
-            <Input
-              className="mt-1 font-normal"
-              maxLength={380}
-              value={finding.search_against}
-              onChange={(e) => onChange({ search_against: e.target.value })}
-            />
-          </label>
-        </div>
+        <label className="mt-3 block text-sm font-semibold">
+          Web search
+          <Input
+            className="mt-1 font-normal"
+            maxLength={380}
+            value={finding.search_for}
+            onChange={(e) => onChange({ search_for: e.target.value })}
+          />
+        </label>
       </details>
     </li>
   )

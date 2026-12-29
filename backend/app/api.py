@@ -81,7 +81,6 @@ class NewFollowUp(BaseModel):
 class EditedFinding(BaseModel):
     text: Statement
     search_for: SearchWords
-    search_against: SearchWords
 
 
 class EditedTopic(EditedFinding):

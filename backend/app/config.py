@@ -39,7 +39,7 @@ class RunLimits(BaseModel):
 
     @model_validator(mode="after")
     def _leaves_room_for_research(self) -> Self:
-        # For each finding one research agent and one second look. Before that, one AI call: the
+        # For each finding one research agent and one extra search. Before that, one AI call: the
         # lead agent, or for a follow-up the agent that reads the saved evidence.
         searches = self.lead_searches + 2 * self.max_findings
         if self.max_searches < searches:

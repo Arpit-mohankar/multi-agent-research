@@ -127,7 +127,7 @@ async def test_the_edited_plan_is_the_one_that_runs(database_url):
     async with open_site(database_url) as site:
         user = await site.visitor("asha")
         question_id = await planned(user)
-        mine = {"text": "My finding", "search_for": "mine for", "search_against": "mine against"}
+        mine = {"text": "My finding", "search_for": "mine for"}
         url = f"/api/questions/{question_id}/approve"
         for wrong in ([mine] * 4, [], [{**mine, "text": " "}], [{**mine, "text": "x" * 601}]):
             assert (await user.post(url, json={"findings": wrong})).status_code == 422
@@ -353,7 +353,6 @@ NOT_ENOUGH = prompts.FollowUpAnswer(
     answer=[],
     statement="Kerala had the most cases in 2023.",
     search_for="Kerala for",
-    search_against="Kerala against",
 )
 
 
@@ -378,11 +377,15 @@ async def test_a_follow_up_is_answered_from_the_report_without_a_search(database
 
 
 async def test_a_follow_up_does_one_small_round_at_most(database_url):
-    accepted = prompts.JudgeVerdict(
-        statement=1, verdict="holds_up", confidence="high", reason="Because.", missing=""
+    undecided = prompts.JudgeVerdict(
+        statement=1,
+        verdict="not_enough_evidence",
+        confidence="low",
+        reason="Too old.",
+        missing="Kerala newest",
     )
     judged = prompts.JudgeAnswer(
-        verdicts=[accepted], candidates=[], conclusion="Kerala leads.", confidence="high"
+        verdicts=[undecided], candidates=[], conclusion="Kerala leads.", confidence="high"
     )
     engine = FakeSearch()
     models = FakeModels(JudgeAnswer=judged, FollowUpAnswer=NOT_ENOUGH)
@@ -393,7 +396,7 @@ async def test_a_follow_up_does_one_small_round_at_most(database_url):
         follow_up = await followed_up(user, question_id)
         assert follow_up["status"] == "done"
         assert follow_up["report"]["judgement"]["conclusion"] == "Kerala leads."
-        assert engine.queries[before:] == ["Kerala for", "Kerala against"]
+        assert engine.queries[before:] == ["Kerala for", "Kerala newest"]
         assert follow_up["used"]["searches"] == 2
         assert follow_up["used"]["ai_calls"] == 7
 

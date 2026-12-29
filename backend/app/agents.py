@@ -125,11 +125,11 @@ async def read_pages(
     finding: Finding,
     query: str,
     extra: str = "",
-) -> tuple[list[Evidence], str]:
+) -> list[Evidence]:
     """Search, let an agent pick passages, and keep only the quotes that are really there."""
     pages = await run.search(who, query)
     if not pages:
-        return [], ""
+        return []
     shown = "\n\n".join(
         f'<page number="{position}">\n{page.title} ({site(page.url)}, '
         f"published {page.published or 'date unknown'})\n\n{_for_agent(page)}\n</page>"
@@ -150,7 +150,7 @@ async def read_pages(
     )
     if answer is None:
         run.trail.add(who, "The AI service failed, so these pages were not read")
-        return [], ""
+        return []
 
     kept: list[Evidence] = []
     rejected: list[dict[str, str]] = []
@@ -191,9 +191,8 @@ async def read_pages(
             for item in kept
         ],
         rejected=rejected,
-        concern=answer.concern,
     )
-    return kept, answer.concern
+    return kept
 
 
 def _for_agent(page: Page) -> str:
@@ -211,23 +210,15 @@ def numbered(evidence: list[Evidence]) -> list[str]:
     ]
 
 
-async def judge(
-    run: Run,
-    plan: Plan,
-    evidence: list[Evidence],
-    concerns: dict[int, str],
-    instructions: str = prompts.JUDGE,
-) -> Judgement | None:
+async def judge(run: Run, plan: Plan, evidence: list[Evidence]) -> Judgement | None:
     statements = "\n".join(
-        f"{number}. {finding.text}"
-        + (f"\n   Skeptic's concern: {concerns[number - 1]}" if concerns.get(number - 1) else "")
-        for number, finding in enumerate(plan.findings, 1)
+        f"{number}. {finding.text}" for number, finding in enumerate(plan.findings, 1)
     )
     answer = await run.ask(
         Step.JUDGE,
         Request(
             model=run.settings.checker_model,
-            instructions=instructions,
+            instructions=prompts.JUDGE,
             text=(
                 f"Today is {run.today:%-d %B %Y}.\n\nQuestion: {plan.question}\n\n"
                 f"Statements:\n{statements}\n\n<evidence>\n"
