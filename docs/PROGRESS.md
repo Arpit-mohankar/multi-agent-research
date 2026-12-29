@@ -4,10 +4,10 @@ The plan is in [PLAN.md](PLAN.md). To resume: read "Now", then continue at the f
 Tick a box only when its check has passed, then update "Now" and add a line to the log.
 
 ## Now
-- **Phase:** 6, full eval, on the branch `phase-6-eval`. The site is live at
+- **Phase:** all six are done. The site is live at
   https://multi-agent-research.duckdns.org
-- **Next step:** the first unticked box under phase 6
-- **Waiting on the owner:** a yes for the deploy, a separate Anthropic key and spending limits on all three accounts
+- **Next step:** none planned; the plan is closed to new features
+- **Waiting on the owner:** a separate Anthropic key and spending limits on all three accounts
 
 ## Phases
 ### 0. Project setup and the limits
@@ -91,7 +91,7 @@ Then:
 - [x] Keep, change or remove the skeptic, as the rule says: removed
 - [x] Final README with the real numbers
 - [x] Ask first: check the final version once more
-- [ ] Ask first: merge into `main` and deploy
+- [x] Ask first: merge into `main` and deploy
 
 ## Log
 - 2026-12-27: plan approved; repo named `multi-agent-research`.
@@ -245,3 +245,4 @@ Then:
 - 2026-12-30: final version run once on all 54 statements: $0.11, 7 new searches, the rest saved results. Fixed
   before the run: at most 2 of 15 false ones accepted, at least 23 of 28 true ones, no true one rejected.
   **Result: 0, 26 and 0, so it passes.** 12 false ones clearly rejected, 1 mixed, 2 undecided.
+- 2026-12-30: phase 6 merged and deployed (`bad145c`). All checks passed; the report saved before still opens.
