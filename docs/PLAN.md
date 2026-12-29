@@ -8,7 +8,7 @@ evidence for each one, searches again when evidence is missing, and says which h
 is. It works for choices ("Should I...") and open questions ("What are the trends...").
 
 ## How it works
-![How the agents work](agent-flow.png)
+Diagram: [agent-flow.md](agent-flow.md)
 
 | Step | Job | Model |
 |---|---|---|

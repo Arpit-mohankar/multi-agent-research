@@ -9,7 +9,24 @@ agents look for evidence for each one and a judge, running on another company's 
 the judge can't decide, one extra search looks for what is missing and it decides again. You get an answer
 with a confidence level, the evidence for and against, and what would change it.
 
-![How the agents work](docs/agent-flow.png)
+```mermaid
+flowchart TB
+    subgraph one [1. Plan]
+        direction LR
+        Q([Your question]) --> L[Lead agent<br/>suggests 2-3 claims] --> U[You check, edit<br/>and approve]
+    end
+    subgraph two [2. Research]
+        direction LR
+        R[Research agents<br/>one per claim] --> J[Judge<br/>gives each a verdict] -->|if evidence is missing| X[Extra search<br/>once at most] --> J2[Judge<br/>decides again]
+    end
+    subgraph three [3. Answer]
+        direction LR
+        W[Writer<br/>uses only the evidence] --> C[Sentence check<br/>removes unsupported ones] --> A([Answer, confidence<br/>and both sides])
+    end
+    one --> two --> three
+    classDef group fill:none,stroke:#8b949e
+    class one,two,three group
+```
 
 Code checks what it can, without AI: every quote must really be on its page, and every number in the report
 must be in the evidence it cites. Every step is recorded and shown on a "How we got this answer" page.
