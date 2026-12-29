@@ -212,7 +212,11 @@ def numbered(evidence: list[Evidence]) -> list[str]:
 
 
 async def judge(
-    run: Run, plan: Plan, evidence: list[Evidence], concerns: dict[int, str]
+    run: Run,
+    plan: Plan,
+    evidence: list[Evidence],
+    concerns: dict[int, str],
+    instructions: str = prompts.JUDGE,
 ) -> Judgement | None:
     statements = "\n".join(
         f"{number}. {finding.text}"
@@ -223,7 +227,7 @@ async def judge(
         Step.JUDGE,
         Request(
             model=run.settings.checker_model,
-            instructions=prompts.JUDGE,
+            instructions=instructions,
             text=(
                 f"Today is {run.today:%-d %B %Y}.\n\nQuestion: {plan.question}\n\n"
                 f"Statements:\n{statements}\n\n<evidence>\n"

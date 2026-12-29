@@ -43,9 +43,11 @@ class Result:
     reason: str
 
 
-def load(test: str) -> list[tuple[Plan, list[bool]]]:
+def load(test: str, folder: Path = FOLDER) -> list[tuple[Plan, list[bool | None]]]:
     cases = []
-    for item in json.loads((FOLDER / f"{test}.json").read_text()):
+    for item in json.loads((folder / f"{test}.json").read_text()):
+        if any(s["true"] not in (True, False, None) for s in item["statements"]):
+            raise SystemExit(f"{test}.json: a statement has no label yet ({item['question']})")
         findings = [
             Finding(text=s["text"], search_for=s["for"], search_against=s["against"])
             for s in item["statements"]
