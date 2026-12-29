@@ -1,0 +1,262 @@
+[
+  {
+    "question": "Should a student in India learn Java or Python first to get a software job?",
+    "statements": [
+      {
+        "text": "For Indian students seeking software jobs in 2026, Python offers more entry-level opportunities than Java.",
+        "true": null,
+        "for": "Naukri India Python Java fresher openings 2026",
+        "against": "Naukri India Java Python fresher openings December 2026",
+        "basis": "Labelled by the owner, 30 December 2026. Sources shown: https://www.foundit.in/career-advice/wp-content/uploads/2026/01/foundit-Insights-Tracker-Dec25-Trends.pdf https://cambridgeinfotech.io/python-vs-java-which-to-learn-first-in-2026/"
+      },
+      {
+        "text": "For Indian students targeting large IT services firms in 2026, Java is a stronger first language than Python.",
+        "true": null,
+        "for": "NASSCOM India IT services fresher Java hiring 2026",
+        "against": "India IT services fresher Python hiring Java 2026",
+        "basis": "Labelled by the owner, 30 December 2026. Sources shown: https://faceprep.in/article/it-jobs-for-freshers/ https://www.foundit.in/career-advice/wp-content/uploads/2026/01/foundit-Insights-Tracker-Dec25-Trends.pdf"
+      },
+      {
+        "text": "For Indian students targeting data or AI jobs in 2026, Python is a stronger first language than Java.",
+        "true": true,
+        "for": "India AI data jobs Python Java hiring foundit 2026",
+        "against": "India AI data fresher jobs Java Python 2026",
+        "basis": "Labelled by the owner, 30 December 2026. Sources shown: https://www.foundit.in/career-advice/wp-content/uploads/2026/01/foundit-Insights-Tracker-Dec25-Trends.pdf https://cambridgeinfotech.io/python-vs-java-which-to-learn-first-in-2026/"
+      }
+    ]
+  },
+  {
+    "question": "Is it better to buy or rent a flat in Bengaluru right now?",
+    "statements": [
+      {
+        "text": "For a typical Bengaluru 2BHK household in 2026, renting costs less than buying over five years.",
+        "true": null,
+        "for": "Bengaluru 2026 rent versus buy five year cost",
+        "against": "Knight Frank Bengaluru residential price appreciation 2026",
+        "basis": "Labelled by the owner, 30 December 2026. Sources shown: https://www.propnewz.com/blog/bengaluru-rent-vs-buy-2026-home-loan-7-25-percent-rental-yield-buyer-math-2026-05-24 https://www.propnewz.com/blog/rent-vs-buy-bengaluru-break-even-math-2026-07-05"
+      },
+      {
+        "text": "For Bengaluru owner-occupiers staying ten years in 2026, buying costs less than renting over the full stay.",
+        "true": null,
+        "for": "Bengaluru rent versus buy ten year analysis 2026",
+        "against": "Anarock Bengaluru rental yield 2026 housing affordability",
+        "basis": "Labelled by the owner, 30 December 2026. Sources shown: https://www.propnewz.com/blog/bengaluru-rent-vs-buy-2026-home-loan-7-25-percent-rental-yield-buyer-math-2026-05-24 https://moneykit.pages.dev/blog/rent-vs-buy-india-metro-break-even/"
+      },
+      {
+        "text": "For Bengaluru households uncertain about staying three years in 2026, renting is financially preferable to buying.",
+        "true": true,
+        "for": "Bengaluru home purchase transaction costs stamp duty 2026",
+        "against": "Bengaluru apartment resale time liquidity 2026 report",
+        "basis": "Labelled by the owner, 30 December 2026. Sources shown: https://www.propnewz.com/blog/rent-vs-buy-bengaluru-break-even-math-2026-07-05 https://moneykit.pages.dev/blog/rent-vs-buy-india-metro-break-even/"
+      }
+    ]
+  },
+  {
+    "question": "How has air pollution in Delhi changed in the last five years?",
+    "statements": [
+      {
+        "text": "Delhi’s January–October average AQI improved from 184 in 2024 to 167 in 2026.",
+        "true": true,
+        "for": "MoEFCC Delhi January October average AQI 2026",
+        "against": "CPCB Delhi annual AQI trend 2022 2026",
+        "basis": "Labelled by the owner, 30 December 2026. Sources shown: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2331032 https://www.uniindia.com/national/delhi-air-quality-worsened-in-2026-report-says-cong-flags-caqm-data-omission/199956"
+      },
+      {
+        "text": "Delhi recorded fewer Poor-to-Severe+ AQI days in January–October 2026 than in the same period of 2025.",
+        "true": true,
+        "for": "CAQM Delhi Poor Severe days January October 2026",
+        "against": "CPCB Delhi daily AQI category days 2025 2026",
+        "basis": "Labelled by the owner, 30 December 2026. Sources shown: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2331032"
+      },
+      {
+        "text": "Delhi’s October–December PM2.5 pollution showed little improvement from 2016 through 2025.",
+        "true": true,
+        "for": "CREA Delhi October December PM2.5 trend 2025",
+        "against": "CPCB Delhi winter PM2.5 annual trend 2022 2025",
+        "basis": "Labelled by the owner, 30 December 2026. Sources shown: https://healthpolicy-watch.news/near-zero-change-in-delhis-peak-air-pollution-levels-over-past-decade-but-big-change-in-public-outrage/"
+      }
+    ]
+  },
+  {
+    "question": "Are electric scooters cheaper to own than petrol scooters in India?",
+    "statements": [
+      {
+        "text": "For Indian private scooter owners from 2022 through 2026, electric scooters have lower five-year ownership costs than comparable petrol scooters.",
+        "true": true,
+        "for": "India electric two wheeler total cost ownership five year NITI Aayog",
+        "against": "India electric scooter battery replacement resale value five year ownership cost",
+        "basis": "Labelled by the owner, 30 December 2026. Sources shown: https://www.ceew.in/publications/cost-of-ownership-for-road-transport-sector-for-different-vehicle-segments-fuels-and-powertrains https://wri-india.org/node/41653 https://theicct.org/publication/estimating-electric-two-wheeler-costs-in-india-to-2030-and-beyond/"
+      },
+      {
+        "text": "For low-mileage Indian private scooter owners from 2022 through 2026, petrol scooters have lower five-year ownership costs than comparable electric scooters.",
+        "true": null,
+        "for": "India scooter low annual kilometres total cost ownership petrol electric",
+        "against": "India electric scooter break even mileage petrol scooter study",
+        "basis": "Labelled by the owner, 30 December 2026. Sources shown: https://wri-india.org/node/41653 https://www.drivio.in/reviews/electric-vs-petrol-scooter-5-year-cost-breakdown-india-2026"
+      },
+      {
+        "text": "For high-mileage Indian private scooter owners from 2022 through 2026, electric scooters have lower five-year ownership costs than comparable petrol scooters.",
+        "true": true,
+        "for": "India electric scooter high mileage running cost petrol FAME Ministry Heavy Industries",
+        "against": "India electric two wheeler charging tariff battery degradation maintenance cost study",
+        "basis": "Labelled by the owner, 30 December 2026. Sources shown: https://www.drivio.in/reviews/electric-vs-petrol-scooter-5-year-cost-breakdown-india-2026 https://wri-india.org/node/41653"
+      }
+    ]
+  },
+  {
+    "question": "Does working from home make people more or less productive?",
+    "statements": [
+      {
+        "text": "For U.S. employees in 2020–2026, fully remote work lowers measured productivity compared with fully in-office work.",
+        "true": null,
+        "for": "Stanford fully remote productivity 10 percent study",
+        "against": "BLS remote work productivity total factor productivity study",
+        "basis": "Labelled by the owner, 30 December 2026. Sources shown: https://siepr.stanford.edu/publications/working-paper/evolution-working-home https://www.bls.gov/opub/btn/volume-13/remote-work-productivity.htm"
+      },
+      {
+        "text": "At a Chinese technology firm in 2021–2023, hybrid work leaves employee performance unchanged compared with office work.",
+        "true": true,
+        "for": "Trip.com randomized hybrid work performance promotions study",
+        "against": "Trip.com hybrid work trial performance productivity results",
+        "basis": "Labelled by the owner, 30 December 2026. Sources shown: https://pmc.ncbi.nlm.nih.gov/articles/PMC11208135/ https://nber.org/system/files/working_papers/w30292/w30292.pdf"
+      },
+      {
+        "text": "For U.S. call-center employees in 2010–2026, working from home raises measured productivity compared with office work.",
+        "true": false,
+        "for": "Stanford call center working from home productivity study",
+        "against": "call center work from home productivity replication study",
+        "basis": "Labelled by the owner, 30 December 2026. Sources shown: https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1061.pdf https://docs.iza.org/dp17917.pdf"
+      }
+    ]
+  },
+  {
+    "question": "Why has the price of gold gone up so much?",
+    "statements": [
+      {
+        "text": "Central-bank purchases materially increased global gold demand during the 2024–2026 price surge.",
+        "true": true,
+        "for": "World Gold Council central bank gold demand 2026",
+        "against": "World Gold Council central bank buying price impact",
+        "basis": "Labelled by the owner, 30 December 2026. Sources shown: https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2025/central-banks https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/central-banks"
+      },
+      {
+        "text": "Falling U.S. real yields increased gold's appeal during the global 2024–2026 price surge.",
+        "true": null,
+        "for": "Federal Reserve real yields gold prices 2026",
+        "against": "gold prices real yields relationship 2022 2026",
+        "basis": "Labelled by the owner, 30 December 2026. Sources shown: https://fred.stlouisfed.org/series/FII10 https://www.kitco.com/news/article/2026-11-18/gold-price-follows-dollar-short-term-real-yields-over-long-haul-heraeus https://www.janushenderson.com/en-us/investor/article/chart-to-watch-whats-behind-the-divergence-between-gold-and-real-treasury-yields/"
+      },
+      {
+        "text": "Geopolitical risk increased safe-haven investment demand for global gold during 2024–2026.",
+        "true": true,
+        "for": "World Gold Council geopolitical risk gold investment demand 2026",
+        "against": "gold safe haven demand geopolitical risk evidence 2026",
+        "basis": "Labelled by the owner, 30 December 2026. Sources shown: https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2025/investment https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q1-2026/investment"
+      }
+    ]
+  },
+  {
+    "question": "Is AI taking the jobs of junior software developers?",
+    "statements": [
+      {
+        "text": "At U.S. firms adopting AI, junior software-developer employment fell relative to non-adopters over six quarters through 2026.",
+        "true": false,
+        "for": "Harvard AI adopting firms junior employment study 2026",
+        "against": "Harvard AI adoption junior employment software developers 2026",
+        "basis": "Labelled by the owner, 30 December 2026. Sources shown: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5425555"
+      },
+      {
+        "text": "In the United States, AI-exposed occupations employed fewer workers aged 22–25 than trend comparisons predicted in 2026.",
+        "true": true,
+        "for": "Stanford ADP young workers AI exposed employment 2026",
+        "against": "Stanford AI exposed workers ages 22 25 employment criticism 2026",
+        "basis": "Labelled by the owner, 30 December 2026. Sources shown: https://digitaleconomy.stanford.edu/news/canariesaug26/ https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf"
+      },
+      {
+        "text": "U.S. software-developer postings increasingly sought senior candidates rather than junior candidates in 2026.",
+        "true": null,
+        "for": "Indeed software development job postings senior roles 2026",
+        "against": "Indeed junior software developer postings hiring 2026",
+        "basis": "Labelled by the owner, 30 December 2026. Sources shown: https://www.hiringlab.org/2026/07/23/the-labor-market-is-tilting-toward-seniority/ https://www.hiringlab.org/?p=20708"
+      }
+    ]
+  },
+  {
+    "question": "Do smartphones make teenagers sleep worse?",
+    "statements": [
+      {
+        "text": "Among US teenagers in 2026, greater-than-usual smartphone use after 10 p.m. was associated with later sleep onset that night.",
+        "true": true,
+        "for": "JAMA Pediatrics 2026 adolescent phone use sleep onset",
+        "against": "JAMA Pediatrics 2026 smartphone use sleep onset confounding",
+        "basis": "Labelled by the owner, 30 December 2026. Sources shown: https://medicaldialogues.in/amp/pediatrics-neonatology/news/late-evening-smartphone-use-linked-to-poorer-sleep-in-adolescents-jama-181851 https://respiratory-therapy.com/disorders-diseases/sleep-medicine/insomnias/teen-late-night-smartphone-use-linked-to-poorer-sleep/"
+      },
+      {
+        "text": "Among US teenagers in 2026, greater-than-usual smartphone use after 10 p.m. was associated with shorter sleep that night.",
+        "true": true,
+        "for": "JAMA Pediatrics 2026 adolescent phone use sleep duration",
+        "against": "JAMA Pediatrics 2026 smartphone use total sleep time null",
+        "basis": "Labelled by the owner, 30 December 2026. Sources shown: https://www.medicinenet.com/smartphones_are_wrecking_teens_sleep/news.htm https://medicaldialogues.in/amp/pediatrics-neonatology/news/late-evening-smartphone-use-linked-to-poorer-sleep-in-adolescents-jama-181851"
+      },
+      {
+        "text": "For teenagers in the United States through 2026, randomized trials found that limiting evening smartphone use improved sleep duration.",
+        "true": null,
+        "for": "randomized trial adolescent smartphone restriction sleep duration",
+        "against": "systematic review smartphone restriction teens sleep randomized trial",
+        "basis": "Labelled by the owner, 30 December 2026. Sources shown: https://pubmed.ncbi.nlm.nih.gov/31260534/ https://www.unige.ch/medecine/en/public-outreach/media/less-screen-time-evening-promotes-academic-success"
+      }
+    ]
+  },
+  {
+    "question": "How far has India come with making its own computer chips?",
+    "statements": [
+      {
+        "text": "India had no commercial semiconductor wafer-fabrication output by December 2026.",
+        "true": null,
+        "for": "India Semiconductor Mission commercial wafer fabrication output 2026",
+        "against": "Tata Dholera fab commercial production wafer output 2026",
+        "basis": "Labelled by the owner, 30 December 2026. Sources shown: https://www.dqindia.com/semiconductors/tatas-india-fab-reportedly-to-launch-at-90nm-instead-of-28nm-commercial-production-delayed-to-mid-2028-12184812 https://the-ken.com/story/indias-only-chip-fab-is-getting-rs-4500-crore-the-shopping-list-is-clearer-than-the-mission/"
+      },
+      {
+        "text": "India-based facilities began commercial chip assembly and packaging production in 2026.",
+        "true": true,
+        "for": "India semiconductor OSAT commercial production 2026 CG Semicon Kaynes",
+        "against": "India chip packaging plants commercial production status 2026",
+        "basis": "Labelled by the owner, 30 December 2026. Sources shown: https://thenextweb.com/news/india-cg-semi-chip-production-gujarat https://analyticsindiamag.com/deep-tech/what-india-actually-shipped-in-2026-13-semiconductor-milestones"
+      },
+      {
+        "text": "By April 2026, 75 Indian institutions had taped out 211 chip designs.",
+        "true": true,
+        "for": "India semiconductor 211 chip tapeouts 75 institutions April 2026",
+        "against": "India Semiconductor Mission chip tapeout figures fabricated designs April 2026",
+        "basis": "Labelled by the owner, 30 December 2026. Sources shown: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/aug/doc2026813953901.pdf https://ddnews.gov.in/en/c2s-programme-trains-over-68000-students-enables-254-chip-designs-to-be-taped-out/"
+      }
+    ]
+  },
+  {
+    "question": "Is solar or nuclear power the cheaper way for India to make more electricity?",
+    "statements": [
+      {
+        "text": "For new grid-scale electricity in India through 2026, solar has a lower levelized generation cost than nuclear.",
+        "true": true,
+        "for": "CEA India solar nuclear levelized cost generation",
+        "against": "NPCIL India nuclear tariff solar generation cost",
+        "basis": "Labelled by the owner, 30 December 2026. Sources shown: https://www.icra.in/Rating/DownloadResearchSummaryReport?id=6736 https://www.saurenergy.com/solar-energy-blog/indias-solar-superpower-moment-cheap-scalable-unstoppable-11780566"
+      },
+      {
+        "text": "For new firm electricity in India through 2026, nuclear has a lower total system cost than solar paired with storage.",
+        "true": false,
+        "for": "CEA India firm power solar storage nuclear system cost",
+        "against": "India solar battery storage firm power cost CEA",
+        "basis": "Labelled by the owner, 30 December 2026. Sources shown: https://www.icra.in/Rating/DownloadResearchSummaryReport?id=6736 https://ember-energy.org/latest-insights/battery-storage-is-now-cheap-enough-to-unleash-indias-full-solar-potential/ https://atlasinstitute.org/techno-economic-regulatory-and-policy-challenges-of-nuclear-and-renewable-deployment-in-india/"
+      },
+      {
+        "text": "For new projects commissioned in India through 2026, solar capacity costs less to build per unit of annual generation than nuclear capacity.",
+        "true": null,
+        "for": "MNRE India solar project capital cost generation",
+        "against": "NPCIL India nuclear project capital cost generation",
+        "basis": "Labelled by the owner, 30 December 2026. Sources shown: https://www.orfonline.org/research/indias-targets-for-nuclear-energy-moving-closer https://atlasinstitute.org/techno-economic-regulatory-and-policy-challenges-of-nuclear-and-renewable-deployment-in-india/"
+      }
+    ]
+  }
+]

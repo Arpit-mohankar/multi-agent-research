@@ -7,7 +7,7 @@ Tick a box only when its check has passed, then update "Now" and add a line to t
 - **Phase:** 6, full eval, on the branch `phase-6-eval`. The site is live at
   https://multi-agent-research.duckdns.org
 - **Next step:** the first unticked box under phase 6
-- **Waiting on the owner:** a separate Anthropic key and spending limits on all three accounts
+- **Waiting on the owner:** a yes for the skeptic test (about $0.40), a separate Anthropic key and spending limits on all three accounts
 
 ## Phases
 ### 0. Project setup and the limits
@@ -85,8 +85,8 @@ Then:
 
 ### 6. Full eval, hand labels, final README
 - [x] 24 new statements written, each checked against a source; the rule for success fixed in the code
-- [ ] Ask first (about 1 cent): the lead agent writes 30 claims for 10 real questions
-- [ ] Owner: label the claims, before any agent has judged them
+- [x] Ask first (about 1 cent): the lead agent writes 30 claims for 10 real questions
+- [x] Owner: label the claims, before any agent has judged them
 - [ ] Ask first: run the skeptic test on all of them, twice
 - [ ] Keep, change or remove the skeptic, as the rule says
 - [ ] Final README with the real numbers
@@ -219,3 +219,8 @@ Then:
   if it lets through at least 3 fewer false statements than no skeptic, from at least 2 different ones, loses at
   most 1 true one and rejects no more true ones. If both pass, the better one is kept. If neither does, the
   skeptic is removed and the project is described differently. Statements labelled unclear don't count.
+- 2026-12-29: the lead agent wrote 30 claims for 10 real questions, for $0.0054.
+  Sources for and against were collected for each one, without suggesting a label, in a local page
+  (`backend/runs/label-sheet.html`, not in git).
+- 2026-12-30: the owner labelled the 30 claims (`backend/evals/claims.json`) before any agent had judged them:
+  16 true, 3 false, 11 unclear. The unclear ones don't count.
