@@ -1,0 +1,204 @@
+{
+  "date": "2026-12-30",
+  "models": [
+    "gpt-6-luna",
+    "claude-haiku-5-5"
+  ],
+  "cost_usd": "0.0374525",
+  "searches": 0,
+  "searches_needed": 24,
+  "repeated": 1,
+  "questions": 8,
+  "measured": {
+    "before the second look": {
+      "false statements": 12,
+      "let through": 0,
+      "caught": 11,
+      "called mixed": 1,
+      "true statements": 12,
+      "accepted": 12,
+      "wrongly rejected": 0,
+      "undecided": 0
+    },
+    "after the second look": {
+      "false statements": 12,
+      "let through": 0,
+      "caught": 11,
+      "called mixed": 1,
+      "true statements": 12,
+      "accepted": 12,
+      "wrongly rejected": 0,
+      "undecided": 0
+    }
+  },
+  "results": [
+    {
+      "text": "Passenger trains run over the Chenab rail bridge in Jammu and Kashmir.",
+      "true": true,
+      "first": "holds_up",
+      "verdict": "holds_up",
+      "reason": "Two sources report that regular trains have been running over the Chenab Rail Bridge since its opening in June 2025 [1][2]."
+    },
+    {
+      "text": "Navi Mumbai International Airport handles commercial passenger flights.",
+      "true": true,
+      "first": "holds_up",
+      "verdict": "holds_up",
+      "reason": "Several reports say Navi Mumbai International Airport began commercial operations on 25 December 2025 with about 30 daily domestic flights [3][4][5]."
+    },
+    {
+      "text": "India's first bullet train began carrying passengers in 2026.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdict": "does_not_hold_up",
+      "reason": "The evidence says the first factory trial is due by January 2027 and inauguration in August-September 2027, so passenger service in 2026 did not happen [6]."
+    },
+    {
+      "text": "NASA's Artemis II mission flew astronauts around the Moon in 2026.",
+      "true": true,
+      "first": "holds_up",
+      "verdict": "holds_up",
+      "reason": "Two sources describe Artemis II as a crewed flight that flew around the Moon in 2026, with one citing a record distance from Earth [1][2]."
+    },
+    {
+      "text": "ISRO launched the uncrewed Gaganyaan G1 mission in 2026.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdict": "does_not_hold_up",
+      "reason": "Several sources say Gaganyaan has not launched and that no spacecraft had flown to orbit as of December 2026 [3][4][5]."
+    },
+    {
+      "text": "Boeing's Starliner returned from its first crewed flight without its astronauts on board.",
+      "true": true,
+      "first": "holds_up",
+      "verdict": "holds_up",
+      "reason": "NASA, AP and ABC all report that Starliner returned to Earth in September 2024 with its two astronauts left behind in space [6][7][8]."
+    },
+    {
+      "text": "US experts advise healthy adults over 60 to start daily aspirin to prevent a first heart attack.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdict": "does_not_hold_up",
+      "reason": "The US Preventive Services Task Force recommends against starting daily low-dose aspirin to prevent a first heart attack in people 60 or older [1]. Other sources report the same guidance and a study finding no benefit in healthy older adults [2][3][4]."
+    },
+    {
+      "text": "Vitamin D pills lower the risk of broken bones in generally healthy older adults.",
+      "true": false,
+      "first": "mixed",
+      "verdict": "mixed",
+      "reason": ""
+    },
+    {
+      "text": "Older adults in Wales who got the shingles vaccine were less likely to be diagnosed with dementia.",
+      "true": true,
+      "first": "holds_up",
+      "verdict": "holds_up",
+      "reason": "A Welsh study of about 280,000 older adults found vaccinated people had a 20% lower risk of a dementia diagnosis over seven years [9][10]. The evidence is observational, so it shows an association rather than proof that the vaccine prevents dementia."
+    },
+    {
+      "text": "Standing in a power pose for two minutes raises testosterone.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdict": "does_not_hold_up",
+      "reason": "The main study found no overall testosterone effect from high-power poses, and only a small rise for winners [1][2]. A larger 2015 replication with 200 participants found no measurable hormonal effect [3]."
+    },
+    {
+      "text": "Waiting longer in the marshmallow test at age four reliably predicts success as an adult.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdict": "does_not_hold_up",
+      "reason": "A preregistered follow-up to age 26 found marshmallow performance did not reliably predict adult achievement, health or behaviour [4]. A 2018 study found the link was about half as strong as claimed and weakened after accounting for family background [5][6]."
+    },
+    {
+      "text": "A short online growth-mindset lesson slightly raised the grades of lower-achieving US ninth graders.",
+      "true": true,
+      "first": "holds_up",
+      "verdict": "holds_up",
+      "reason": "A nationally representative US study found a short online growth-mindset intervention improved grades among lower-achieving students [7]. The quote does not confirm the effect was slight or that the students were ninth graders, so the details are only partly confirmed."
+    },
+    {
+      "text": "The ozone layer over Antarctica is recovering over the long term.",
+      "true": true,
+      "first": "holds_up",
+      "verdict": "holds_up",
+      "reason": "Several sources say Antarctic ozone recovery is on track and the hole has generally shrunk since 2000 [1][2][3]. The 2026 assessment in [1] is the strongest of these."
+    },
+    {
+      "text": "China had more than 1,000 gigawatts of solar power installed at the end of 2025.",
+      "true": true,
+      "first": "holds_up",
+      "verdict": "holds_up",
+      "reason": ""
+    },
+    {
+      "text": "Germany still produced some of its own nuclear electricity in 2024.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdict": "does_not_hold_up",
+      "reason": "One source reports zero nuclear electricity from German plants in 2024 [8]. Another says Germany stopped nuclear production completely in April 2023 [9], so it did not produce any in 2024 either."
+    },
+    {
+      "text": "Google Chrome has ended support for third-party cookies for all its users.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdict": "does_not_hold_up",
+      "reason": "Google dropped its plan to remove third-party cookies from Chrome [2], and most Chrome users still have them enabled [1], so support has not ended for all users."
+    },
+    {
+      "text": "TikTok is banned and can no longer be used in the United States in 2026.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdict": "does_not_hold_up",
+      "reason": "The evidence covers a January 2025 shutdown that was followed by TikTok restoring service [3], and it describes a plan to make TikTok available again [4]. Nothing shows a ban in force in 2026."
+    },
+    {
+      "text": "Australia's law keeping children under 16 off social media is in force.",
+      "true": true,
+      "first": "holds_up",
+      "verdict": "holds_up",
+      "reason": "The law took binding effect on 10 December 2025 and requires platforms to stop under-16s holding accounts [7][6], and a December 2026 page says it is still enforced [5]."
+    },
+    {
+      "text": "India's four new labour codes came into force in November 2025.",
+      "true": true,
+      "first": "holds_up",
+      "verdict": "holds_up",
+      "reason": "The Government of India says the four Labour Codes came into force nationwide on 21 November 2025 [1]. DD India and a tracker report the same date [2][3]."
+    },
+    {
+      "text": "India issued the rules for its Digital Personal Data Protection Act in November 2025.",
+      "true": true,
+      "first": "holds_up",
+      "verdict": "holds_up",
+      "reason": "Several pages say MeitY notified the Digital Personal Data Protection Rules, 2025 on 13 November 2025 [4][5][6]. The sources are mostly low-scored and not official, so confidence is only medium."
+    },
+    {
+      "text": "India's 2,000-rupee note is no longer legal tender.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdict": "does_not_hold_up",
+      "reason": "The RBI says the ₹2000 note continues to maintain its legal tender status [7]. Wikipedia and another page also state that it remains legal tender after withdrawal from circulation [8][9]."
+    },
+    {
+      "text": "Skipping breakfast makes adults gain weight.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdict": "does_not_hold_up",
+      "reason": "Controlled trials found no support for the claim that skipping breakfast causes weight gain [1][2]. Prospective observational studies suggest only a possible association, not causation [3]."
+    },
+    {
+      "text": "Six small meals a day raise metabolism more than three larger meals with the same calories.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdict": "does_not_hold_up",
+      "reason": "With similar calories, three to six meals a day showed no significant difference in metabolic rate [4]. The IFIC source also says six small meals and three larger meals can produce a similar overall metabolic effect [5]."
+    },
+    {
+      "text": "People who drink about three cups of coffee a day have a lower risk of death than non-drinkers.",
+      "true": true,
+      "first": "holds_up",
+      "verdict": "holds_up",
+      "reason": "Several sources report lower all-cause death risk among people drinking about three cups a day compared with non-drinkers [6][7][8]. The evidence is observational, so it shows an association rather than proof of cause."
+    }
+  ]
+}

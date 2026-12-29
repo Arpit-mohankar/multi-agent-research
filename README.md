@@ -30,6 +30,10 @@ It stopped one more false statement and cost ten true ones, most of which became
 removed.** The extra search stayed: over both runs it cut undecided verdicts from 11 to 6, and false statements
 clearly rejected went from 21 to 24.
 
+**The version that is online now**, without the skeptic, was then run once on the same statements: it accepted 0 of
+15 false and 26 of 28 true ones, and rejected no true one. That is one run, mostly on the same saved search
+results, so it shows that nothing broke, not that the agent is always right.
+
 What these numbers can't show:
 - Without the skeptic only 2 false statements got through, both times the same one. There was little left to
   catch, so the rule's "at least 3 fewer" was out of reach. The lost true ones alone would have failed it: the
@@ -37,8 +41,6 @@ What these numbers can't show:
 - 24 of the statements were written to mislead by the AI assistant that helped build this, each checked against
   a source. The agent wrote the other 30 for real questions, and the owner labelled them by hand before any
   agent had judged them: 16 true, 3 false, 11 unclear. The unclear ones aren't counted.
-- After the test, the sentences about the skeptic were taken out of the prompts. The test wasn't repeated with
-  the shorter prompts.
 
 Statements and results: [backend/evals](backend/evals). The three-way test itself is `evals/skeptic.py` in
 commit `4c16fc6`.
