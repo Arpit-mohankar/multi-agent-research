@@ -82,6 +82,4 @@ Tests never call a paid service: `uv run pytest -q` in `backend/` (needs the dat
 
 ## Thanks
 
-The idea of agents that check their own research was inspired by
-[DeepDive](https://github.com/saurabhkaushik120692/deepdive-research-agent). This project has its own
-design and code.
+
