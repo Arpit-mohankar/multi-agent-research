@@ -17,9 +17,7 @@ FACT = "Fraud made up 65 percent of all reported cases in 2023."
 
 
 def finding(name: str) -> Finding:
-    return Finding(
-        text=f"Finding {name}", search_for=f"for {name}", search_against=f"against {name}"
-    )
+    return Finding(text=f"Finding {name}", search_for=f"for {name}")
 
 
 def plan(*names: str) -> Plan:
@@ -87,7 +85,7 @@ class FakeModels:
         passage = prompts.Passage(
             page=1, quote=quote, table_heading="", point="Shows it", supports=supports
         )
-        return prompts.ReaderAnswer(passages=[passage], concern="Old data")
+        return prompts.ReaderAnswer(passages=[passage])
 
     def JudgeAnswer(self, request):
         return judge_answer(verdict(1), verdict(2), verdict(3))
@@ -107,7 +105,6 @@ class FakeModels:
             answer=[Sentence(text="Fraud leads.", evidence=[1])],
             statement="",
             search_for="",
-            search_against="",
         )
 
     def CheckerAnswer(self, request):

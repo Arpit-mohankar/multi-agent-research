@@ -1,6 +1,10 @@
+import json
+
 import pytest
+from fakes import plan
 
 from app.steps import AuditStep
+from evals.make_claims import to_label
 from evals.second_look import first_verdicts, load, measure, searches_needed
 
 
@@ -11,6 +15,24 @@ def test_statements_are_complete_and_mixed(test):
     assert len(truth) == 24
     assert truth.count(False) == 16
     assert all(len(plan.findings) == 3 for plan, _ in cases)
+
+
+def test_the_misleading_statements_are_half_true():
+    truth = [value for _, values in load("tempting") for value in values]
+    assert (truth.count(False), truth.count(True)) == (12, 12)
+
+
+def test_claims_wait_for_a_label(tmp_path):
+    claims = to_label([plan()])
+    assert [claim["true"] for claim in claims[0]["statements"]] == ["?", "?"]
+    file = tmp_path / "claims.json"
+    file.write_text(json.dumps(claims))
+    with pytest.raises(SystemExit, match="no label yet"):
+        load("claims", tmp_path)
+    for claim, label in zip(claims[0]["statements"], (True, None), strict=True):
+        claim["true"] = label
+    file.write_text(json.dumps(claims))
+    assert load("claims", tmp_path)[0][1] == [True, None]
 
 
 def test_measure():
@@ -44,7 +66,7 @@ def test_first_verdicts_and_searches_come_from_the_audit_trail():
         return step("Judge", verdicts=[{"finding": 0, "verdict": verdict}])
 
     steps = [step("Research agent 1", query="a", pages=[]), step("Judge"), judged("holds_up")]
-    steps += [step("Skeptic agent 1", query="b"), judged("mixed")]
+    steps += [step("Extra search 1", query="b"), judged("mixed")]
     assert first_verdicts(steps) == {0: "holds_up"}
     assert searches_needed(steps) == 2
     assert first_verdicts([]) == {}

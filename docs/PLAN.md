@@ -3,20 +3,20 @@
 **Status:** approved by the owner on 2026-12-27. What is done so far is in [PROGRESS.md](PROGRESS.md).
 
 ## What it is
-A research agent that argues with itself. It turns a question into 2-3 answers or findings, looks for
-evidence for each one, tries to prove wrong what it is about to accept, and says which hold up and how
-sure it is. It works for choices ("Should I...") and open questions ("What are the trends...").
+A research agent that checks its own claims. It turns a question into 2-3 answers or findings, looks for
+evidence for each one, searches again when evidence is missing, and says which hold up and how sure it
+is. It works for choices ("Should I...") and open questions ("What are the trends...").
 
 ## How it works
 ![How the agents work](agent-flow.png)
 
 | Step | Job | Model |
 |---|---|---|
-| Lead agent | One quick search, then 2-3 findings to test, search words for both sides, and the topics it left out | OpenAI |
+| Lead agent | One quick search, then 2-3 findings to test, a search for each, and the topics it left out | OpenAI |
 | Your approval | Edit, swap in a left-out topic, approve or cancel | none |
 | Research agents | One per finding, at the same time: best evidence for it | OpenAI |
 | Judge | Holds up, mixed, does not hold up or not enough evidence, with the reason and a conclusion | Claude, so OpenAI doesn't mark its own work |
-| Second look, once at most | A **skeptic** searches against each finding the judge is about to accept; an **extra search** fills the gap where the judge couldn't decide. Then the judge decides again | OpenAI, then Claude |
+| Second look, once at most | An **extra search** fills the gap where the judge couldn't decide. Then the judge decides again | OpenAI, then Claude |
 | Writer | Answer, confidence, both sides, what would change it, topics not covered | OpenAI |
 | Sentence check | Removes every sentence its evidence doesn't support | Claude |
 
@@ -95,6 +95,8 @@ delay made the judge doubt a true statement. So:
    criticism is not enough.
 3. If the skeptic still catches nothing, remove it, keep the extra search and describe the project
    differently.
+
+**Result, 2026-12-30: removed.** The numbers are in [PROGRESS.md](PROGRESS.md) and the README.
 
 **Closed to new features after this list.** Later, if ever: reusing old research with pgvector, admin
 pages, reading PDFs, smarter detection of copied news stories.

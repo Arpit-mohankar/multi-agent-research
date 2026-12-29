@@ -2,8 +2,8 @@
 
 research (one per finding) -> judge -> second look, once at most -> judge -> write -> end
 
-The second look is a skeptic for each finding that holds up, and an extra search for each one the
-judge could not decide.
+The second look is an extra search for each finding the judge could not decide. A skeptic that
+searched against each finding that holds up was tested and removed: docs/PROGRESS.md, 2026-12-30.
 """
 
 from operator import add
@@ -32,7 +32,6 @@ LIMIT_NOTES = {
 class State(TypedDict, total=False):
     plan: Plan
     evidence: Annotated[list[Evidence], add]
-    concerns: Annotated[dict[int, str], lambda old, new: old | new]
     judgement: Judgement | None
     judged: int  # how much evidence the last judgement was based on
     second_judging_failed: bool
@@ -42,11 +41,12 @@ class State(TypedDict, total=False):
 class ForFinding(TypedDict):
     plan: Plan
     number: int
-    evidence: list[Evidence]  # what the skeptic has to beat
     missing: str  # what the extra search looks for
 
 
-async def _gather(run: Run, who: str, instructions: str, task: ForFinding, query: str, extra=""):
+async def _gather(
+    run: Run, who: str, instructions: str, task: ForFinding, query: str, extra=""
+) -> list[Evidence]:
     """An agent that reaches a limit simply finds nothing more. A stop ends the whole run."""
     try:
         return await agents.read_pages(
@@ -62,20 +62,20 @@ async def _gather(run: Run, who: str, instructions: str, task: ForFinding, query
         if run.budget.stopped:
             raise
         run.trail.add(who, f"Stopped by a limit: {limit.reason.replace('_', ' ')}")
-        return [], ""
+        return []
 
 
 def _start(state: State) -> list[Send]:
     plan = state["plan"]
     return [
-        Send("research", ForFinding(plan=plan, number=number, evidence=[], missing=""))
+        Send("research", ForFinding(plan=plan, number=number, missing=""))
         for number in range(len(plan.findings))
     ]
 
 
 async def _research(task: ForFinding, runtime: Runtime[Run]) -> dict[str, Any]:
     number = task["number"]
-    evidence, _ = await _gather(
+    evidence = await _gather(
         runtime.context,
         f"Research agent {number + 1}",
         prompts.RESEARCHER,
@@ -85,22 +85,8 @@ async def _research(task: ForFinding, runtime: Runtime[Run]) -> dict[str, Any]:
     return {"evidence": evidence}
 
 
-async def _skeptic(task: ForFinding, runtime: Runtime[Run]) -> dict[str, Any]:
-    number = task["number"]
-    so_far = "\n".join(f"- {item.words} ({item.title})" for item in task["evidence"])
-    evidence, concern = await _gather(
-        runtime.context,
-        f"Skeptic agent {number + 1}",
-        prompts.SKEPTIC,
-        task,
-        task["plan"].findings[number].search_against,
-        f"<evidence_found_so_far>\n{so_far}\n</evidence_found_so_far>\n\n",
-    )
-    return {"evidence": evidence, "concerns": {number: concern}}
-
-
 async def _extra(task: ForFinding, runtime: Runtime[Run]) -> dict[str, Any]:
-    evidence, _ = await _gather(
+    evidence = await _gather(
         runtime.context,
         f"Extra search {task['number'] + 1}",
         prompts.EXTRA,
@@ -122,7 +108,7 @@ async def _judge(state: State, runtime: Runtime[Run]) -> dict[str, Any]:
     if copies:
         run.trail.add("Judge", f"Ignored {count(copies, 'repeated quote')}")
     try:
-        judgement = await agents.judge(run, state["plan"], evidence, state.get("concerns", {}))
+        judgement = await agents.judge(run, state["plan"], evidence)
     except LimitReached:
         if run.budget.stopped:
             raise
@@ -133,24 +119,16 @@ async def _judge(state: State, runtime: Runtime[Run]) -> dict[str, Any]:
 
 
 def _after_judge(state: State, runtime: Runtime[Run]) -> list[Send] | str:
-    """The one second look: test what is about to be accepted, fill the gap where it was unsure."""
+    """The one second look: fill the gap where the judge could not decide."""
     judgement = state.get("judgement")
-    tasks = []
-    for verdict in judgement.verdicts if judgement else []:
-        if verdict.verdict == "holds_up":
-            agent = "skeptic"
-        elif verdict.verdict == "not_enough_evidence" and verdict.missing.strip():
-            agent = "extra"
-        else:
-            continue
-        evidence = [item for item in state["evidence"] if item.finding == verdict.finding]
-        task = ForFinding(
-            plan=state["plan"],
-            number=verdict.finding,
-            evidence=evidence,
-            missing=verdict.missing,
+    tasks = [
+        Send(
+            "extra",
+            ForFinding(plan=state["plan"], number=verdict.finding, missing=verdict.missing),
         )
-        tasks.append(Send(agent, task))
+        for verdict in (judgement.verdicts if judgement else [])
+        if verdict.verdict == "not_enough_evidence" and verdict.missing.strip()
+    ]
     if not tasks or not runtime.context.budget.start_second_look():
         return "write"
     numbers = ", ".join(str(task.arg["number"] + 1) for task in tasks)
@@ -214,14 +192,12 @@ async def _write_checked(run, plan, evidence, judgement, report: Report) -> None
 def build_graph():
     graph = StateGraph(State, context_schema=Run)
     graph.add_node("research", _research)
-    graph.add_node("skeptic", _skeptic)
     graph.add_node("judge", _judge)
     graph.add_node("extra", _extra)
     graph.add_node("write", _write)
     graph.add_conditional_edges(START, _start, ["research"])
     graph.add_edge("research", "judge")
-    graph.add_conditional_edges("judge", _after_judge, ["skeptic", "extra", "write"])
-    graph.add_edge("skeptic", "judge")
+    graph.add_conditional_edges("judge", _after_judge, ["extra", "write"])
     graph.add_edge("extra", "judge")
     graph.add_edge("write", END)
     return graph.compile(name="Research after approval")
@@ -233,5 +209,5 @@ GRAPH = build_graph()
 async def research(run: Run, plan: Plan) -> Report:
     """Raises LimitReached only if the run was cancelled or the AI credit is gone."""
     run.budget.check_findings(len(plan.findings))
-    state = await GRAPH.ainvoke({"plan": plan, "evidence": [], "concerns": {}}, context=run)
+    state = await GRAPH.ainvoke({"plan": plan, "evidence": []}, context=run)
     return state["report"]

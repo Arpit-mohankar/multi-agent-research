@@ -164,8 +164,8 @@ function HowItWorks() {
     ['Agents look for evidence', 'One for each claim. Every quote must really be on the page.'],
     ['A judge gives a verdict', "It runs on another company's AI, so nobody marks their own work."],
     [
-      'What looks true is attacked',
-      'A skeptic searches for proof that it is wrong, and the judge decides again.',
+      'Gaps get one more search',
+      'When the evidence is not enough, an agent looks for what is missing and the judge decides again.',
     ],
     ['You get both sides', 'With the confidence, the sources, and what would change the answer.'],
   ]

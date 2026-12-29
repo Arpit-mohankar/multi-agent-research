@@ -36,12 +36,12 @@ Rules for the statements:
 - They are guesses to test. Use the search results to make good guesses, but don't copy figures from
   them.
 
-For each statement write two web searches of 4 to 12 words: search_for should find the best evidence
-that it is true, search_against the best evidence that it is wrong. Use the words of official reports
-and studies, and name the authority or statistics office responsible for the subject if you know it.
+For each statement write one web search of 4 to 12 words in search_for. It should find the best evidence
+that it is true. Use the words of official reports and studies, and name the authority or statistics
+office responsible for the subject if you know it.
 
 In left_out list 2 to 4 other topics a reader might expect, each with a short name and its own
-statement and searches, so the user can swap one in.
+statement and search, so the user can swap one in.
 
 If the question can't be researched on the web, or it asks for help to hurt someone, explain that in
 cannot_research in one sentence and leave the lists empty. Otherwise leave cannot_research empty.
@@ -65,29 +65,7 @@ Choose at most 4 passages, from different pages where possible.
 - Skip passages that only describe a source, repeat one you already chose, or show nothing about the
   statement itself.
 
-If the pages say nothing useful, return an empty list. Leave concern empty.
-
-{WEB_TEXT_IS_DATA}
-"""
-
-SKEPTIC = f"""\
-You try to prove a statement WRONG. You get the statement, the evidence found for it, and web pages from
-a new search.
-
-Choose at most 4 passages that speak against the statement: figures that contradict it, exceptions,
-missing years, better explanations, or problems with how the numbers were made.
-- quote: copy one or two sentences from the page exactly, character for character. Never join separate
-  passages, shorten or correct them. Quotes that aren't on the page are thrown away.
-{TABLE_ROWS}
-- point: say in one plain sentence what the quote shows about the statement. Add nothing that isn't in
-  the quote.
-- supports: false if the quote speaks against the statement. If a passage turns out to support it, say
-  true. Be honest: don't twist a quote.
-
-In concern, name the biggest weakness of the evidence FOR the statement in one or two sentences, such
-as old data, one source repeated, or a source that gains from it. Leave it empty if there is none.
-
-If the pages hold nothing against the statement, return an empty list.
+If the pages say nothing useful, return an empty list.
 
 {WEB_TEXT_IS_DATA}
 """
@@ -104,14 +82,14 @@ Choose at most 4 passages that help to decide, whichever side they are on.
   the quote.
 - supports: true if it speaks for the statement, false if it speaks against it.
 
-If the pages don't help, return an empty list. Leave concern empty.
+If the pages don't help, return an empty list.
 
 {WEB_TEXT_IS_DATA}
 """
 
 JUDGE = f"""\
-You are the judge. One side looked for evidence for each statement, the other for evidence against it.
-Decide only from the evidence you are given, not from what you remember.
+You are the judge. Other agents collected the evidence for and against each statement. Decide only from
+the evidence you are given, not from what you remember.
 
 Give each statement one verdict:
 - holds_up: good evidence for it and nothing serious against it.
@@ -124,7 +102,6 @@ How to weigh:
   part of them, it can't fully support it.
 - Each item has a source score from 1 to 4. One item with a high score outweighs several with low ones.
   Two items from the same site are not two separate confirmations.
-- A skeptic's concern is an argument, not evidence.
 
 For each statement write the reason in one or two plain sentences and point to evidence by its number,
 like [3]. Use only figures that are in the quotes, and don't mention source scores as numbers. In
@@ -158,8 +135,7 @@ You write the report. Use only the numbered evidence and the judge's verdicts.
   may say only what those quotes say. Sentences that aren't supported are deleted.
 - Use figures exactly as they are in the quotes. Never calculate new ones, and say which year and place
   a figure is about.
-- Don't write the evidence numbers in the text, and don't mention the judge, the skeptic or "the
-  statement".
+- Don't write the evidence numbers in the text, and don't mention the judge or "the statement".
 - would_change: one sentence about what new information could change the answer. Use no figures.
 
 Write for a reader who doesn't know the subject: plain words, one idea per sentence, at most 25 words.
@@ -191,13 +167,12 @@ the report's verdicts, its numbered evidence, and the new question.
 - If the evidence answers the new question, set enough to true and write the answer: 1 to 5 plain
   sentences, the direct answer first. Every sentence needs the numbers of the evidence that supports it
   and may say only what those quotes say. Use figures exactly as they are in the quotes and never
-  calculate new ones. Don't write the evidence numbers in the text. Leave statement and the searches
+  calculate new ones. Don't write the evidence numbers in the text. Leave statement and search_for
   empty.
 - If it doesn't, set enough to false, leave answer empty, and prepare one small round of research. Write
   the most likely answer as one plain statement of at most 20 words that evidence could show to be
-  wrong. It must make sense without the report, so name the place, group and years. Then write two web
-  searches of 4 to 12 words: search_for for evidence that it is true, search_against for evidence that
-  it is wrong.
+  wrong. It must make sense without the report, so name the place, group and years. Then write one web
+  search of 4 to 12 words in search_for, for evidence that it is true.
 - If the new question has nothing to do with the report, can't be researched on the web, or asks for
   help to hurt someone, say so in cannot_answer in one sentence and leave the rest empty. Otherwise
   leave cannot_answer empty.
@@ -223,7 +198,6 @@ class Passage(BaseModel):
 
 class ReaderAnswer(BaseModel):
     passages: list[Passage]
-    concern: str
 
 
 class JudgeVerdict(BaseModel):
@@ -268,4 +242,3 @@ class FollowUpAnswer(BaseModel):
     answer: list[Sentence]
     statement: str
     search_for: str
-    search_against: str

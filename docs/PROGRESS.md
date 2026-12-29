@@ -4,12 +4,10 @@ The plan is in [PLAN.md](PLAN.md). To resume: read "Now", then continue at the f
 Tick a box only when its check has passed, then update "Now" and add a line to the log.
 
 ## Now
-- **Phase:** 5, go live, on the branch `phase-5-go-live`. The code is public on GitHub. The site is
-  live at https://multi-agent-research.duckdns.org
-- **Next step:** the unticked boxes under phase 5, in that order. The details are in
-  [DEPLOYMENT.md](DEPLOYMENT.md)
-- **Waiting on the owner:** a separate Anthropic key, and spending limits on all three
-  accounts
+- **Phase:** 6, full eval, on the branch `phase-6-eval`. The site is live at
+  https://multi-agent-research.duckdns.org
+- **Next step:** the first unticked box under phase 6
+- **Waiting on the owner:** a yes for the deploy, a separate Anthropic key and spending limits on all three accounts
 
 ## Phases
 ### 0. Project setup and the limits
@@ -86,7 +84,14 @@ Then:
 - [x] Check: the site works over HTTPS and AutoShield is still healthy
 
 ### 6. Full eval, hand labels, final README
-- [ ] Skeptic test on new statements, with and without the stricter rule for evidence against (see PLAN.md)
+- [x] 24 new statements written, each checked against a source; the rule for success fixed in the code
+- [x] Ask first (about 1 cent): the lead agent writes 30 claims for 10 real questions
+- [x] Owner: label the claims, before any agent has judged them
+- [x] Ask first: run the skeptic test on all of them, twice
+- [x] Keep, change or remove the skeptic, as the rule says: removed
+- [x] Final README with the real numbers
+- [x] Ask first: check the final version once more
+- [ ] Ask first: merge into `main` and deploy
 
 ## Log
 - 2026-12-27: plan approved; repo named `multi-agent-research`.
@@ -207,3 +212,36 @@ Then:
   that question all four removed texts now pass.
 - 2026-12-29: the Google app is published, so anyone with a Google account can sign in.
 - 2026-12-29: 3 questions per user instead of 5, decided by the owner. Questions asked before the change count.
+- 2026-12-29: phase 6 started. The old tests couldn't show whether the skeptic helps: the first verdicts let no
+  false statement through, so there was nothing left to catch. The 24 new ones (`backend/evals/tempting.json`)
+  are chosen to mislead: 12 false ones that many pages support (old plans, dropped plans, studies that
+  couldn't be repeated) and 12 true ones with a lot of older news against them.
+  **Rule, fixed before the first run:** the same first round is followed by three second looks: no skeptic,
+  the skeptic as it is, and the skeptic with one stricter rule. Counted over two runs, a skeptic is kept only
+  if it lets through at least 3 fewer false statements than no skeptic, from at least 2 different ones, loses at
+  most 1 true one and rejects no more true ones. If both pass, the better one is kept. If neither does, the
+  skeptic is removed and the project is described differently. Statements labelled unclear don't count.
+- 2026-12-29: the lead agent wrote 30 claims for 10 real questions, for $0.0054.
+  Sources for and against were collected for each one, without suggesting a label, in a local page
+  (`backend/runs/label-sheet.html`, not in git).
+- 2026-12-30: the owner labelled the 30 claims (`backend/evals/claims.json`) before any agent had judged them:
+  16 true, 3 false, 11 unclear. The unclear ones don't count.
+- 2026-12-30: skeptic test run twice on all 54 statements: $0.31, 98 searches, no failures
+  (`backend/evals/results/2026-12-30-0104-skeptic.json`). Counted over both runs, 30 false and 56 true:
+
+  | | No skeptic | Skeptic | Stricter |
+  |---|---|---|---|
+  | False ones let through | 2 | 1 | 2 |
+  | True ones accepted | 50 | 40 | 45 |
+  | True ones rejected | 0 | 0 | 0 |
+
+  **By the rule: no skeptic.** It caught one more false statement and cost ten true ones, mostly turned into
+  "mixed". Limit of this test: without a skeptic only 2 false ones got through, so 3 fewer was out of reach.
+  The loss of true ones is reason enough by itself: the rule allows 1.
+  The extra search did help: statements left undecided went from 11 to 6, and caught false ones from 21 to 24.
+- 2026-12-30: skeptic removed, with the owner's yes: its agent, prompt, "concern" and the search against each
+  claim, also in the plan editor. The extra search stays. Reports saved before still open and show their skeptic
+  steps. New plans keep an empty `search_against`, so the version before can read them after a rollback.
+- 2026-12-30: final version run once on all 54 statements: $0.11, 7 new searches, the rest saved results. Fixed
+  before the run: at most 2 of 15 false ones accepted, at least 23 of 28 true ones, no true one rejected.
+  **Result: 0, 26 and 0, so it passes.** 12 false ones clearly rejected, 1 mixed, 2 undecided.

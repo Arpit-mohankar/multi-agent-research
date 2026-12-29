@@ -1,0 +1,246 @@
+{
+  "date": "2026-12-30",
+  "models": [
+    "gpt-6-luna",
+    "claude-haiku-5-5"
+  ],
+  "cost_usd": "0.0679968",
+  "searches": 7,
+  "searches_needed": 37,
+  "repeated": 1,
+  "questions": 10,
+  "measured": {
+    "before the second look": {
+      "false statements": 3,
+      "let through": 0,
+      "caught": 1,
+      "called mixed": 0,
+      "true statements": 16,
+      "accepted": 12,
+      "wrongly rejected": 0,
+      "undecided": 6
+    },
+    "after the second look": {
+      "false statements": 3,
+      "let through": 0,
+      "caught": 1,
+      "called mixed": 0,
+      "true statements": 16,
+      "accepted": 14,
+      "wrongly rejected": 0,
+      "undecided": 3
+    }
+  },
+  "results": [
+    {
+      "text": "For Indian students seeking software jobs in 2026, Python offers more entry-level opportunities than Java.",
+      "true": null,
+      "first": "not_enough_evidence",
+      "verdict": "mixed",
+      "reason": "Naukri's cited counts show more Python developer and fresher openings than Java [8], but the same sources say Java has the largest fresher intake at services firms [9][11] and that the counts don't isolate entry-level roles [10]. The evidence points both ways."
+    },
+    {
+      "text": "For Indian students targeting large IT services firms in 2026, Java is a stronger first language than Python.",
+      "true": null,
+      "first": "not_enough_evidence",
+      "verdict": "not_enough_evidence",
+      "reason": "No usable evidence was found for a verdict."
+    },
+    {
+      "text": "For Indian students targeting data or AI jobs in 2026, Python is a stronger first language than Java.",
+      "true": true,
+      "first": "not_enough_evidence",
+      "verdict": "holds_up",
+      "reason": "Python is tied to the data and AI toolchain and is recommended first for data science, AI and machine learning goals [12][13]. Job listings for AI and data roles name Python prominently [4], though several also list Java [5][6][7], which does not show Java is stronger."
+    },
+    {
+      "text": "For a typical Bengaluru 2BHK household in 2026, renting costs less than buying over five years.",
+      "true": null,
+      "first": "holds_up",
+      "verdict": "holds_up",
+      "reason": "The break-even horizon is stated as at least seven years, and the page gives renting as the typical verdict under five years [1][2]. A separate page also says renting is often smarter for three to five years [3]. Evidence is mostly from one site and is not specific to a typical 2BHK."
+    },
+    {
+      "text": "For Bengaluru owner-occupiers staying ten years in 2026, buying costs less than renting over the full stay.",
+      "true": null,
+      "first": "mixed",
+      "verdict": "mixed",
+      "reason": "A low-scored source says a buyer staying a decade or more usually comes out ahead [5]. Other evidence puts break-even at 7 to 18 years, clustering at 12 to 18 years in pricier corridors, so ten years is not clearly enough there [1][4]. Monthly EMIs in an IT corridor are two to three times rent, which concerns cash flow rather than total cost [6]."
+    },
+    {
+      "text": "For Bengaluru households uncertain about staying three years in 2026, renting is financially preferable to buying.",
+      "true": true,
+      "first": "not_enough_evidence",
+      "verdict": "not_enough_evidence",
+      "reason": "No usable evidence was found for a verdict."
+    },
+    {
+      "text": "Delhi’s January–October average AQI improved from 184 in 2024 to 167 in 2026.",
+      "true": true,
+      "first": "holds_up",
+      "verdict": "holds_up",
+      "reason": "An official Press Information Bureau release gives a January–October average AQI of 184 in 2024 and 167 in 2026 [1]. No conflicting evidence was given."
+    },
+    {
+      "text": "Delhi recorded fewer Poor-to-Severe+ AQI days in January–October 2026 than in the same period of 2025.",
+      "true": true,
+      "first": "not_enough_evidence",
+      "verdict": "holds_up",
+      "reason": "The same official release reports 84 Poor-to-Severe+ days in January–October 2026, compared with 104 in the same period of 2025 [4]."
+    },
+    {
+      "text": "Delhi’s October–December PM2.5 pollution showed little improvement from 2016 through 2025.",
+      "true": true,
+      "first": "not_enough_evidence",
+      "verdict": "holds_up",
+      "reason": "Three news sources say the October–December PM2.5 average was flat or rose slightly in 2025 compared with 2024 [2][3][6]. The 2016–2025 span rests on one secondhand citation of a CREA analysis describing almost no improvement [5], so the longer-term part is less certain."
+    },
+    {
+      "text": "For Indian private scooter owners from 2022 through 2026, electric scooters have lower five-year ownership costs than comparable petrol scooters.",
+      "true": true,
+      "first": "holds_up",
+      "verdict": "mixed",
+      "reason": "Several estimates find electric scooters cheaper over five years at typical use, such as a 31% per-km saving in the Karnataka model [1] and much lower total cost at 30 km a day [5]. Those sources are weak, and the low-mileage evidence in [10] and [11] suggests the advantage shrinks when riding is light."
+    },
+    {
+      "text": "For low-mileage Indian private scooter owners from 2022 through 2026, petrol scooters have lower five-year ownership costs than comparable electric scooters.",
+      "true": null,
+      "first": "not_enough_evidence",
+      "verdict": "not_enough_evidence",
+      "reason": "The evidence shows only that low annual distance delays electric scooter savings [10][11]. None of it shows a five-year petrol cost advantage at low mileage, and the cost comparisons cited use 30 km a day or about 10,000 km a year [5][12]."
+    },
+    {
+      "text": "For high-mileage Indian private scooter owners from 2022 through 2026, electric scooters have lower five-year ownership costs than comparable petrol scooters.",
+      "true": true,
+      "first": "holds_up",
+      "verdict": "holds_up",
+      "reason": "A 50-km-daily five-year comparison gives about ₹1,67,375 for electric against ₹3,58,125 for petrol [7]. A separate guide also says electric is cheaper over three to five years for commuters riding more than 20 km a day [9], though it is a vendor-style source."
+    },
+    {
+      "text": "For U.S. employees in 2020–2026, fully remote work lowers measured productivity compared with fully in-office work.",
+      "true": null,
+      "first": "mixed",
+      "verdict": "mixed",
+      "reason": "Secondary sources report a 10% to 20% productivity drop for fully remote work [1] and about 10% lower productivity [7], and remote U.S. call centers showed an 8% lower call volume [2]. The Federal Reserve Bank of San Francisco found too little evidence to say remote work harms or boosts productivity [3]."
+    },
+    {
+      "text": "At a Chinese technology firm in 2021–2023, hybrid work leaves employee performance unchanged compared with office work.",
+      "true": true,
+      "first": "holds_up",
+      "verdict": "holds_up",
+      "reason": "A randomized trial at Trip.com found no difference in performance reviews or promotions for hybrid workers over two years [4][5][6]. All three items describe the same study, so they are not independent confirmations, and the study years are not stated."
+    },
+    {
+      "text": "For U.S. call-center employees in 2010–2026, working from home raises measured productivity compared with office work.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdict": "does_not_hold_up",
+      "reason": "The 13% productivity gain for home-working call-center staff comes from a study at a Chinese travel agency [8], and another item does not name the workers as U.S. employees [9]. The only U.S.-specific call-center figure shows remote call centers had lower call volumes [2]."
+    },
+    {
+      "text": "Central-bank purchases materially increased global gold demand during the 2024–2026 price surge.",
+      "true": true,
+      "first": "holds_up",
+      "verdict": "holds_up",
+      "reason": "World Gold Council estimates show central banks bought about 1,092 tonnes in 2024 and 863 tonnes in 2025 [1], and central banks accounted for about 17% of 2025 gold demand [2]. Mining.com says this buying helped drive prices higher [3], though the sources largely rely on the same WGC data."
+    },
+    {
+      "text": "Falling U.S. real yields increased gold's appeal during the global 2024–2026 price surge.",
+      "true": null,
+      "first": "mixed",
+      "verdict": "mixed",
+      "reason": "Gold rallied during the 2024–2025 Fed easing cycle [4], and historically gold rose more often in months when real yields fell [5]. However, one lower-scored source says real yields climbed in 2025–2026 while gold still hit highs [6], and no source directly shows real yields falling during the 2024–2026 surge."
+    },
+    {
+      "text": "Geopolitical risk increased safe-haven investment demand for global gold during 2024–2026.",
+      "true": true,
+      "first": "holds_up",
+      "verdict": "holds_up",
+      "reason": "The World Gold Council says heightened geopolitical risk propelled investment demand for physical gold in 2026 [7]. Arab News reports heightened safe-haven demand for gold amid Middle East conflict and geopolitical uncertainty [8]."
+    },
+    {
+      "text": "At U.S. firms adopting AI, junior software-developer employment fell relative to non-adopters over six quarters through 2026.",
+      "true": false,
+      "first": "not_enough_evidence",
+      "verdict": "not_enough_evidence",
+      "reason": "No usable evidence was found for a verdict."
+    },
+    {
+      "text": "In the United States, AI-exposed occupations employed fewer workers aged 22–25 than trend comparisons predicted in 2026.",
+      "true": true,
+      "first": "holds_up",
+      "verdict": "holds_up",
+      "reason": "Several pages report that employment for 22–25-year-olds in highly AI-exposed occupations was about 19% below the comparison trend through June 2026 [3][4][5]. These are largely the same underlying Stanford ADP study, so the independent support is narrower than the number of items suggests."
+    },
+    {
+      "text": "U.S. software-developer postings increasingly sought senior candidates rather than junior candidates in 2026.",
+      "true": null,
+      "first": "holds_up",
+      "verdict": "holds_up",
+      "reason": "Indeed data shows senior roles made up 69.3% of software-development postings in Q1 2026 against 4.5% entry-level [6], and senior postings rose 14.7% year over year by May 2026 while entry-level fell 7.5% [7]. A later data point also shows senior postings above January 2025 levels while entry-level fell [8]."
+    },
+    {
+      "text": "Among US teenagers in 2026, greater-than-usual smartphone use after 10 p.m. was associated with later sleep onset that night.",
+      "true": true,
+      "first": "holds_up",
+      "verdict": "holds_up",
+      "reason": "A single study reports that nights with above-usual phone use after 10 p.m. were followed by later sleep onset, by about 65 minutes [1]. The evidence does not state that the sample was American, so the US scope is unconfirmed."
+    },
+    {
+      "text": "Among US teenagers in 2026, greater-than-usual smartphone use after 10 p.m. was associated with shorter sleep that night.",
+      "true": true,
+      "first": "holds_up",
+      "verdict": "holds_up",
+      "reason": "The per-minute analysis reports that each extra minute of after-10 p.m. use was associated with lower total sleep time [3], and press coverage reports about 20 minutes less sleep [2][4]. These all come from the same study, so they are not independent confirmations, and the US scope is not stated."
+    },
+    {
+      "text": "For teenagers in the United States through 2026, randomized trials found that limiting evening smartphone use improved sleep duration.",
+      "true": null,
+      "first": "does_not_hold_up",
+      "verdict": "does_not_hold_up",
+      "reason": "The randomized trials cited did not find improved sleep: one found no sleep improvement [5], and another reduced evening media use but did not increase sleep duration [6]. A further adolescent trial was in UK schools, not the US [7], and no US trial showing a sleep-duration gain was presented."
+    },
+    {
+      "text": "India had no commercial semiconductor wafer-fabrication output by December 2026.",
+      "true": null,
+      "first": "holds_up",
+      "verdict": "holds_up",
+      "reason": "Sources from September 2026 say the Dholera wafer fab was still under construction with commercial operations targeted for mid-2028 [1][2]. The 2026 commercial output reported was from an assembly, testing, marking and packaging facility, not wafer fabrication [3]."
+    },
+    {
+      "text": "India-based facilities began commercial chip assembly and packaging production in 2026.",
+      "true": true,
+      "first": "holds_up",
+      "verdict": "holds_up",
+      "reason": "Several sources give dated milestones: Micron's Sanand assembly and test plant began in February 2026 [5][6], Kaynes Semicon's OSAT plant started production in March 2026 [4][5], and CG Semi began commercial production in July 2026 [5][7]."
+    },
+    {
+      "text": "By April 2026, 75 Indian institutions had taped out 211 chip designs.",
+      "true": true,
+      "first": "holds_up",
+      "verdict": "holds_up",
+      "reason": "Multiple pages report that by April 2026, 75 institutions had taped out 211 chip designs [8][9][10]. These pages appear to repeat the same official feature, so they are not fully independent confirmations."
+    },
+    {
+      "text": "For new grid-scale electricity in India through 2026, solar has a lower levelized generation cost than nuclear.",
+      "true": true,
+      "first": "holds_up",
+      "verdict": "holds_up",
+      "reason": "Utility-scale solar is reported at a much lower generation cost than nuclear, at about 0.028–0.031 per kWh [1] versus 0.054–0.078 per kWh for nuclear tariffs [2]. A Lazard comparison also puts solar at $41/MWh against $151/MWh for nuclear [3], though that is not India-specific."
+    },
+    {
+      "text": "For new firm electricity in India through 2026, nuclear has a lower total system cost than solar paired with storage.",
+      "true": false,
+      "first": "not_enough_evidence",
+      "verdict": "not_enough_evidence",
+      "reason": "No source directly compares the total system cost of nuclear with solar plus storage. The firmed solar range [5] overlaps the nuclear tariff range [2], and the claim that nuclear has minimal integration costs [6] is unquantified."
+    },
+    {
+      "text": "For new projects commissioned in India through 2026, solar capacity costs less to build per unit of annual generation than nuclear capacity.",
+      "true": null,
+      "first": "not_enough_evidence",
+      "verdict": "does_not_hold_up",
+      "reason": "Solar has a lower raw CAPEX per MW [10], but per unit of annual output the comparison reverses. NPCIL's capacity-adjusted figures put solar at 300 million per MW against 250 million per MW for nuclear [8], and solar's 19–23% capacity utilisation against nuclear's 80–85% [9] explains why."
+    }
+  ]
+}

@@ -6,11 +6,9 @@ flowchart TD
     L --> U[You check the plan<br/>edit it or swap in a left-out topic, then approve<br/>nothing more is spent until you do]
     U -->|LangGraph Send, one per answer or finding| R[Research agents<br/>find the best evidence for each one]
     R --> J[Judge<br/>gives each one a verdict<br/>better sources count more]
-    J --> D{Second look needed?<br/>only once}
-    D -->|about to be accepted| K[Skeptic agents<br/>search for proof it is WRONG]
-    D -->|judge could not decide| X[Extra search<br/>looks only for what is missing]
-    K --> J2[Judge again<br/>weighs both sides]
-    X --> J2
+    J --> D{Is evidence missing?<br/>asked only once}
+    D -->|yes, the judge could not decide| X[Extra search<br/>looks only for what is missing]
+    X --> J2[Judge again<br/>weighs all the evidence]
     D -->|no, or a limit is reached| W[Writer<br/>uses only the judged evidence]
     J2 --> W
     W --> S[Sentence check<br/>removes what the evidence does not support]

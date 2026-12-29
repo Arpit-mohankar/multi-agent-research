@@ -4,9 +4,14 @@ uv run python -m evals.second_look hard                     shows what it would 
 uv run python -m evals.second_look hard --repeat 2 --run    runs it (costs money)
 
 easy: well-known myths. hard: half-true, out of date, or mostly described by people who sell it.
+tempting: chosen to mislead, with many pages on the wrong side. claims: written by the lead agent
+for real questions and labelled by the owner; "true": null means unclear and is not counted.
 
 The lead agent is left out, because the statements are given. "Let through" is a false statement
-that got the verdict "holds up": the mistake the skeptic is there to prevent.
+that got the verdict "holds up".
+
+"against" in the statements was the search of a skeptic, tested and removed on 2026-12-30. The code
+of that test is evals/skeptic.py in commit 4c16fc6, its result is in results/.
 """
 
 import argparse
@@ -29,6 +34,7 @@ from app.tracing import turn_on_tracing
 from app.types import Finding, Plan
 
 FOLDER = Path(__file__).parent
+TESTS = ["easy", "hard", "tempting", "claims"]
 AT_THE_SAME_TIME = 4
 MOST_COST_USD = Decimal("0.50")
 WEEK = 7 * 24 * 3600
@@ -37,19 +43,18 @@ WEEK = 7 * 24 * 3600
 @dataclass
 class Result:
     text: str
-    true: bool
+    true: bool | None  # None: unclear, not counted
     first: str  # the verdict before the second look
     verdict: str
     reason: str
 
 
-def load(test: str) -> list[tuple[Plan, list[bool]]]:
+def load(test: str, folder: Path = FOLDER) -> list[tuple[Plan, list[bool | None]]]:
     cases = []
-    for item in json.loads((FOLDER / f"{test}.json").read_text()):
-        findings = [
-            Finding(text=s["text"], search_for=s["for"], search_against=s["against"])
-            for s in item["statements"]
-        ]
+    for item in json.loads((folder / f"{test}.json").read_text()):
+        if any(s["true"] not in (True, False, None) for s in item["statements"]):
+            raise SystemExit(f"{test}.json: a statement has no label yet ({item['question']})")
+        findings = [Finding(text=s["text"], search_for=s["for"]) for s in item["statements"]]
         plan = Plan(question=item["question"], kind="open", findings=findings)
         cases.append((plan, [s["true"] for s in item["statements"]]))
     return cases
@@ -95,7 +100,7 @@ async def judge_all(settings: Settings, test: str, spent: Spent) -> list[Result]
     cache = SearchCache(RUNS_FOLDER / "eval-searches", keep_seconds=WEEK)
     places = asyncio.Semaphore(AT_THE_SAME_TIME)
 
-    async def one(plan: Plan, truth: list[bool]) -> list[Result]:
+    async def one(plan: Plan, truth: list[bool | None]) -> list[Result]:
         async with places:
             if spent.cost_usd + settings.run.max_cost_usd * AT_THE_SAME_TIME > MOST_COST_USD:
                 raise SystemExit("Stopped: the eval would cost more than planned.")
@@ -143,9 +148,10 @@ async def main(test: str, repeat: int, run_it: bool) -> None:
     except LimitReached as stop:
         print(f"Stopped: {stop.reason}")
     finally:
+        counted = [r for r in results if r.true is not None]
         measured = {
-            "before the second look": measure([(r.true, r.first) for r in results]),
-            "after the second look": measure([(r.true, r.verdict) for r in results]),
+            "before the second look": measure([(r.true, r.first) for r in counted]),
+            "after the second look": measure([(r.true, r.verdict) for r in counted]),
         }
         saved = {
             "date": f"{datetime.now():%Y-%m-%d}",
@@ -167,7 +173,8 @@ async def main(test: str, repeat: int, run_it: bool) -> None:
     print("\nChanged by the second look:")
     for r in results:
         if r.first != r.verdict:
-            print(f"  {r.first} -> {r.verdict} ({'true' if r.true else 'false'}): {r.text}")
+            label = "unclear" if r.true is None else str(r.true).lower()
+            print(f"  {r.first} -> {r.verdict} ({label}): {r.text}")
     print(
         f"\nCost: ${spent.cost_usd:.4f}, {spent.searches} searches paid, "
         f"{spent.searches_needed} needed. Saved in {file}"
@@ -176,7 +183,7 @@ async def main(test: str, repeat: int, run_it: bool) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Does the second look help?")
-    parser.add_argument("test", choices=["easy", "hard"])
+    parser.add_argument("test", choices=TESTS)
     parser.add_argument("--repeat", type=int, default=1)
     parser.add_argument("--run", action="store_true", help="really run it; costs money")
     arguments = parser.parse_args()

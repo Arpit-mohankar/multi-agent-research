@@ -3,7 +3,7 @@
 export type Status =
   'planning' | 'waiting' | 'running' | 'done' | 'refused' | 'failed' | 'cancelled' | 'expired'
 
-export type Finding = { text: string; search_for: string; search_against: string }
+export type Finding = { text: string; search_for: string }
 export type LeftOutTopic = Finding & { topic: string }
 
 export type Plan = {

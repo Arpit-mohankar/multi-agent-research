@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-A research agent that argues with itself. Read `docs/PROGRESS.md` first, then `docs/PLAN.md`.
+A research agent that checks its own claims, and searches again when evidence is missing. Read `docs/PROGRESS.md` first, then `docs/PLAN.md`.
 
 ## Commands (in `backend/`)
 ```bash

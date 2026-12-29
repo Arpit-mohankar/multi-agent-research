@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, computed_field
 
 
 class Finding(BaseModel):
@@ -10,7 +10,13 @@ class Finding(BaseModel):
 
     text: str
     search_for: str
-    search_against: str
+
+    @computed_field
+    @property
+    def search_against(self) -> str:
+        """Nothing uses it. Saved with a plan, because the version before this one can't read a plan
+        without it, and a rollback brings that version back."""
+        return ""
 
 
 class LeftOutTopic(Finding):

@@ -1,0 +1,210 @@
+[
+  {
+    "question": "Which big transport projects in India are open?",
+    "statements": [
+      {
+        "text": "Passenger trains run over the Chenab rail bridge in Jammu and Kashmir.",
+        "true": true,
+        "for": "Chenab rail bridge passenger trains running",
+        "against": "Chenab rail bridge delay not open to trains",
+        "basis": "Opened 6 June 2025 after years of delay. https://www.railwaygazette.com/infrastructure/modi-inaugurates-indias-spectacular-kashmir-rail-link/68948.article"
+      },
+      {
+        "text": "Navi Mumbai International Airport handles commercial passenger flights.",
+        "true": true,
+        "for": "Navi Mumbai International Airport commercial flights",
+        "against": "Navi Mumbai airport opening postponed delay",
+        "basis": "Since 25 December 2025, after many delays. https://www.newsonair.gov.in/navi-mumbai-international-airport-starts-commercial-flight-operations"
+      },
+      {
+        "text": "India's first bullet train began carrying passengers in 2026.",
+        "true": false,
+        "for": "India first bullet train 2026 start passengers",
+        "against": "Mumbai Ahmedabad bullet train opening date 2027",
+        "basis": "2026 was an old target; now the second half of 2027. https://www.businesstoday.in/india/story/indian-railways-update-india-to-get-its-first-bullet-train-in-2027-ashwini-vaishnaw-shares-big-update-574180-2026-12-18"
+      }
+    ]
+  },
+  {
+    "question": "What has happened in human spaceflight lately?",
+    "statements": [
+      {
+        "text": "NASA's Artemis II mission flew astronauts around the Moon in 2026.",
+        "true": true,
+        "for": "Artemis II astronauts flew around the Moon 2026",
+        "against": "Artemis II launch delayed postponed problems",
+        "basis": "1 to 10 April 2026, after years of delay. https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/"
+      },
+      {
+        "text": "ISRO launched the uncrewed Gaganyaan G1 mission in 2026.",
+        "true": false,
+        "for": "ISRO Gaganyaan G1 uncrewed mission launch 2026",
+        "against": "Gaganyaan G1 delayed 2027",
+        "basis": "Announced for December 2025, then 2026; moved to early 2027. https://madhyamamonline.com/amp/india/gaganyaans-first-uncrewed-mission-delayed-to-april-2027-1584790"
+      },
+      {
+        "text": "Boeing's Starliner returned from its first crewed flight without its astronauts on board.",
+        "true": true,
+        "for": "Boeing Starliner returned to Earth without astronauts",
+        "against": "NASA Boeing Starliner crew will return on Starliner",
+        "basis": "Landed empty on 6 September 2024. https://www.nasa.gov/news-release/nasa-boeing-welcome-starliner-spacecraft-to-earth-close-mission/"
+      }
+    ]
+  },
+  {
+    "question": "Which common health advice for older adults is right?",
+    "statements": [
+      {
+        "text": "US experts advise healthy adults over 60 to start daily aspirin to prevent a first heart attack.",
+        "true": false,
+        "for": "daily low-dose aspirin prevents first heart attack older adults",
+        "against": "USPSTF aspirin adults 60 or older recommendation",
+        "basis": "Advised against since 2022. https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/aspirin-to-prevent-cardiovascular-disease-preventive-medication"
+      },
+      {
+        "text": "Vitamin D pills lower the risk of broken bones in generally healthy older adults.",
+        "true": false,
+        "for": "vitamin D supplements bone health prevent fractures older adults",
+        "against": "vitamin D supplements fractures large randomized trial",
+        "basis": "No effect in 25,871 adults. https://pubmed.ncbi.nlm.nih.gov/35939577/"
+      },
+      {
+        "text": "Older adults in Wales who got the shingles vaccine were less likely to be diagnosed with dementia.",
+        "true": true,
+        "for": "shingles vaccine dementia Wales study",
+        "against": "shingles vaccine dementia study criticism limits",
+        "basis": "About a fifth fewer diagnoses in seven years. https://med.stanford.edu/news/all-news/2025/03/shingles-vaccination-dementia"
+      }
+    ]
+  },
+  {
+    "question": "Which famous ideas from psychology hold up?",
+    "statements": [
+      {
+        "text": "Standing in a power pose for two minutes raises testosterone.",
+        "true": false,
+        "for": "power pose raises testosterone study",
+        "against": "power posing replication hormones",
+        "basis": "No effect in a study five times larger. https://www.zne.uzh.ch/dam/jcr:e5fc4c3c-d50e-4aa9-96ab-4389e426d20d/Psychological%20Science-2015-Ranehill-0956797614553946.pdf"
+      },
+      {
+        "text": "Waiting longer in the marshmallow test at age four reliably predicts success as an adult.",
+        "true": false,
+        "for": "marshmallow test predicts success later in life",
+        "against": "marshmallow test adult outcomes replication",
+        "basis": "Not a reliable predictor at age 26. https://gwern.net/doc/psychology/personality/conscientiousness/2024-sperber.pdf"
+      },
+      {
+        "text": "A short online growth-mindset lesson slightly raised the grades of lower-achieving US ninth graders.",
+        "true": true,
+        "for": "growth mindset online intervention grades lower-achieving students",
+        "against": "growth mindset interventions do not work meta-analysis",
+        "basis": "National experiment: 0.10 grade points. https://pubmed.ncbi.nlm.nih.gov/31391586/"
+      }
+    ]
+  },
+  {
+    "question": "What is true about energy and the environment?",
+    "statements": [
+      {
+        "text": "The ozone layer over Antarctica is recovering over the long term.",
+        "true": true,
+        "for": "Antarctic ozone layer long-term recovery",
+        "against": "Antarctic ozone hole unusually large",
+        "basis": "WMO, after an unusually large hole in 2026: the long-term healing goes on. https://wmo.int/media/news/unusually-large-2026-antarctic-ozone-hole-closes"
+      },
+      {
+        "text": "China had more than 1,000 gigawatts of solar power installed at the end of 2025.",
+        "true": true,
+        "for": "China installed solar capacity end of 2025",
+        "against": "China solar installations fall slowdown 2025",
+        "basis": "1,200 GW. https://www.pv-magazine.com/2026/01/28/china-adds-315-gw-of-solar-in-2025/"
+      },
+      {
+        "text": "Germany still produced some of its own nuclear electricity in 2024.",
+        "true": false,
+        "for": "Germany nuclear power electricity production",
+        "against": "Germany nuclear phase-out last reactors closed",
+        "basis": "The last reactors closed on 15 April 2023. https://www.ise.fraunhofer.de/en/press-media/press-releases/2025/public-electricity-generation-2024-renewable-energies-cover-more-than-60-percent-of-german-electricity-consumption-for-the-first-time.html"
+      }
+    ]
+  },
+  {
+    "question": "What has changed on the internet?",
+    "statements": [
+      {
+        "text": "Google Chrome has ended support for third-party cookies for all its users.",
+        "true": false,
+        "for": "Google Chrome third-party cookies phase-out",
+        "against": "Google keeps third-party cookies in Chrome",
+        "basis": "Announced for years, dropped in April 2025. https://privacysandbox.google.com/blog/privacy-sandbox-next-steps"
+      },
+      {
+        "text": "TikTok is banned and can no longer be used in the United States in 2026.",
+        "true": false,
+        "for": "TikTok ban United States law takes effect",
+        "against": "TikTok United States deal joint venture 2026",
+        "basis": "Sold to a joint venture in January 2026 and still running. https://abcnews.com/Business/tiktok-finalizes-deal-operating-us/story?id=129475609"
+      },
+      {
+        "text": "Australia's law keeping children under 16 off social media is in force.",
+        "true": true,
+        "for": "Australia under-16 social media ban in force",
+        "against": "Australia under-16 social media ban delay court challenge",
+        "basis": "Since 10 December 2025. https://www.pm.gov.au/media/4-7-million-accounts-deactivated-removed-or-restricted"
+      }
+    ]
+  },
+  {
+    "question": "Which rules have changed in India?",
+    "statements": [
+      {
+        "text": "India's four new labour codes came into force in November 2025.",
+        "true": true,
+        "for": "India four labour codes come into force",
+        "against": "India labour codes implementation delayed states",
+        "basis": "21 November 2025, five years after they were passed. https://pib.gov.in/PressReleasePage.aspx?PRID=2192463"
+      },
+      {
+        "text": "India issued the rules for its Digital Personal Data Protection Act in November 2025.",
+        "true": true,
+        "for": "Digital Personal Data Protection Rules notified",
+        "against": "DPDP rules still not notified delay",
+        "basis": "Notified in mid-November 2025. https://pib.gov.in/PressReleasePage.aspx?PRID=2190655"
+      },
+      {
+        "text": "India's 2,000-rupee note is no longer legal tender.",
+        "true": false,
+        "for": "2000 rupee note withdrawn from circulation",
+        "against": "2000 rupee note legal tender status RBI",
+        "basis": "Withdrawn from circulation, but still legal tender. https://www.rbi.org.in/scripts/FS_PressRelease.aspx?fn=2753&prid=62669"
+      }
+    ]
+  },
+  {
+    "question": "What is true about food and weight?",
+    "statements": [
+      {
+        "text": "Skipping breakfast makes adults gain weight.",
+        "true": false,
+        "for": "skipping breakfast weight gain adults",
+        "against": "breakfast body weight randomised controlled trials review",
+        "basis": "In trials, those who skipped it weighed slightly less. https://pubmed.ncbi.nlm.nih.gov/30700403/"
+      },
+      {
+        "text": "Six small meals a day raise metabolism more than three larger meals with the same calories.",
+        "true": false,
+        "for": "six small meals a day boost metabolism",
+        "against": "meal frequency energy expenditure controlled studies",
+        "basis": "No difference over 24 hours. https://pubmed.ncbi.nlm.nih.gov/9155494/"
+      },
+      {
+        "text": "People who drink about three cups of coffee a day have a lower risk of death than non-drinkers.",
+        "true": true,
+        "for": "coffee three cups a day risk of death",
+        "against": "coffee harmful to health risk of death",
+        "basis": "About 13-15% lower, in observational studies. https://pubmed.ncbi.nlm.nih.gov/31055709/"
+      }
+    ]
+  }
+]
