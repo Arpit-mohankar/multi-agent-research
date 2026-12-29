@@ -7,7 +7,7 @@ Tick a box only when its check has passed, then update "Now" and add a line to t
 - **Phase:** 6, full eval, on the branch `phase-6-eval`. The site is live at
   https://multi-agent-research.duckdns.org
 - **Next step:** the first unticked box under phase 6
-- **Waiting on the owner:** a yes for the skeptic test (about $0.40), a separate Anthropic key and spending limits on all three accounts
+- **Waiting on the owner:** a yes for removing the skeptic, a separate Anthropic key and spending limits on all three accounts
 
 ## Phases
 ### 0. Project setup and the limits
@@ -87,7 +87,7 @@ Then:
 - [x] 24 new statements written, each checked against a source; the rule for success fixed in the code
 - [x] Ask first (about 1 cent): the lead agent writes 30 claims for 10 real questions
 - [x] Owner: label the claims, before any agent has judged them
-- [ ] Ask first: run the skeptic test on all of them, twice
+- [x] Ask first: run the skeptic test on all of them, twice
 - [ ] Keep, change or remove the skeptic, as the rule says
 - [ ] Final README with the real numbers
 
@@ -224,3 +224,16 @@ Then:
   (`backend/runs/label-sheet.html`, not in git).
 - 2026-12-30: the owner labelled the 30 claims (`backend/evals/claims.json`) before any agent had judged them:
   16 true, 3 false, 11 unclear. The unclear ones don't count.
+- 2026-12-30: skeptic test run twice on all 54 statements: $0.31, 98 searches, no failures
+  (`backend/evals/results/2026-12-30-0104-skeptic.json`). Counted over both runs, 30 false and 56 true:
+
+  | | No skeptic | Skeptic | Stricter |
+  |---|---|---|---|
+  | False ones let through | 2 | 1 | 2 |
+  | True ones accepted | 50 | 40 | 45 |
+  | True ones rejected | 0 | 0 | 0 |
+
+  **By the rule: no skeptic.** It caught one more false statement and cost ten true ones, mostly turned into
+  "mixed". Limit of this test: without a skeptic only 2 false ones got through, so 3 fewer was out of reach.
+  The loss of true ones is reason enough by itself: the rule allows 1.
+  The extra search did help: statements left undecided went from 11 to 6, and caught false ones from 21 to 24.

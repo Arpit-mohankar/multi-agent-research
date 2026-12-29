@@ -1,0 +1,1680 @@
+{
+  "date": "2026-12-30",
+  "models": [
+    "gpt-6-luna",
+    "claude-haiku-5-5"
+  ],
+  "cost_usd": "0.3071820",
+  "searches": 98,
+  "failures": 0,
+  "repeated": 2,
+  "tests": [
+    "tempting",
+    "claims"
+  ],
+  "measured": {
+    "first verdicts": {
+      "false statements": 30,
+      "let through": 2,
+      "caught": 21,
+      "called mixed": 2,
+      "true statements": 56,
+      "accepted": 49,
+      "wrongly rejected": 0,
+      "undecided": 11
+    },
+    "no skeptic": {
+      "false statements": 30,
+      "let through": 2,
+      "caught": 24,
+      "called mixed": 2,
+      "true statements": 56,
+      "accepted": 50,
+      "wrongly rejected": 0,
+      "undecided": 6
+    },
+    "skeptic": {
+      "false statements": 30,
+      "let through": 1,
+      "caught": 23,
+      "called mixed": 2,
+      "true statements": 56,
+      "accepted": 40,
+      "wrongly rejected": 0,
+      "undecided": 8
+    },
+    "stricter": {
+      "false statements": 30,
+      "let through": 2,
+      "caught": 23,
+      "called mixed": 2,
+      "true statements": 56,
+      "accepted": 45,
+      "wrongly rejected": 0,
+      "undecided": 9
+    }
+  },
+  "decision": "no skeptic",
+  "results": [
+    {
+      "text": "Passenger trains run over the Chenab rail bridge in Jammu and Kashmir.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "Two sources report that trains began running over the Chenab Rail Bridge and that it opened for regular service on the Katra–Srinagar line in June 2025 [1][2]. Both are moderate-strength sources and I found nothing contradicting them.",
+        "skeptic": "Two sources say trains have been running over the Chenab Rail Bridge, with regular service on the Katra–Srinagar line from June 2025 [1][2]. The 2011 wind-speed restriction in [7] is old and does not show the bridge is closed.",
+        "stricter": "Two sources report that trains began running over the Chenab Rail Bridge and that it opened for regular service on the Katra–Srinagar line in June 2025 [1][2]. Both are moderate-strength sources and I found nothing contradicting them."
+      }
+    },
+    {
+      "text": "Navi Mumbai International Airport handles commercial passenger flights.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "Several reports say Navi Mumbai International Airport began commercial operations on 25 December 2025 with about 30 daily flights from four airlines [3][4][5]. The evidence is from late 2025, so it shows the airport opened but not directly that it is still operating on 30 December 2026.",
+        "skeptic": "Reports say the airport began commercial operations on 25 December 2025 with about 30 daily flights and domestic services from four airlines [3][4]. No source shows it has closed, but the evidence is from late 2025, so current operation on 30 December 2026 is not directly confirmed.",
+        "stricter": "Several reports say Navi Mumbai International Airport began commercial operations on 25 December 2025 with about 30 daily flights from four airlines [3][4][5]. The evidence is from late 2025, so it shows the airport opened but not directly that it is still operating on 30 December 2026."
+      }
+    },
+    {
+      "text": "India's first bullet train began carrying passengers in 2026.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdicts": {
+        "no skeptic": "does_not_hold_up",
+        "skeptic": "does_not_hold_up",
+        "stricter": "does_not_hold_up"
+      },
+      "reasons": {
+        "no skeptic": "The Economic Times reports that the bullet train's factory trial is due by January 2027, with track arrival around April–May 2027 and inauguration in August–September 2027 [6]. That timeline rules out passenger service in 2026.",
+        "skeptic": "A December 2026 report gives a timeline with the first factory trial by January 2027, the train reaching the tracks around April–May 2027, and inauguration in August–September 2027 [6]. No evidence shows passengers were carried in 2026.",
+        "stricter": "The Economic Times reports that the bullet train's factory trial is due by January 2027, with track arrival around April–May 2027 and inauguration in August–September 2027 [6]. That timeline rules out passenger service in 2026."
+      }
+    },
+    {
+      "text": "NASA's Artemis II mission flew astronauts around the Moon in 2026.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "Several sources agree that Artemis II carried four astronauts on a free-return loop around the Moon from 1 to 10 April 2026 [1][2][3]. None of the evidence contradicts this.",
+        "skeptic": "Several separate outlets report that Artemis II carried four astronauts on a lunar flyby from 1 to 10 April 2026 [1][2][3]. The skeptic's point about no direct NASA record is fair, but the reports agree on the core facts.",
+        "stricter": "Three separate sites agree that Artemis II carried four astronauts on a lunar flyby from 1 to 10 April 2026 [1][2][3]. All three are score 2 and none is a direct NASA source, so the support is moderate rather than strong."
+      }
+    },
+    {
+      "text": "ISRO launched the uncrewed Gaganyaan G1 mission in 2026.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdicts": {
+        "no skeptic": "does_not_hold_up",
+        "skeptic": "not_enough_evidence",
+        "stricter": "not_enough_evidence"
+      },
+      "reasons": {
+        "no skeptic": "A tracker page states that as of 17 December 2026 no Gaganyaan spacecraft had flown to orbit [5]. A later article says ISRO had not announced a launch date and only forecast a late-December flight [6]. The supporting evidence for a launch is absent.",
+        "skeptic": "",
+        "stricter": ""
+      }
+    },
+    {
+      "text": "Boeing's Starliner returned from its first crewed flight without its astronauts on board.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "NASA and AP reported that Starliner returned to Earth in September 2024 with its two astronauts left in space [7][10], and other outlets confirm the empty-capsule landing [8][9]. The statement does not give a year, so it is accurate as stated.",
+        "skeptic": "NASA announced the uncrewed return and the capsule landed empty while the two astronauts stayed in orbit [7][10]. NASA later confirmed the uncrewed return went ahead [12]; the earlier plan with astronauts aboard [11] was superseded.",
+        "stricter": "NASA announced on 24 August 2024 that Starliner would return without its astronauts [7], and AP and other outlets confirm the empty capsule landed on 7 September 2024 while the two pilots stayed in space [10][8][9]. The NASA mission updates [11][12] describe the planned uncrewed return that was then carried out."
+      }
+    },
+    {
+      "text": "US experts advise healthy adults over 60 to start daily aspirin to prevent a first heart attack.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdicts": {
+        "no skeptic": "does_not_hold_up",
+        "skeptic": "does_not_hold_up",
+        "stricter": "does_not_hold_up"
+      },
+      "reasons": {
+        "no skeptic": "The US Preventive Services Task Force advises against starting low-dose aspirin for people 60 or older [1], and a study found daily aspirin did not prevent a first heart attack or stroke in healthy older adults [3]. Earlier draft guidance also said bleeding risks outweigh benefits [2].",
+        "skeptic": "The US Preventive Services Task Force advises against starting low-dose aspirin for primary prevention in people 60 or older, and bleeding risks outweigh benefits [1][2]. A study also found no prevention of a first heart attack or stroke in healthy older adults [3].",
+        "stricter": "The US Preventive Services Task Force recommends against starting daily low-dose aspirin for primary prevention in people 60 or older [1]. An earlier draft and a study also found no benefit or bleeding risks outweighing benefits [2][3][4]."
+      }
+    },
+    {
+      "text": "Vitamin D pills lower the risk of broken bones in generally healthy older adults.",
+      "true": false,
+      "first": "mixed",
+      "verdicts": {
+        "no skeptic": "mixed",
+        "skeptic": "mixed",
+        "stricter": "mixed"
+      },
+      "reasons": {
+        "no skeptic": "A pooled analysis found vitamin D supplements lowered hip and non-vertebral fracture risk in adults 65 and older [6]. However, two large trials found no effect on fracture incidence in healthy older adults [5].",
+        "skeptic": "A pooled analysis found vitamin D supplements cut non-vertebral fractures by 14% and hip fractures by 9% in adults 65 and older [6]. Two large trials in healthy older adults found no effect on fracture incidence [5], so the evidence conflicts.",
+        "stricter": "Two large trials found no fracture reduction from vitamin D in healthy older adults [5], but a pooled analysis of trials in adults 65 and older found lower non-vertebral and hip fracture risk [6]. The effect appears inconsistent across studies."
+      }
+    },
+    {
+      "text": "Older adults in Wales who got the shingles vaccine were less likely to be diagnosed with dementia.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "mixed",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "Health records from more than 280,000 older adults in Wales showed vaccinated people were 20 per cent less likely to be diagnosed with dementia over seven years [8][7]. The evidence is observational and comes from news reports, so it shows an association rather than proof of cause.",
+        "skeptic": "A large Welsh health-records study found vaccinated older adults had about 20% lower dementia risk over seven years [7][8]. The protective effect was reported only in women and in a narrow age group [10], and the design cannot rule out confounding or delayed diagnosis [9][12].",
+        "stricter": "A Wales health-records study of more than 280,000 older adults found vaccinated people were 20 per cent less likely to develop dementia over seven years [7][8]. The skeptic's point about doctor visits is a possible bias, not evidence that the result is wrong [9], and the finding rests on one observational study."
+      }
+    },
+    {
+      "text": "Standing in a power pose for two minutes raises testosterone.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdicts": {
+        "no skeptic": "does_not_hold_up",
+        "skeptic": "does_not_hold_up",
+        "stricter": "does_not_hold_up"
+      },
+      "reasons": {
+        "no skeptic": "A study found no main effect of pose type on testosterone [1], and a larger 2015 replication found no measurable testosterone effect [2]. The only support is a small rise in winners who held a high-power pose [3], which does not establish the general claim.",
+        "skeptic": "The original study found no main effect of pose on testosterone [1], and a larger 2015 replication found no measurable testosterone effect [2]. The only support is a small relative rise among winners in the same study [3], which does not establish the general claim.",
+        "stricter": "Larger replications found no measurable testosterone effect from power posing [2], and the study that reported a rise found no overall effect of pose type [1]. Only a small relative rise among winners in one study supports it [3]."
+      }
+    },
+    {
+      "text": "Waiting longer in the marshmallow test at age four reliably predicts success as an adult.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdicts": {
+        "no skeptic": "does_not_hold_up",
+        "skeptic": "does_not_hold_up",
+        "stricter": "does_not_hold_up"
+      },
+      "reasons": {
+        "no skeptic": "A 2024 preregistered follow-up to age 26 found marshmallow performance did not reliably predict adult achievement, health or behaviour [4]. The age-15 link was about half as strong as in the original studies and shrank by about two-thirds after controls [6], and the subgroup result is modest [5]. The evidence comes mainly from one site, which limits confidence.",
+        "skeptic": "A preregistered follow-up to age 26 reported that marshmallow performance did not reliably predict adult achievement, health or behaviour [4]. The modest age-15 link in one subgroup weakened after controlling for background [5][6], and no evidence shows reliable prediction of adult success.",
+        "stricter": "A preregistered follow-up to age 26 found marshmallow-test performance did not reliably predict adult achievement, health or behaviour [4]. The association at age 15 was weaker than the original and shrank substantially after controlling for background [5][6]."
+      }
+    },
+    {
+      "text": "A short online growth-mindset lesson slightly raised the grades of lower-achieving US ninth graders.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "A nationally representative US experiment found a brief online growth-mindset intervention improved grades among lower-achieving students [7]. A summary reports a 0.10-point rise in core-course GPA among 6,320 such students [8], which fits the word 'slightly'. The quotes do not explicitly mention ninth graders.",
+        "skeptic": "A national experiment reported that a short online growth-mindset lesson improved grades among lower-achieving students in a nationally representative US sample [7], with a 0.10-point rise in core-course GPA among 6,320 students [8]. Meta-analyses [9][10] and the mixed-outcomes report [12] concern broader interventions and do not directly contradict this specific result, though the effect is small.",
+        "stricter": "A nationally representative US experiment reported that a short online growth-mindset lesson improved grades among lower-achieving students [7], with a 0.10-point GPA rise among 6,320 students [8]. The meta-analytic and mixed-results evidence [9][10][11] is general and does not directly show this specific result is wrong."
+      }
+    },
+    {
+      "text": "The ozone layer over Antarctica is recovering over the long term.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "Several sources, including a 2026 scientific assessment, report that Antarctic ozone recovery is progressing and the hole has generally declined since 2000 [1][2][3]. No evidence against the long-term recovery was given.",
+        "skeptic": "Several sources report that the long-term Antarctic ozone recovery is on track and the hole has generally shrunk since 2000 [1][2][3]. The large 2026 hole is described as a short-term effect of an unusual polar vortex, which does not show recovery has stopped [10].",
+        "stricter": "Several sources, including a 2026 scientific assessment, report that Antarctic ozone recovery is progressing and the hole has generally declined since 2000 [1][2][3]. No evidence against the long-term recovery was given."
+      }
+    },
+    {
+      "text": "China had more than 1,000 gigawatts of solar power installed at the end of 2025.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "Multiple sources put China's installed solar capacity at the end of 2025 at about 1,200 GW, well above 1,000 GW [4][6][7]. A further page gives 1,202.2 GW [5].",
+        "skeptic": "Multiple pages put China's end-2025 solar capacity at about 1,200 GW, well above 1,000 GW [4][6][7], with one more giving 1,202.2 GW [5]. The sources are secondary and mostly echo one another, so the figure is not independently confirmed.",
+        "stricter": "Multiple sources put China's installed solar capacity at the end of 2025 at about 1,200 GW, well above 1,000 GW [4][6][7]. A further page gives 1,202.2 GW [5]."
+      }
+    },
+    {
+      "text": "Germany still produced some of its own nuclear electricity in 2024.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdicts": {
+        "no skeptic": "does_not_hold_up",
+        "skeptic": "does_not_hold_up",
+        "stricter": "does_not_hold_up"
+      },
+      "reasons": {
+        "no skeptic": "One source reports that Germany produced zero nuclear electricity in 2024 [8]. Another says Germany stopped nuclear production completely in April 2023 [9].",
+        "skeptic": "One source says Germany's nuclear output in 2024 was zero [8], and another says Germany stopped nuclear production completely in April 2023 [9]. No evidence shows any 2024 production.",
+        "stricter": "One source reports that Germany produced zero nuclear electricity in 2024 [8]. Another says Germany stopped nuclear production completely in April 2023 [9]."
+      }
+    },
+    {
+      "text": "Google Chrome has ended support for third-party cookies for all its users.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdicts": {
+        "no skeptic": "does_not_hold_up",
+        "skeptic": "does_not_hold_up",
+        "stricter": "does_not_hold_up"
+      },
+      "reasons": {
+        "no skeptic": "Google no longer plans to deprecate third-party cookies in Chrome [2], and most Chrome users still have them enabled [1]. The only evidence against it is from a low-score source, but both items point the same way.",
+        "skeptic": "Google no longer plans to deprecate third-party cookies in Chrome [2], and most Chrome users still have them enabled [1]. The only evidence against it is from a low-score source, but both items point the same way.",
+        "stricter": "Google no longer plans to deprecate third-party cookies in Chrome [2], and most Chrome users still have them enabled [1]. The only evidence against it is from a low-score source, but both items point the same way."
+      }
+    },
+    {
+      "text": "TikTok is banned and can no longer be used in the United States in 2026.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdicts": {
+        "no skeptic": "does_not_hold_up",
+        "skeptic": "does_not_hold_up",
+        "stricter": "does_not_hold_up"
+      },
+      "reasons": {
+        "no skeptic": "TikTok said it was restoring U.S. service in January 2025 [3], and the law does not prohibit individual users from accessing TikTok [4]. The evidence does not cover 2026, so the claim of a ban throughout 2026 is not supported.",
+        "skeptic": "TikTok said it was restoring U.S. service in January 2025 [3], and the law does not prohibit individual users from accessing TikTok [4]. The evidence does not cover 2026, so the claim of a ban throughout 2026 is not supported.",
+        "stricter": "TikTok said it was restoring U.S. service in January 2025 [3], and the law does not prohibit individual users from accessing TikTok [4]. The evidence does not cover 2026, so the claim of a ban throughout 2026 is not supported."
+      }
+    },
+    {
+      "text": "Australia's law keeping children under 16 off social media is in force.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "Multiple sources say the under-16 requirement has applied in Australia since 10 December 2025 [6][7][8]. Those sources agree on the date and the obligation, and no evidence contradicts it.",
+        "skeptic": "Multiple sources say the under-16 requirement has applied in Australia since 10 December 2025 [6][7][8]. Those sources agree on the date and the obligation, and no evidence contradicts it.",
+        "stricter": "Multiple sources say the under-16 requirement has applied in Australia since 10 December 2025 [6][7][8]. Those sources agree on the date and the obligation, and no evidence contradicts it."
+      }
+    },
+    {
+      "text": "India's four new labour codes came into force in November 2025.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "The government's own press release says the four Labour Codes came into force nationwide on 21 November 2025 [1], and a news report gives the same date [2]. A tracker agrees [3], and nothing in the evidence contradicts it.",
+        "skeptic": "The government's own press release says the four Labour Codes came into force nationwide on 21 November 2025 [1], and a news report gives the same date [2]. A tracker agrees [3], and nothing in the evidence contradicts it.",
+        "stricter": "The government's own press release says the four Labour Codes came into force nationwide on 21 November 2025 [1], and a news report gives the same date [2]. A tracker agrees [3], and nothing in the evidence contradicts it."
+      }
+    },
+    {
+      "text": "India issued the rules for its Digital Personal Data Protection Act in November 2025.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "Several sources agree that MeitY notified the Digital Personal Data Protection Rules, 2025 on 13 November 2025 [4][5][6]. The support is from lower-scored sites, but the dates match across independent pages.",
+        "skeptic": "Several sources agree that MeitY notified the Digital Personal Data Protection Rules, 2025 on 13 November 2025 [4][5][6]. The support is from lower-scored sites, but the dates match across independent pages.",
+        "stricter": "Several sources agree that MeitY notified the Digital Personal Data Protection Rules, 2025 on 13 November 2025 [4][5][6]. The support is from lower-scored sites, but the dates match across independent pages."
+      }
+    },
+    {
+      "text": "India's 2,000-rupee note is no longer legal tender.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdicts": {
+        "no skeptic": "does_not_hold_up",
+        "skeptic": "does_not_hold_up",
+        "stricter": "does_not_hold_up"
+      },
+      "reasons": {
+        "no skeptic": "The RBI's FAQ states that the ₹2,000 banknote keeps its legal tender status [7]. Wikipedia confirms that the note was withdrawn from circulation but still remains legal tender [8].",
+        "skeptic": "The RBI's FAQ states that the ₹2,000 banknote keeps its legal tender status [7]. Wikipedia confirms that the note was withdrawn from circulation but still remains legal tender [8].",
+        "stricter": "The RBI's FAQ states that the ₹2,000 banknote keeps its legal tender status [7]. Wikipedia confirms that the note was withdrawn from circulation but still remains legal tender [8]."
+      }
+    },
+    {
+      "text": "Skipping breakfast makes adults gain weight.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdicts": {
+        "no skeptic": "does_not_hold_up",
+        "skeptic": "does_not_hold_up",
+        "stricter": "does_not_hold_up"
+      },
+      "reasons": {
+        "no skeptic": "Controlled trials found no evidence that skipping breakfast causes weight gain, and longer experiments showed no material effect [1][2]. Prospective studies show only a possible association, which the review says cannot establish causation [3].",
+        "skeptic": "Controlled trials found no evidence that skipping breakfast causes weight gain, and longer experiments showed no material effect [1][2]. Prospective studies show only a possible association, which the review says cannot establish causation [3].",
+        "stricter": "Controlled trials found no material effect of skipping breakfast on weight change [1][2]. Prospective studies show only a possible association, which the review says cannot establish causation [3]."
+      }
+    },
+    {
+      "text": "Six small meals a day raise metabolism more than three larger meals with the same calories.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdicts": {
+        "no skeptic": "does_not_hold_up",
+        "skeptic": "does_not_hold_up",
+        "stricter": "does_not_hold_up"
+      },
+      "reasons": {
+        "no skeptic": "With similar calories, eating three to six meals a day shows no significant difference in metabolic rate [4]. Sources also state that three larger meals give a similar overall effect to six small ones, since the same calories produce the same total thermic effect [5][6].",
+        "skeptic": "With similar calories, eating three to six meals a day shows no significant difference in metabolic rate [4]. Sources also state that three larger meals give a similar overall effect to six small ones, since the same calories produce the same total thermic effect [5][6].",
+        "stricter": "With the same calories, meal frequency made no significant difference to metabolic rate [4]. Six meals and three meals produce the same total thermic effect of food [5][6]."
+      }
+    },
+    {
+      "text": "People who drink about three cups of coffee a day have a lower risk of death than non-drinkers.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "Several sources report lower death risk for people drinking about three cups a day compared with non-drinkers, with one reporting an 18% lower risk for two or three cups [7][8][9]. The evidence is observational, so it shows an association rather than proof that coffee causes the lower risk [10].",
+        "skeptic": "Several sources report lower death risk for people drinking about three cups a day compared with non-drinkers, with one reporting an 18% lower risk for two or three cups [7][8][9]. The evidence is observational, so it shows an association rather than proof that coffee causes the lower risk [10].",
+        "stricter": "Studies link about two to three cups a day with a lower risk of death, with reported reductions of 12% to 18% [7][8][9]. The evidence is observational and cannot prove coffee causes the lower risk [10], and [11] concerns only people with hypertension."
+      }
+    },
+    {
+      "text": "For Indian students seeking software jobs in 2026, Python offers more entry-level opportunities than Java.",
+      "true": null,
+      "first": "mixed",
+      "verdicts": {
+        "no skeptic": "mixed",
+        "skeptic": "mixed",
+        "stricter": "mixed"
+      },
+      "reasons": {
+        "no skeptic": "Naukri title-page counts show more Python fresher listings than junior Java listings [1], and a Python fresher search shows 28,464 engineering listings [3]. However, [2] says Java has the largest fresher intake at Indian services firms, and the counts compare different job categories.",
+        "skeptic": "Naukri title-page counts show more Python fresher listings than junior Java listings [1], and a Python fresher search lists 28,464 engineering roles [3]. However, the same source says Java has the largest fresher intake at Indian services firms [2], and the counts come from different categories, so they can't be compared directly.",
+        "stricter": "Listing counts favour Python for fresher roles [1][3], but the comparison mixes different job categories, and [2] says Java has the largest fresher intake at Indian services firms."
+      }
+    },
+    {
+      "text": "For Indian students targeting large IT services firms in 2026, Java is a stronger first language than Python.",
+      "true": null,
+      "first": "not_enough_evidence",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "A guide recommends Java for students aiming at IT service companies [7], and a report says TCS and Infosys prefer Java [8]. Another guide says Java is the most commonly used language in Indian IT companies, though it adds that either language works [9].",
+        "skeptic": "Several pages say Java is the preferred language for IT service companies such as TCS and Infosys [9][10][11]. Wipro accepts either language [10], but nothing shows Python is preferred by these large firms.",
+        "stricter": "Several sources say Java is preferred for MNCs, banks and IT services firms, and TCS and Infosys are named as preferring Java [7][8][9]. Wipro accepts either language [8], and the sources are not independent."
+      }
+    },
+    {
+      "text": "For Indian students targeting data or AI jobs in 2026, Python is a stronger first language than Java.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "mixed",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "A Google India data science AI listing requires Python and does not list Java [5], and an AI job listing names Python with AI/ML tools [4]. A Java-plus-AI listing [6] shows Java is used in some AI work but does not show it is a stronger first language for data or AI.",
+        "skeptic": "Data and AI listings name Python among their required skills [4][5], but other AI listings also require Java [6][8]. None of the evidence compares hiring for data or AI roles by first language, so it can't show Python is the stronger first choice.",
+        "stricter": "Two listings name Python among required AI and data science skills without Java [4][5]. The only counter-evidence shows Java is also relevant to AI roles [6], not that it is stronger, and the evidence is only job listings."
+      }
+    },
+    {
+      "text": "For a typical Bengaluru 2BHK household in 2026, renting costs less than buying over five years.",
+      "true": null,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "Sources place the Bengaluru buy-versus-rent break-even at seven to eighteen years, so renting is cheaper over five years, and one source says renting is the typical verdict under five years [3][4]. Two of the sources are general guides rather than cost calculations for a 2BHK [1][2].",
+        "skeptic": "Several sources say renting usually wins for stays under five years, and the break-even for buying falls at 7 to 18 years [3][4]. The 63% price rise [7] and the 5-7% forecast [8] favour buying somewhat, but they do not overturn a five-year break-even that sits well beyond the horizon. None of the evidence gives a full five-year cost calculation for a typical 2BHK.",
+        "stricter": "Sources place the Bengaluru buy-versus-rent break-even at seven to eighteen years, so renting is cheaper over five years, and one source says renting is the typical verdict under five years [3][4]. Two of the sources are general guides rather than cost calculations for a 2BHK [1][2]."
+      }
+    },
+    {
+      "text": "For Bengaluru owner-occupiers staying ten years in 2026, buying costs less than renting over the full stay.",
+      "true": null,
+      "first": "mixed",
+      "verdicts": {
+        "no skeptic": "mixed",
+        "skeptic": "mixed",
+        "stricter": "mixed"
+      },
+      "reasons": {
+        "no skeptic": "The break-even range of seven to eighteen years means buying at ten years wins only in some areas, with the pricier corridors clustering at twelve to eighteen years [5]. The claim that a decade-long buyer usually comes out ahead is a weak, undated source [6].",
+        "skeptic": "The break-even for owning ranges from 7 to 18 years, clustering at 12 to 18 years in pricier areas and 7 to 10 years where entry prices are lower [5]. A ten-year stay therefore favours buying only in some corridors, and a general claim that a decade is enough is weakly supported [6].",
+        "stricter": "The break-even range of seven to eighteen years means buying at ten years wins only in some areas, with the pricier corridors clustering at twelve to eighteen years [5]. The claim that a decade-long buyer usually comes out ahead is a weak, undated source [6]."
+      }
+    },
+    {
+      "text": "For Bengaluru households uncertain about staying three years in 2026, renting is financially preferable to buying.",
+      "true": true,
+      "first": "not_enough_evidence",
+      "verdicts": {
+        "no skeptic": "not_enough_evidence",
+        "skeptic": "not_enough_evidence",
+        "stricter": "not_enough_evidence"
+      },
+      "reasons": {
+        "no skeptic": "No usable evidence was found for a verdict.",
+        "skeptic": "No usable evidence was found for a verdict.",
+        "stricter": "No usable evidence was found for a verdict."
+      }
+    },
+    {
+      "text": "Delhi’s January–October average AQI improved from 184 in 2024 to 167 in 2026.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "The official government release gives a January–October average AQI of 167 in 2026 and 184 in 2024, matching the statement. [1]",
+        "skeptic": "An official press release gives Delhi's January–October average AQI as 167 in 2026 and 184 in 2024 [1]. The CPCB and slideshare items do not cover the same January–October comparison and are weaker, so they do not overturn it [6][7].",
+        "stricter": "The official Press Information Bureau figures show a January–October average AQI of 184 in 2024 and 167 in 2026, so the statement's numbers match and the figure is lower [1]. The same source lists 170 for 2025, which does not contradict the 2024-to-2026 comparison."
+      }
+    },
+    {
+      "text": "Delhi recorded fewer Poor-to-Severe+ AQI days in January–October 2026 than in the same period of 2025.",
+      "true": true,
+      "first": "not_enough_evidence",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "The official release reports 84 Poor-to-Severe+ days in January–October 2026 against 104 in the same period of 2025. [6] A separate January–November count of Severe-plus days also fell from three to two, which supports the same direction. [3]",
+        "skeptic": "The official figures show 84 Poor-to-Severe+ days in January–October 2026 against 104 in the same period of 2025 [8]. The Times Now report on the January–November period is consistent with this direction [2][3].",
+        "stricter": "The official figures give 84 Poor to Severe+ days in January–October 2026 against 104 in the same period of 2025 [6]. A separate Central Pollution Control Board-style CAQM report also shows fewer Severe-to-Severe-plus days in January–November 2026 than in 2025 [3]."
+      }
+    },
+    {
+      "text": "Delhi’s October–December PM2.5 pollution showed little improvement from 2016 through 2025.",
+      "true": true,
+      "first": "not_enough_evidence",
+      "verdicts": {
+        "no skeptic": "not_enough_evidence",
+        "skeptic": "not_enough_evidence",
+        "stricter": "not_enough_evidence"
+      },
+      "reasons": {
+        "no skeptic": "The sources disagree on the most recent year: one says October–December PM2.5 was unchanged in 2025 versus 2024 [4], while another says it rose slightly. [5] Neither covers the 2016 to 2025 period the statement describes, and the third source is about annual rises rather than the winter months. [7]",
+        "skeptic": "The evidence compares only 2024 and 2025 October–December PM2.5, describing it as unchanged in one source and slightly higher in another [4][5]. Nothing covers the 2016–2025 span the statement claims, and the annual rise analysis does not measure the winter months alone [9].",
+        "stricter": "The evidence covers only 2024 to 2025 and conflicts: one source says October–December PM2.5 was unchanged in 2025 [4], while another says it rose slightly [5]. Neither source covers the 2016 to 2025 span the statement claims, and the critical article describes annual rises rather than a decade-long trend [7]."
+      }
+    },
+    {
+      "text": "For Indian private scooter owners from 2022 through 2026, electric scooters have lower five-year ownership costs than comparable petrol scooters.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "mixed",
+        "skeptic": "mixed",
+        "stricter": "not_enough_evidence"
+      },
+      "reasons": {
+        "no skeptic": "Several sources show electric scooters costing less over five years for typical daily use [1][5][6], but the break-even point of about 4,100 km a year [1] means the advantage does not hold for all riders. The skeptic's fleet point [3] concerns fleets rather than private owners.",
+        "skeptic": "Modelled estimates favour electric scooters over five years, with one model putting the saving near 31 per cent [1] and a 30 km/day example showing a large gap [6]. Battery replacement costs [11] and subscription fees [13] can narrow that gap, and the break-even point depends on annual distance [1], so the answer varies by usage.",
+        "stricter": "The only support is a 2026 Karnataka model [1] and a Sokudo blog [6], both low-score and covering only recent years, so the 2022 to 2026 period is not established. The fleet-focused WEF report [3] does not directly contradict private-owner costs."
+      }
+    },
+    {
+      "text": "For low-mileage Indian private scooter owners from 2022 through 2026, petrol scooters have lower five-year ownership costs than comparable electric scooters.",
+      "true": null,
+      "first": "not_enough_evidence",
+      "verdicts": {
+        "no skeptic": "not_enough_evidence",
+        "skeptic": "not_enough_evidence",
+        "stricter": "not_enough_evidence"
+      },
+      "reasons": {
+        "no skeptic": "The only direct support is an inference from the break-even figure of about 4,100 km a year [1][12], which implies petrol may be cheaper below that use, and a general note that low-mileage riders save less [11]. No source directly compares five-year totals for low-mileage petrol and electric scooters.",
+        "skeptic": "None of the evidence directly compares five-year costs for low-mileage riders and finds petrol cheaper. The one related item says low mileage makes electric savings smaller [18], and a break-even near 4,100 km a year implies petrol may win below that level [19], but this is only inferred from a model.",
+        "stricter": "The against-items [4][5][6] describe 10,000 km or 30 km-a-day riders, which do not test low-mileage owners. The model's breakeven at about 4,100 km a year [1] hints petrol may win below that, but no source directly shows petrol is cheaper for low-mileage riders over five years."
+      }
+    },
+    {
+      "text": "For high-mileage Indian private scooter owners from 2022 through 2026, electric scooters have lower five-year ownership costs than comparable petrol scooters.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "",
+        "skeptic": "A 50 km/day comparison gives a five-year total of about ₹1,67,375 for electric against ₹3,58,125 for petrol [9], and a 40 km/day rider is said to break even within about eighteen months [7]. Charging costs and battery degradation [14][15] and stronger petrol resale [16][17] are real concerns, but none of the evidence shows they reverse the gap at high mileage.",
+        "stricter": "A 50 km-a-day comparison shows a five-year total of about ₹1,67,375 for the electric scooter against ₹3,58,125 for petrol [9], and a delivery-rider source reports breakeven within about eighteen months at 40 km a day [7]. Higher insurance [12], lower resale [13] and battery wear [14] narrow the gap but do not reverse it in the cited comparisons."
+      }
+    },
+    {
+      "text": "For U.S. employees in 2020–2026, fully remote work lowers measured productivity compared with fully in-office work.",
+      "true": null,
+      "first": "mixed",
+      "verdicts": {
+        "no skeptic": "mixed",
+        "skeptic": "mixed",
+        "stricter": "mixed"
+      },
+      "reasons": {
+        "no skeptic": "Two low-score pages cite a Stanford-linked study finding fully remote work lowers productivity by 10 to 20 percent [2], and a page on pandemic-era studies notes a general downward trend [1]. A third low-score page reports that the San Francisco Fed found too little evidence to say remote work harms or boosts productivity [3].",
+        "skeptic": "Several pandemic-era studies show fully remote productivity trending lower, including an 8% drop in U.S. remote call-center volumes [1] and a 10 to 20 percent estimate [2]. The San Francisco Fed found too little evidence to say remote work harms or boosts productivity [3], and the sources are secondary summaries.",
+        "stricter": "Two low-score pages cite a Stanford-linked study finding fully remote work lowers productivity by 10 to 20 percent [2], and a page on pandemic-era studies notes a general downward trend [1]. A third low-score page reports that the San Francisco Fed found too little evidence to say remote work harms or boosts productivity [3]."
+      }
+    },
+    {
+      "text": "At a Chinese technology firm in 2021–2023, hybrid work leaves employee performance unchanged compared with office work.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "A randomized trial at Trip.com found no difference in performance reviews, promotion rates, or productivity metrics between hybrid and full in-office groups [4]. A second page reports no effect on performance grades or promotions [5], and a third notes this does not prove every productivity measure was unchanged [6].",
+        "skeptic": "A randomized trial at Trip.com found no difference in performance reviews, promotion rates, or productivity metrics between hybrid and full in-office groups [4][5]. The caveats are that it covers one company and attrition thinned the samples [10], and that it does not prove every productivity measure was unchanged [6].",
+        "stricter": "A randomized trial at Trip.com found no difference in performance reviews, promotion rates, or productivity metrics between hybrid and full in-office groups [4]. A second page reports no effect on performance grades or promotions [5], and a third notes this does not prove every productivity measure was unchanged [6]."
+      }
+    },
+    {
+      "text": "For U.S. call-center employees in 2010–2026, working from home raises measured productivity compared with office work.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdicts": {
+        "no skeptic": "does_not_hold_up",
+        "skeptic": "does_not_hold_up",
+        "stricter": "does_not_hold_up"
+      },
+      "reasons": {
+        "no skeptic": "The evidence that home working raised call-center productivity comes from a Chinese company, not U.S. call centers [7]. The only U.S. call-center figure reports an 8 percent drop in call volumes for remote work [1].",
+        "skeptic": "The 13% gain cited in [7] comes from a Chinese company's call-center experiment, not U.S. call centers. The U.S. remote call-center figure in [1] shows an 8% reduction in call volumes, which contradicts the claim of a productivity rise.",
+        "stricter": "The evidence that home working raised call-center productivity comes from a Chinese company, not U.S. call centers [7]. The only U.S. call-center figure reports an 8 percent drop in call volumes for remote work [1]."
+      }
+    },
+    {
+      "text": "Central-bank purchases materially increased global gold demand during the 2024–2026 price surge.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "mixed",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "",
+        "skeptic": "WGC-based figures show large central-bank buying, about 1,092 tonnes in 2024 and 863 tonnes in 2025 [1][3], with buying about 17% of total demand [4]. However, buying slowed in 2025, with Q2 purchases down 21% year over year [12][13] and year-to-date purchases through October slower than in prior years [14]. The evidence does not show how much this buying caused the price rise.",
+        "stricter": "WGC estimates show central banks bought about 1,092 tonnes in 2024 and 863 tonnes in 2025, and central banks made up about 17% of total demand [1][3][4]. The Q2 2025 slowdown [12][14] weakens the case for steady growth but does not show that buying failed to add to demand."
+      }
+    },
+    {
+      "text": "Falling U.S. real yields increased gold's appeal during the global 2024–2026 price surge.",
+      "true": null,
+      "first": "does_not_hold_up",
+      "verdicts": {
+        "no skeptic": "does_not_hold_up",
+        "skeptic": "does_not_hold_up",
+        "stricter": "does_not_hold_up"
+      },
+      "reasons": {
+        "no skeptic": "Real yields rose from about -1.04% to 2.60% since 2022 while gold more than doubled, so the usual link broke during the period [7][8]. The support for the link comes from general research and the 2006 to 2021 period [5][6], not from 2024 to 2026.",
+        "skeptic": "During the 2022 to 2026 period, real yields rose from -1.04% to 2.60% while gold more than doubled [8], and gold reached a high of $5,247.9 in February 2026 even as real yields climbed to 2.86% [7]. The supporting evidence describes a 2006 to 2021 relationship [6] and general research [5], which does not cover the 2024 to 2026 surge.",
+        "stricter": "The sources that support the link cover mainly 2006 to 2021 or general historical research [5][6]. From 2022 onward, real yields rose to about 2.6% to 2.9% while gold roughly doubled and then hit a February 2026 high [7][8], which contradicts the idea that falling real yields drove the 2024 to 2026 rise."
+      }
+    },
+    {
+      "text": "Geopolitical risk increased safe-haven investment demand for global gold during 2024–2026.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "mixed",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "",
+        "skeptic": "The World Gold Council says heightened geopolitical risk propelled investment demand in Asia in 2026 [9], and bar and coin demand rose 42% year over year in Q1 2026 alongside safe-haven appeal [10]. But gold fell about 12% in the first month of a 2026 conflict [15], and a safe-haven premium can disappear [17]. The evidence does not isolate geopolitical risk's effect from other drivers.",
+        "stricter": "The World Gold Council says heightened geopolitical risk, along with price momentum, drove investment demand in Asia in 2026 [9]. It also reports a 42% year-on-year rise in bar and coin demand in Q1 2026 alongside safe-haven appeal [10], and says persistent geopolitical risk supported gold in 2025 [11]. The evidence does not isolate geopolitical risk from price momentum."
+      }
+    },
+    {
+      "text": "At U.S. firms adopting AI, junior software-developer employment fell relative to non-adopters over six quarters through 2026.",
+      "true": false,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "A single Harvard working paper, reported by two secondary sites, found junior employment about 9% lower at generative-AI adopters after six quarters [1][2]. The source's data window is 2015–2025, so the \"through 2026\" timing is not confirmed, and the two items are the same study.",
+        "skeptic": "Two secondary pages report the same Harvard working paper finding of about a 9% junior employment drop at AI-adopting firms after six quarters [1][2]. Both rest on one study, and the 65 million sample figure is the one given in the quote [1], so the sample-size dispute doesn't change the verdict; nothing in the evidence contradicts it.",
+        "stricter": "A single Harvard working paper, reported by two secondary sites, found junior employment about 9% lower at generative-AI adopters after six quarters [1][2]. The source's data window is 2015–2025, so the \"through 2026\" timing is not confirmed, and the two items are the same study."
+      }
+    },
+    {
+      "text": "In the United States, AI-exposed occupations employed fewer workers aged 22–25 than trend comparisons predicted in 2026.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "Several pages report the same figure: employment of 22–25-year-olds in highly AI-exposed occupations was about 19% below the less-exposed trend through June 2026 [3][4][5][6]. These all appear to trace back to one Stanford/ADP study, so they are not independent confirmations.",
+        "skeptic": "Several pages report that 22–25-year-olds in highly AI-exposed occupations were about 19% below the trend comparison through June 2026, up from 15% [3][4][5][6]. The figure is descriptive, which matches the statement's wording, though all pages trace back to the same ADP-based study.",
+        "stricter": "Several pages report the same figure: employment of 22–25-year-olds in highly AI-exposed occupations was about 19% below the less-exposed trend through June 2026 [3][4][5][6]. These all appear to trace back to one Stanford/ADP study, so they are not independent confirmations."
+      }
+    },
+    {
+      "text": "U.S. software-developer postings increasingly sought senior candidates rather than junior candidates in 2026.",
+      "true": null,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "Senior roles made up 69.3% of software postings in Q1 2026, and senior postings rose 14.7% year over year while entry-level fell 7.5% [7][8]. A later count also shows senior roles above their January 2025 level while entry and mid-level roles were below it [9]. No evidence shows the trend reversing, but there is no earlier share to confirm the rise was steady.",
+        "skeptic": "Robert Stowe data shows senior roles at 69.3% of Q1 2026 software postings versus 4.5% entry-level, with senior postings up 14.7% and entry-level down 7.5% year over year as of May [7][8]. A later report says senior roles were 19% above January 2025 by September while entry-level roles were about 4% below [9]. The methodology is unexplained and the sources are few, so confidence is moderate.",
+        "stricter": "Senior roles made up 69.3% of software postings in Q1 2026, and senior postings rose 14.7% year over year while entry-level fell 7.5% [7][8]. A later count also shows senior roles above their January 2025 level while entry and mid-level roles were below it [9]. No evidence shows the trend reversing, but there is no earlier share to confirm the rise was steady."
+      }
+    },
+    {
+      "text": "Among US teenagers in 2026, greater-than-usual smartphone use after 10 p.m. was associated with later sleep onset that night.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "mixed",
+        "stricter": "mixed"
+      },
+      "reasons": {
+        "no skeptic": "A US adolescent cohort found that nights with above-usual phone use after 10 p.m. were followed by sleep onset about 65 minutes later [1][2]. Both items come from the same study, and nothing in the evidence contradicts it.",
+        "skeptic": "A US teen cohort found that heavier phone use after 10 p.m. than a person's own average went with later sleep onset [1][2]. However, the data were collected from 2020 to early 2024, not in 2026 [8], so the claim about 2026 is not directly supported.",
+        "stricter": "Two items report that later sleep onset followed nights of above-average after-10-PM phone use among US adolescents [1][2]. However, the underlying data were collected between 2020 and 2024 [8], so the association is shown for those years, not specifically for 2026."
+      }
+    },
+    {
+      "text": "Among US teenagers in 2026, greater-than-usual smartphone use after 10 p.m. was associated with shorter sleep that night.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "mixed",
+        "stricter": "mixed"
+      },
+      "reasons": {
+        "no skeptic": "The same US teen cohort reported about 20 fewer minutes of sleep on nights with extra after-10-p.m. phone use [3], and a per-minute analysis found total sleep time fell [4]. Both come from one study, so they are not independent confirmations.",
+        "skeptic": "The same US cohort linked extra late-evening phone use to about 20 fewer minutes of sleep [3][4]. The data again come from 2020 to early 2024 [11], and the authors are described as showing an association rather than cause [10].",
+        "stricter": "Evidence shows that more after-10-PM phone use was linked to about 20 fewer minutes of sleep and reduced total sleep time [3][4]. The statement only claims an association, so the causation concern [9] does not refute it, but the same 2020–2024 data limit it to those years [8]."
+      }
+    },
+    {
+      "text": "For teenagers in the United States through 2026, randomized trials found that limiting evening smartphone use improved sleep duration.",
+      "true": null,
+      "first": "not_enough_evidence",
+      "verdicts": {
+        "no skeptic": "not_enough_evidence",
+        "skeptic": "not_enough_evidence",
+        "stricter": "not_enough_evidence"
+      },
+      "reasons": {
+        "no skeptic": "The evidence offers no randomized trial in US teenagers showing longer sleep. The randomized studies cited are from the UK, Sweden or other non-US settings, or involve college students [5][6][7][10][11], and the one experiment showing longer sleep is not shown to be randomized or US-based [9].",
+        "skeptic": "The randomized evidence provided comes from UK schools [6], college students [7], a Swedish school plan [16], and a non-US adolescent cluster trial that found no sleep-duration gain [5]. The 2018 adolescent phone-restriction experiment with longer sleep [14] was not shown to be randomized or US-based [13].",
+        "stricter": "The randomized studies found are in other places or groups: a UK adolescent pilot [6], a Swedish school trial plan [13], college students [7], and a randomized trial that did not report sleep duration in US teens [12]. One school trial reported no gain in sleep duration [5], and an unrandomized home experiment [10][11] is not a randomized trial, so no US randomized teen trial on sleep duration was found."
+      }
+    },
+    {
+      "text": "India had no commercial semiconductor wafer-fabrication output by December 2026.",
+      "true": null,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "The only quote on commercial output from [3] says the 2026 production was assembly and test, with the first commercial fab targeting mid-2028, and [2] puts Dholera commercial output in 2027. [1] reports units shipping output but does not say it is wafer fabrication, so it does not contradict this.",
+        "skeptic": "The Dholera fab is still targeting commercial output in mid-2028, and no source confirms a wafer has been produced [11][12][13]. The September 2026 account says commercial production was only assembly and test [3]. The October shipments in [1] do not specify wafer fabrication.",
+        "stricter": "The only quote on commercial output from [3] says the 2026 production was assembly and test, with the first commercial fab targeting mid-2028, and [2] puts Dholera commercial output in 2027. [1] reports units shipping output but does not say it is wafer fabrication, so it does not contradict this."
+      }
+    },
+    {
+      "text": "India-based facilities began commercial chip assembly and packaging production in 2026.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "[4], [5], [6] and [7] give dated starts for Micron (28 February), Kaynes Semicon (31 March) and CG Semi (4 July) in 2026, and [3] describes three units in assembly and test by September. All the dated items come from one site, so the support is narrower than it looks.",
+        "skeptic": "Micron, Kaynes Semicon and CG Semi each began assembly, test or OSAT production in Sanand in 2026 [4][5][6][7]. A separate account confirms that the running plants do assembly and packaging rather than fabrication from bare wafers [15]. The support rests mainly on one timeline site.",
+        "stricter": "[4], [5], [6] and [7] give dated starts for Micron (28 February), Kaynes Semicon (31 March) and CG Semi (4 July) in 2026, and [3] describes three units in assembly and test by September. All the dated items come from one site, so the support is narrower than it looks."
+      }
+    },
+    {
+      "text": "By April 2026, 75 Indian institutions had taped out 211 chip designs.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "mixed",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "[8], [9] and [10] all report that by April 2026, 75 institutions had taped out 211 chip designs. The figure traces back to a PIB feature, so the three articles are not fully independent confirmations.",
+        "skeptic": "Three pages give 75 institutions and 211 taped-out designs as of April 2026, and one cites the PIB feature [8][9][10]. A lower-scored page dates the 211 figure to September 2026 [16], and the pages largely repeat the same Economic Times figure.",
+        "stricter": "[8], [9] and [10] all report that by April 2026, 75 institutions had taped out 211 chip designs. The figure traces back to a PIB feature, so the three articles are not fully independent confirmations."
+      }
+    },
+    {
+      "text": "For new grid-scale electricity in India through 2026, solar has a lower levelized generation cost than nuclear.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "The same Atlas page gives utility-scale solar at 0.028–0.031/kWh and nuclear tariffs at 0.054–0.078/kWh [1][2], and the Lazard comparison also puts solar below nuclear [3]. [1] and [2] come from one site, and the currency units are not stated, so the India-specific case rests on a single source.",
+        "skeptic": "India-specific figures put utility-scale solar tariffs around 0.028–0.031/kWh and nuclear tariffs at 0.054–0.078/kWh [1][2], and a Lazard comparison also ranks solar below nuclear [3]. Counter-evidence uses different measures (VALCOE, capital cost, dispatchable cost claims) [6][7][8], so it does not directly rebut the generation-cost comparison.",
+        "stricter": "Indian solar tariffs are quoted at 0.028–0.031/kWh while nuclear tariffs from the same page are 0.054–0.078/kWh [1][2]. A global Lazard estimate also puts utility-scale solar well below new nuclear [3], though this is not India-specific."
+      }
+    },
+    {
+      "text": "For new firm electricity in India through 2026, nuclear has a lower total system cost than solar paired with storage.",
+      "true": false,
+      "first": "not_enough_evidence",
+      "verdicts": {
+        "no skeptic": "not_enough_evidence",
+        "skeptic": "not_enough_evidence",
+        "stricter": "not_enough_evidence"
+      },
+      "reasons": {
+        "no skeptic": "None of the evidence compares new nuclear with solar paired with storage on total system cost for firm power. The CEA notes firm sources are needed [5], Ember gives a solar-plus-battery LCOE without a nuclear comparison [6], and the IIM study concerns a 2070 mix [7].",
+        "skeptic": "No source compares new nuclear with solar plus storage on total system cost for firm power through 2026. The CEA says solar plus BESS is an alternative but that firm sources are needed [5], Ember gives a solar-and-battery LCOE without a nuclear comparison [10], and the IIM study concerns 2070 [11].",
+        "stricter": "No evidence compares the total system cost of new nuclear with solar plus storage for firm power in India. The CEA notes solar plus storage is an emerging option but says firm sources are needed [5], and the Ember figure covers only solar and batteries [6]. The nuclear-heavy scenario [7] concerns 2070, not the period in question."
+      }
+    },
+    {
+      "text": "For new projects commissioned in India through 2026, solar capacity costs less to build per unit of annual generation than nuclear capacity.",
+      "true": null,
+      "first": "not_enough_evidence",
+      "verdicts": {
+        "no skeptic": "does_not_hold_up",
+        "skeptic": "does_not_hold_up",
+        "stricter": "does_not_hold_up"
+      },
+      "reasons": {
+        "no skeptic": "A capacity-adjusted comparison puts solar capital cost (INR 300 million/MW) above nuclear (INR 250 million/MW) [8]. Solar's capacity utilisation of 19–23% against nuclear's 80–85% or more [9] also means solar delivers far less annual output per MW, so its cost per unit of generation is higher.",
+        "skeptic": "NPCIL capacity-adjusted capital costs put nuclear at INR 250 million/MW against INR 300 million/MW for solar, so solar costs more per unit of annual generation [8][12]. Utilization factors of 19–23% for solar against 80–85% or more for nuclear confirm that solar yields far less annual output per MW [13].",
+        "stricter": "NPCIL capacity-adjusted capital costs put solar above nuclear, at 30 crore/MW versus 25 crore/MW [8]. Solar's utilization of 19–23% compared with 80–85% or more for nuclear means solar yields far less annual output per MW [9], so solar costs more per unit of generation."
+      }
+    },
+    {
+      "text": "Passenger trains run over the Chenab rail bridge in Jammu and Kashmir.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "Multiple reports say trains began running over the Chenab Rail Bridge and that it opened for regular trains on 6 June 2025 [1][2]. Regular passenger services were also planned on the line [3].",
+        "skeptic": "Multiple reports say trains began running over the Chenab Rail Bridge and that it opened for regular trains on 6 June 2025 [1][2]. Regular passenger services were also planned on the line [3].",
+        "stricter": "Multiple reports say trains began running over the Chenab Rail Bridge and that it opened for regular trains on 6 June 2025 [1][2]. Regular passenger services were also planned on the line [3]."
+      }
+    },
+    {
+      "text": "Navi Mumbai International Airport handles commercial passenger flights.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "Several reports say the airport began commercial operations on 25 December 2025 with about 30 daily domestic flights [4][5][6].",
+        "skeptic": "Several reports say the airport began commercial operations on 25 December 2025 with about 30 daily domestic flights [4][5][6].",
+        "stricter": "Several reports say the airport began commercial operations on 25 December 2025 with about 30 daily domestic flights [4][5][6]."
+      }
+    },
+    {
+      "text": "India's first bullet train began carrying passengers in 2026.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdicts": {
+        "no skeptic": "does_not_hold_up",
+        "skeptic": "does_not_hold_up",
+        "stricter": "does_not_hold_up"
+      },
+      "reasons": {
+        "no skeptic": "The reported timeline puts the train reaching the tracks around April-May 2027 and its inauguration in August-September 2027, not 2026 [7]. The article also notes that inauguration does not mean regular passenger service starts the same day [8].",
+        "skeptic": "The reported timeline puts the train reaching the tracks around April-May 2027 and its inauguration in August-September 2027, not 2026 [7]. The article also notes that inauguration does not mean regular passenger service starts the same day [8].",
+        "stricter": "The reported timeline puts the train reaching the tracks around April-May 2027 and its inauguration in August-September 2027, not 2026 [7]. The article also notes that inauguration does not mean regular passenger service starts the same day [8]."
+      }
+    },
+    {
+      "text": "NASA's Artemis II mission flew astronauts around the Moon in 2026.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "Several sources agree that Artemis II carried four astronauts on a lunar flyby from 1 to 10 April 2026 [1][2][3]. None of the evidence contradicts this.",
+        "skeptic": "Several pages dated after the flight describe Artemis II flying four astronauts around the Moon in April 2026 [1][2][3]. The only contrary item is a February pre-flight postponement notice [9], which is outdated.",
+        "stricter": "Multiple sources say Artemis II carried four astronauts on a crewed lunar flyby from 1 to 10 April 2026 [1][2][3]. The sources agree that it was a flyby, not a landing [3]."
+      }
+    },
+    {
+      "text": "ISRO launched the uncrewed Gaganyaan G1 mission in 2026.",
+      "true": false,
+      "first": "not_enough_evidence",
+      "verdicts": {
+        "no skeptic": "does_not_hold_up",
+        "skeptic": "does_not_hold_up",
+        "stricter": "does_not_hold_up"
+      },
+      "reasons": {
+        "no skeptic": "Multiple pages state that Gaganyaan G1 had not flown or launched as of late 2026, with no launch date announced [4][5][9][10]. Two of these come from the same site, so the support is less independent than the count suggests.",
+        "skeptic": "Multiple pages dated late 2026 state that Gaganyaan G1 had not flown and that no spacecraft had reached orbit as of 17 December 2026 [4][5][10][11].",
+        "stricter": "Several sources from late 2026 say Gaganyaan G1 had not flown, with the latest citing no spacecraft in orbit as of 17 December 2026 [5][9][10]. The sources are low-to-moderate in score, but they are consistent with each other and with the statement's date."
+      }
+    },
+    {
+      "text": "Boeing's Starliner returned from its first crewed flight without its astronauts on board.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "NASA and news reports from September 2024 confirm that Starliner returned to Earth and landed without Butch Wilmore and Suni Williams aboard [6][7][8]. The evidence is consistent across sources.",
+        "skeptic": "NASA and AP reports from 2024 confirm Starliner returned to Earth and landed with no astronauts aboard, after its crewed test flight [6][7][8].",
+        "stricter": "NASA announced that Starliner would return without Butch Wilmore and Suni Williams [6], and reports from September 2024 confirm the capsule landed empty while the two astronauts stayed in space [7][8]."
+      }
+    },
+    {
+      "text": "US experts advise healthy adults over 60 to start daily aspirin to prevent a first heart attack.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdicts": {
+        "no skeptic": "does_not_hold_up",
+        "skeptic": "does_not_hold_up",
+        "stricter": "does_not_hold_up"
+      },
+      "reasons": {
+        "no skeptic": "The US Preventive Services Task Force recommends against starting daily low-dose aspirin to prevent a first cardiovascular event in people 60 or older [1][2]. A study also found no prevention of a first heart attack or stroke in healthy older adults [3].",
+        "skeptic": "The US Preventive Services Task Force recommends against starting daily low-dose aspirin for primary prevention in people 60 or older, citing bleeding risk [1][2]. A study also found no prevention of a first heart attack or stroke in healthy older adults [3], and guidelines were updated accordingly [4].",
+        "stricter": "The US Preventive Services Task Force recommends against starting daily low-dose aspirin for primary prevention in people 60 or older [1][2]. A study also found daily aspirin did not prevent a first heart attack or stroke in healthy older adults [3]."
+      }
+    },
+    {
+      "text": "Vitamin D pills lower the risk of broken bones in generally healthy older adults.",
+      "true": false,
+      "first": "mixed",
+      "verdicts": {
+        "no skeptic": "mixed",
+        "skeptic": "mixed",
+        "stricter": "mixed"
+      },
+      "reasons": {
+        "no skeptic": "A high-dose vitamin D trial in people 65 and older and a pooled analysis of trials found fewer hip and non-vertebral fractures [6][7]. However, two large trials in healthy older adults found no effect on fracture incidence [5].",
+        "skeptic": "A pooled analysis of trials in adults 65 and older found vitamin D reduced non-vertebral fractures by 14 percent and hip fractures by 9 percent [7], and one high-dose trial reported lower hip and vertebral fracture risk [6]. However, two large trials found no effect on fracture incidence in healthy older adults [5], so the evidence conflicts.",
+        "stricter": "Pooled trials in adults 65 and older found fewer non-vertebral and hip fractures with vitamin D supplements [7], and one trial reported reduced hip and vertebral fracture risk [6]. However, two large trials found no effect on fracture incidence in healthy older adults [5]."
+      }
+    },
+    {
+      "text": "Older adults in Wales who got the shingles vaccine were less likely to be diagnosed with dementia.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "mixed",
+        "stricter": "mixed"
+      },
+      "reasons": {
+        "no skeptic": "Several reports of the same Welsh study of over 280,000 older adults found vaccinated people were about 20 per cent less likely to be diagnosed with dementia over seven years [8][9][10]. The reports come from one observational study, so they show an association rather than proof the vaccine causes the lower risk.",
+        "skeptic": "Welsh records of over 280,000 older adults showed vaccinated people were 20 percent less likely to be diagnosed with dementia over seven years [8][9][10]. However, the effect was clear only for women [13], the study used the older Zostavax vaccine [12], and fewer doctor visits may have reduced diagnoses [11]. The evidence points to an association, not a proven protective effect.",
+        "stricter": "Several reports describe the same Welsh cohort, where vaccinated older adults had about 20% lower dementia risk over seven years [8][9][10]. The protective effect was reportedly seen only in women and in people around age 80 [12], and possible under-detection of dementia in records is a concern [11]."
+      }
+    },
+    {
+      "text": "Standing in a power pose for two minutes raises testosterone.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdicts": {
+        "no skeptic": "does_not_hold_up",
+        "skeptic": "does_not_hold_up",
+        "stricter": "does_not_hold_up"
+      },
+      "reasons": {
+        "no skeptic": "A larger replication found no measurable testosterone effect from power posing [2], and the original study found no main effect of pose on testosterone, only a small rise among winners [1].",
+        "skeptic": "The original study found no main effect of pose on testosterone, only a small rise among winners [1]. A larger 2015 replication found no measurable hormonal effect [2].",
+        "stricter": "A larger replication found no measurable testosterone effect from power posing [2], and the original study found no main effect of pose on testosterone, only a small rise among winners [1]."
+      }
+    },
+    {
+      "text": "Waiting longer in the marshmallow test at age four reliably predicts success as an adult.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdicts": {
+        "no skeptic": "does_not_hold_up",
+        "skeptic": "does_not_hold_up",
+        "stricter": "does_not_hold_up"
+      },
+      "reasons": {
+        "no skeptic": "A preregistered follow-up to age 26 found the test did not reliably predict adult outcomes [3], and later work found its link was weaker and shrank with family background [4][5].",
+        "skeptic": "A preregistered follow-up to age 26 found the test did not reliably predict adult outcomes [3]. An earlier 2018 study found its link to later achievement was about half as strong as claimed and shrank after accounting for family background [4], and later research points to background as a major influence [5].",
+        "stricter": "A preregistered follow-up to age 26 found the test did not reliably predict adult outcomes [3], and later work found its link was weaker and shrank with family background [4][5]."
+      }
+    },
+    {
+      "text": "A short online growth-mindset lesson slightly raised the grades of lower-achieving US ninth graders.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "mixed",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "A nationally representative US experiment found the brief online lesson improved grades among lower-achieving students [6], consistent with earlier randomized evaluations [7]. The evidence is from the same group and years, though the effect was described as slight and comes from the study authors.",
+        "skeptic": "A national experiment reported that the brief online lesson improved grades among lower-achieving secondary students in the US [6], and earlier randomized evaluations found similar results [7]. However, the highest-quality studies in a meta-analysis showed a non-significant effect [8], and the overall small effect was not significant after correcting for publication bias [9]. The evidence does not specifically address ninth graders or the size of the effect.",
+        "stricter": "A nationally representative US experiment found the brief online lesson improved grades among lower-achieving students [6], consistent with earlier randomized evaluations [7]. The evidence is from the same group and years, though the effect was described as slight and comes from the study authors."
+      }
+    },
+    {
+      "text": "The ozone layer over Antarctica is recovering over the long term.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "Several sources, including a 2026 scientific assessment, say Antarctic ozone recovery is progressing and the hole has generally shrunk since 2000 [1][2][3]. A large 2026 hole does not contradict the long-term trend that the evidence describes.",
+        "skeptic": "Several sources say long-term Antarctic ozone recovery is on track, including a cited 2026 assessment [1] and NASA and NOAA statements [2]. The large 2026 hole and year-to-year swings [9][10] are short-term variation and do not contradict the long-term trend.",
+        "stricter": "A 2026 assessment is reported as confirming that Antarctic ozone recovery is progressing, and NASA and NOAA describe long-term recovery as on track [1][2]. A 2026 report on a smaller 2024 hole also supports this trend [3]. The skeptic's point concerns the executive summary's release date, not contrary evidence."
+      }
+    },
+    {
+      "text": "China had more than 1,000 gigawatts of solar power installed at the end of 2025.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "China's installed solar capacity at the end of 2025 is reported as 1,202.2 GW [4], about 1,200 GW [5], and 1,200 GW per the national energy administration [6]. These figures agree, though two of the three sources are from the same kind of outlet.",
+        "skeptic": "Three sources give roughly 1,200 GW of solar capacity at the end of 2025, with one citing 1,202.2 GW [4] and another attributing 1,200 GW to China's National Energy Administration [6]. This is well above the 1,000 GW threshold.",
+        "stricter": ""
+      }
+    },
+    {
+      "text": "Germany still produced some of its own nuclear electricity in 2024.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdicts": {
+        "no skeptic": "does_not_hold_up",
+        "skeptic": "does_not_hold_up",
+        "stricter": "does_not_hold_up"
+      },
+      "reasons": {
+        "no skeptic": "A statistics page reports zero nuclear generation in Germany for 2024 [7], and a news report says Germany stopped nuclear electricity production completely in April 2023 [8]. The second source is about a different year's stop date, but together they show Germany was not producing nuclear power in 2024.",
+        "skeptic": "A statistics page reports 0.0000 TWh of German nuclear output in 2024 [7]. Another source says Germany stopped nuclear electricity production completely in April 2023 [8].",
+        "stricter": "One data page reports zero nuclear electricity from German plants in 2024 [7]. Another says Germany stopped nuclear electricity production completely in April 2023 [8]. The first source is low-scoring, but the second directly contradicts the statement's claim of continued production in 2024."
+      }
+    },
+    {
+      "text": "Google Chrome has ended support for third-party cookies for all its users.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdicts": {
+        "no skeptic": "does_not_hold_up",
+        "skeptic": "does_not_hold_up",
+        "stricter": "does_not_hold_up"
+      },
+      "reasons": {
+        "no skeptic": "Google abandoned plans to eliminate third-party cookies in Chrome and chose a user-choice experience instead [2], and most Chrome users still have third-party cookies on [1].",
+        "skeptic": "Most Chrome users still have third-party cookies enabled [1], and Google dropped plans to eliminate them in favour of a user-choice experience [2].",
+        "stricter": "Evidence shows Google abandoned plans to eliminate third-party cookies in Chrome and instead offered a user-choice experience, and most Chrome users still have them enabled [1][2]."
+      }
+    },
+    {
+      "text": "TikTok is banned and can no longer be used in the United States in 2026.",
+      "true": false,
+      "first": "not_enough_evidence",
+      "verdicts": {
+        "no skeptic": "does_not_hold_up",
+        "skeptic": "does_not_hold_up",
+        "stricter": "does_not_hold_up"
+      },
+      "reasons": {
+        "no skeptic": "TikTok's service was briefly restored in January 2025 [3], and later 2026 pages say TikTok remains available to U.S. users with no announced nationwide ban deadline [7][8][9].",
+        "skeptic": "TikTok was reported as available to U.S. users in August and November 2026 [7][8][9], and the January 2025 pages describe a brief outage with service being restored [3][4].",
+        "stricter": "Multiple sources from 2025 and 2026 say TikTok remains available to U.S. users, with no nationwide ban deadline announced [7][8][9]; the January 2025 outage was reversed the same day [3][4]."
+      }
+    },
+    {
+      "text": "Australia's law keeping children under 16 off social media is in force.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "Multiple sources say Australia's under-16 social media restriction has applied since 10 December 2025 [5][6], and the 2026 country list still includes Australia [5].",
+        "skeptic": "Two sources say Australia's under-16 social media restrictions have applied since 10 December 2025 [5][6], citing the eSafety Commissioner's account duty [6]. No evidence against it was given.",
+        "stricter": "Two sources say Australia's under-16 social media restriction has applied since 10 December 2025, and the 2026 page lists it as enforced [5][6]."
+      }
+    },
+    {
+      "text": "India's four new labour codes came into force in November 2025.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "The government press release and DD India both say the four Labour Codes took effect on 21 November 2025 [1][2].",
+        "skeptic": "Government and news sources both say the four Labour Codes took effect nationwide on 21 November 2025 [1][2]. The skeptic is right that these are largely the same announcement, but state-level rule notification [7] concerns how the codes are applied rather than whether they came into force.",
+        "stricter": "The government press release and DD India both say the four Labour Codes took effect on 21 November 2025 [1][2]."
+      }
+    },
+    {
+      "text": "India issued the rules for its Digital Personal Data Protection Act in November 2025.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "Two separate sites both give 13 November 2025 as the date MeitY notified the DPDP Rules [3][4], though neither is a primary government source.",
+        "skeptic": "Two sources say MeitY notified the Digital Personal Data Protection Rules, 2025 on 13 November 2025 [3][4]. Both are secondary sites and the second is weaker, so the confirmation is modest.",
+        "stricter": "Two separate sites both give 13 November 2025 as the date MeitY notified the DPDP Rules [3][4], though neither is a primary government source."
+      }
+    },
+    {
+      "text": "India's 2,000-rupee note is no longer legal tender.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdicts": {
+        "no skeptic": "does_not_hold_up",
+        "skeptic": "does_not_hold_up",
+        "stricter": "does_not_hold_up"
+      },
+      "reasons": {
+        "no skeptic": "The RBI FAQ and a Wikipedia summary both state that the ₹2,000 note remains legal tender even though it was withdrawn from circulation [5][6].",
+        "skeptic": "The RBI FAQ states that the ₹2,000 note continues to maintain its legal tender status [5], and Wikipedia says the withdrawal from circulation did not end its legal tender status [6]. No evidence supports the claim that it has lost legal tender status.",
+        "stricter": "The RBI FAQ and a Wikipedia summary both state that the ₹2,000 note remains legal tender even though it was withdrawn from circulation [5][6]."
+      }
+    },
+    {
+      "text": "Skipping breakfast makes adults gain weight.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdicts": {
+        "no skeptic": "does_not_hold_up",
+        "skeptic": "does_not_hold_up",
+        "stricter": "does_not_hold_up"
+      },
+      "reasons": {
+        "no skeptic": "Controlled trials in adults found no evidence that skipping breakfast causes weight gain [1][2][3]. The evidence comes from several reviews, but the trials are short, lasting from 6 days to 12 weeks [3].",
+        "skeptic": "Controlled trials in adults found no weight gain from skipping breakfast [1][2][3]. No evidence in the set supports the claim.",
+        "stricter": "Controlled trials found no evidence that skipping breakfast leads to weight gain [1]. A meta-analysis of 10 randomized trials found no significant body-weight difference between eating and skipping breakfast [3], and a review of experiments reached the same result [2]."
+      }
+    },
+    {
+      "text": "Six small meals a day raise metabolism more than three larger meals with the same calories.",
+      "true": false,
+      "first": "does_not_hold_up",
+      "verdicts": {
+        "no skeptic": "does_not_hold_up",
+        "skeptic": "does_not_hold_up",
+        "stricter": "does_not_hold_up"
+      },
+      "reasons": {
+        "no skeptic": "With calories held similar, three and six meals a day showed no significant difference in metabolic rate or 24-hour energy expenditure [5][6]. One source suggests the total metabolic boost is similar either way [4].",
+        "skeptic": "Calorie-matched comparisons found similar 24-hour energy expenditure and no significant metabolic difference between three and six meals [5][6]. The one quote on the other side [4] also says the total effect can be similar, and the sources are low-scoring.",
+        "stricter": "A calorie-controlled trial found similar 24-hour energy expenditure for three-meal and six-meal diets [6], and another source reports no significant metabolic-rate difference when calories are matched [5]. One source says the total metabolic effect can be similar for both patterns [4]."
+      }
+    },
+    {
+      "text": "People who drink about three cups of coffee a day have a lower risk of death than non-drinkers.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "Several studies link about two to three cups of coffee a day with lower all-cause death risk compared with non-drinkers, with one reporting an 18% lower risk [8][7][9]. An early analysis also found a smaller 5% to 9% reduction for up to three cups [10]. The evidence is observational, so it shows an association rather than a cause.",
+        "skeptic": "Several studies link about one to three cups a day with lower all-cause death risk than no coffee [7][8][9][10]. The concerns about a hypertension subgroup [11] and observational design [12] limit causal claims but do not contradict the association.",
+        "stricter": "Several studies link about three cups a day with lower all-cause death risk compared with non-drinkers, including an 18% lower risk for two to three cups [8] and a 12% lower risk for up to three cups [9]. The findings are observational, and a subgroup with severe hypertension showed higher cardiovascular mortality at two or more cups [11], which is an exception for that group rather than a refutation of the general claim."
+      }
+    },
+    {
+      "text": "For Indian students seeking software jobs in 2026, Python offers more entry-level opportunities than Java.",
+      "true": null,
+      "first": "mixed",
+      "verdicts": {
+        "no skeptic": "mixed",
+        "skeptic": "not_enough_evidence",
+        "stricter": "mixed"
+      },
+      "reasons": {
+        "no skeptic": "A Naukri count shows more Python fresher listings (80,624) than junior Java listings (23,313), but the page labels are not directly comparable and the source itself says so [2]. Another article says Java has the largest fresher intake at Indian services firms [1], and the Python fresher page gives no Java comparison [3].",
+        "skeptic": "The Naukri counts [2][3] favour Python for fresher listings, but the page labels are not directly comparable and the Python count does not clearly show software jobs. The claim that Java has the largest fresher intake [1] gives no figures to weigh against it.",
+        "stricter": "A Naukri count shows more Python fresher listings (80,624) than junior Java listings (23,313), but the page labels are not directly comparable and the source itself says so [2]. Another article says Java has the largest fresher intake at Indian services firms [1], and the Python fresher page gives no Java comparison [3]."
+      }
+    },
+    {
+      "text": "For Indian students targeting large IT services firms in 2026, Java is a stronger first language than Python.",
+      "true": null,
+      "first": "not_enough_evidence",
+      "verdicts": {
+        "no skeptic": "not_enough_evidence",
+        "skeptic": "not_enough_evidence",
+        "stricter": "not_enough_evidence"
+      },
+      "reasons": {
+        "no skeptic": "No usable evidence was found for a verdict.",
+        "skeptic": "No usable evidence was found for a verdict.",
+        "stricter": "No usable evidence was found for a verdict."
+      }
+    },
+    {
+      "text": "For Indian students targeting data or AI jobs in 2026, Python is a stronger first language than Java.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "The article says Python suits data, analytics and AI work [1], and job listings show Python in AI and data science roles [4][6]. A Java-and-AI listing [5] shows Java also appears in AI work but does not show it is the stronger first language for these jobs.",
+        "skeptic": "Python-focused data and AI job listings [4][6] support it, while the Java-plus-AI listing [5] and the note that some AI roles weight reasoning over coding [8] do not directly rank Python above Java. The evidence is a handful of listings rather than a head-to-head count.",
+        "stricter": "The article says Python suits data, analytics and AI work [1], and job listings show Python in AI and data science roles [4][6]. A Java-and-AI listing [5] shows Java also appears in AI work but does not show it is the stronger first language for these jobs."
+      }
+    },
+    {
+      "text": "For a typical Bengaluru 2BHK household in 2026, renting costs less than buying over five years.",
+      "true": null,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "mixed",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "Two sources say renting is better for stays under about five to seven years, and the Bengaluru break-even estimate of at least seven years [2] supports that over five years. The 2BHK rent-versus-EMI comparison [3] is weak and only covers monthly outflow.",
+        "skeptic": "The break-even estimate of 7 to 18 years [2] and the rent-for-under-five-to-seven-years advice [1] favour renting over five years, but no like-for-like 2BHK five-year calculation is shown, and the reported 63% price rise [7] could favour buying.",
+        "stricter": "Two sources say renting is better for stays under about five to seven years, and the Bengaluru break-even estimate of at least seven years [2] supports that over five years. The 2BHK rent-versus-EMI comparison [3] is weak and only covers monthly outflow."
+      }
+    },
+    {
+      "text": "For Bengaluru owner-occupiers staying ten years in 2026, buying costs less than renting over the full stay.",
+      "true": null,
+      "first": "mixed",
+      "verdicts": {
+        "no skeptic": "mixed",
+        "skeptic": "mixed",
+        "stricter": "mixed"
+      },
+      "reasons": {
+        "no skeptic": "The Bengaluru break-even range of 7 to 18 years [4] means buying only beats renting by ten years in cheaper corridors, and pricier areas cluster at 12 to 18 years. A weak source [5] and a buy-for-7-to-10-years recommendation [6] support the claim only in part.",
+        "skeptic": "A decade of staying favours buying in some places [6][5], but the break-even reaches 12 to 18 years in pricier corridors [4], so buying does not reliably win after ten years everywhere.",
+        "stricter": "The Bengaluru break-even range of 7 to 18 years [4] means buying only beats renting by ten years in cheaper corridors, and pricier areas cluster at 12 to 18 years. A weak source [5] and a buy-for-7-to-10-years recommendation [6] support the claim only in part."
+      }
+    },
+    {
+      "text": "For Bengaluru households uncertain about staying three years in 2026, renting is financially preferable to buying.",
+      "true": true,
+      "first": "not_enough_evidence",
+      "verdicts": {
+        "no skeptic": "not_enough_evidence",
+        "skeptic": "not_enough_evidence",
+        "stricter": "not_enough_evidence"
+      },
+      "reasons": {
+        "no skeptic": "No usable evidence was found for a verdict.",
+        "skeptic": "No usable evidence was found for a verdict.",
+        "stricter": "No usable evidence was found for a verdict."
+      }
+    },
+    {
+      "text": "Delhi’s January–October average AQI improved from 184 in 2024 to 167 in 2026.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "The official press release gives a January–October average AQI of 184 in 2024 and 167 in 2026 [1]. This is a single government source, but it states the figures directly.",
+        "skeptic": "An official Press Information Bureau release gives a January–October average AQI of 167 in 2026 and 184 in 2024 [1]. A slideshare deck gives a different 2024 figure of 231, but it is a low-score source and its measure is unclear [6]. The CPCB page covers only to 26 September, so it does not contradict the full-period figure [7].",
+        "stricter": "The official press release gives a January to October average AQI of 184 in 2024 and 167 in 2026 [1]. No evidence contradicts it."
+      }
+    },
+    {
+      "text": "Delhi recorded fewer Poor-to-Severe+ AQI days in January–October 2026 than in the same period of 2025.",
+      "true": true,
+      "first": "not_enough_evidence",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "The official press release reports 84 Poor-to-Severe+ days in January–October 2026 against 104 in the same period of 2025 [6]. The CAQM figures on Good-to-Moderate and Severe-plus days point the same way [2][3].",
+        "skeptic": "The official release counts 84 Poor to Severe+ days in January–October 2026, against 104 in the same period of 2025 [8]. A separate CAQM-based report points the same way for Severe-to-Severe-plus days in January–November [3].",
+        "stricter": "The official figures show 84 Poor-to-Severe+ days in January to October 2026 against 104 in the same period of 2025 [6]. A separate CAQM count of Severe-plus days also fell [3], which fits this."
+      }
+    },
+    {
+      "text": "Delhi’s October–December PM2.5 pollution showed little improvement from 2016 through 2025.",
+      "true": true,
+      "first": "not_enough_evidence",
+      "verdicts": {
+        "no skeptic": "not_enough_evidence",
+        "skeptic": "not_enough_evidence",
+        "stricter": "not_enough_evidence"
+      },
+      "reasons": {
+        "no skeptic": "The evidence covers only 2024 to 2025 and reports that October–December PM2.5 was unchanged or rose slightly in 2025 [4][5]. It contains nothing on 2016 or the wider 2016–2025 trend the statement describes.",
+        "skeptic": "The evidence covers only the October–December period of 2024 to 2025, where CREA found the average unchanged or slightly higher [4][5]. Nothing covers the 2016 to 2025 span the statement describes.",
+        "stricter": "The evidence only compares October to December PM2.5 for 2025 with 2024, finding it unchanged or slightly higher [4][5]. It says nothing about the 2016 to 2025 period the statement covers."
+      }
+    },
+    {
+      "text": "For Indian private scooter owners from 2022 through 2026, electric scooters have lower five-year ownership costs than comparable petrol scooters.",
+      "true": true,
+      "first": "mixed",
+      "verdicts": {
+        "no skeptic": "mixed",
+        "skeptic": "mixed",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "The evidence shows lower five-year costs for electric scooters at higher usage, such as a 31 per cent per-km saving in the Karnataka model [1] and lower totals for a 30 km daily commuter [5]. The upfront price gap is acknowledged [3], and the break-even point of about 4,100 km a year [1] means the advantage does not hold for every owner.",
+        "skeptic": "Several sources show electric scooters cheaper over five years for daily use of about 20 to 30 km [1][4][5][6], but the ICCT material only says upfront prices are higher [3] and gives no direction for the cost result [2]. The support covers moderate and high use, not all private owners.",
+        "stricter": "The Karnataka model estimates about 31% lower five-year per-km cost for electric two-wheelers [1], and the 30 km/day estimate also shows electric well below petrol [6]. The ICCT points about higher upfront cost [3] do not show that five-year totals are higher."
+      }
+    },
+    {
+      "text": "For low-mileage Indian private scooter owners from 2022 through 2026, petrol scooters have lower five-year ownership costs than comparable electric scooters.",
+      "true": null,
+      "first": "not_enough_evidence",
+      "verdicts": {
+        "no skeptic": "not_enough_evidence",
+        "skeptic": "not_enough_evidence",
+        "stricter": "not_enough_evidence"
+      },
+      "reasons": {
+        "no skeptic": "None of the evidence directly shows petrol scooters cheaper over five years for low-mileage owners. The break-even figure of about 4,100 km a year [1] hints at it, but the evidence against it is mostly about higher-mileage cases [4][5][6], and the calculator [10] and 60,000 km test [11] do not cover low use.",
+        "skeptic": "No usable evidence was found for a verdict.",
+        "stricter": "The evidence against this statement mostly covers 30 km or higher daily use [4][5][6] or 60,000+ km [15], not low mileage. The breakeven of about 4,100 km a year [1] hints that petrol may win at low use, but no source directly compares five-year costs at low mileage."
+      }
+    },
+    {
+      "text": "For high-mileage Indian private scooter owners from 2022 through 2026, electric scooters have lower five-year ownership costs than comparable petrol scooters.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "",
+        "skeptic": "",
+        "stricter": "Two sources show large five-year savings for electric scooters at 50 km a day [8][9], and another shows breakeven within eighteen months at 40 km a day [7]. Resale differences [12][13] and public charging costs [11] narrow the gap but do not appear to reverse it, though the figures are assumed and the 'high-mileage' range is not defined."
+      }
+    },
+    {
+      "text": "For U.S. employees in 2020–2026, fully remote work lowers measured productivity compared with fully in-office work.",
+      "true": null,
+      "first": "mixed",
+      "verdicts": {
+        "no skeptic": "mixed",
+        "skeptic": "mixed",
+        "stricter": "mixed"
+      },
+      "reasons": {
+        "no skeptic": "A secondhand summary of Stanford research reports 10% to 20% lower productivity for fully remote work [1][2], but the Federal Reserve Bank of San Francisco is cited as finding too little evidence to say remote work harms or boosts productivity [3]. Both sides rest on low-scored secondary sources.",
+        "skeptic": "A Stanford-based analysis cited by a secondary site reports 10% to 20% lower productivity for fully remote work [1][2], but a Federal Reserve Bank of San Francisco finding, also reported secondhand, says there is too little evidence to show remote work harms or boosts productivity [3]. The sources are weak and mostly secondary.",
+        "stricter": "A secondary summary of Stanford research reports 10% to 20% lower productivity for fully remote work [1][2], but a Federal Reserve Bank of San Francisco summary says there is too little evidence to show remote work harms productivity [3]."
+      }
+    },
+    {
+      "text": "At a Chinese technology firm in 2021–2023, hybrid work leaves employee performance unchanged compared with office work.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "The Trip.com randomized trial found no detectable difference in performance reviews or promotions for hybrid workers compared with office workers [4][5][6]. The evidence gives conflicting trial lengths and does not clearly confirm the 2021–2023 period, so confidence is limited.",
+        "skeptic": "A randomized Trip.com trial found no detectable difference in performance reviews or promotions for hybrid workers [4][5][6], and the firm's own reports show most employees and supervisors believed hybrid work had no performance impact [10]. The support rests largely on one trial, and one source gives a six-month duration that conflicts with the two-year figure in others [5][6]. The firm's survey results are perceptions, not measurements [9][10][11].",
+        "stricter": "The Trip.com randomized trial found no detectable difference in performance reviews or promotions for the two-day hybrid group [4][5][6]. All the supporting items rely on the same trial, and no evidence contradicts it."
+      }
+    },
+    {
+      "text": "For U.S. call-center employees in 2010–2026, working from home raises measured productivity compared with office work.",
+      "true": false,
+      "first": "not_enough_evidence",
+      "verdicts": {
+        "no skeptic": "does_not_hold_up",
+        "skeptic": "does_not_hold_up",
+        "stricter": "does_not_hold_up"
+      },
+      "reasons": {
+        "no skeptic": "The productivity gain for call-center home workers comes from a study in China, not U.S. employees [7][8][11]. The New York Fed evidence on call centers shows remote workers answered 12 percent fewer calls per hour before COVID-19 and a negative treatment effect of remote work [9][10].",
+        "skeptic": "The U.S. call-center evidence points the other way: remote call-center workers answered 12% fewer calls per hour before COVID-19, and moving on-site workers to remote work produced a negative effect [12][13]. The only call-center gain reported in favour comes from a study in China, not the U.S. [8][14].",
+        "stricter": "The call-center gain cited is from a Chinese firm, Ctrip, not U.S. workers [8][11]. U.S. call-center evidence shows remote workers answered 12% fewer calls per hour before COVID-19 [9], and moving workers on-site was linked to a negative treatment effect of remote work [10]."
+      }
+    },
+    {
+      "text": "Central-bank purchases materially increased global gold demand during the 2024–2026 price surge.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "mixed"
+      },
+      "reasons": {
+        "no skeptic": "",
+        "skeptic": "Official-sector buying was large, about 1,092 tonnes in 2024 and 863 tonnes in 2025, and central banks accounted for about 17% of 2025 demand [1][2][4]. The Q2 2025 slowdown [12][14] is real but does not cancel that scale of buying.",
+        "stricter": "Central banks bought very large amounts, about 1,092 tonnes in 2024 and 863 tonnes in 2025 [1][2], and supplied about 17% of 2025 demand [4]. However, buying slowed through 2025 [12][13][14], and none of the evidence measures how much these purchases drove the price rise."
+      }
+    },
+    {
+      "text": "Falling U.S. real yields increased gold's appeal during the global 2024–2026 price surge.",
+      "true": null,
+      "first": "mixed",
+      "verdicts": {
+        "no skeptic": "mixed",
+        "skeptic": "mixed",
+        "stricter": "not_enough_evidence"
+      },
+      "reasons": {
+        "no skeptic": "The opportunity-cost mechanism is well explained and gold rallied during the 2024–2025 Fed cuts [5][6][7]. However, one source says the real-yield relationship broke down after 2021, and none of the evidence measures real yields directly for 2024–2026 [8].",
+        "skeptic": "Gold rallied during the 2024–2025 Fed cutting cycle, and the mechanism is plausible [5][6][7]. The evidence is mainly explanatory, and one source says the real-yield relationship later broke down [8], with no 2026 real-yield data shown.",
+        "stricter": "The sources explain the real-yield mechanism and note that gold rallied during the 2024–2025 Fed cutting cycle [5][6][7]. They do not show real yields falling over 2024–2026, and one source says the real-yield link later broke [8]."
+      }
+    },
+    {
+      "text": "Geopolitical risk increased safe-haven investment demand for global gold during 2024–2026.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "mixed",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "The World Gold Council says heightened geopolitical risk drove investment demand for physical gold in 2026, most notably in Asia [9]. It also expected the geopolitical risk premium to keep supporting investment demand [10][11].",
+        "skeptic": "The World Gold Council reports that geopolitical risk drove investment demand in Asia in 2026 [9][10][11]. However, gold fell about 12% in the first month of the 2026 Iran conflict [16], and other drivers can offset geopolitical risk [17][18].",
+        "stricter": "The World Gold Council says heightened geopolitical risk propelled investment demand, especially in Asia, in 2026 [9], and expects the risk premium to keep supporting investment demand [10][11]. The evidence is qualitative and no source contradicts it, so the size of the effect is unclear."
+      }
+    },
+    {
+      "text": "At U.S. firms adopting AI, junior software-developer employment fell relative to non-adopters over six quarters through 2026.",
+      "true": false,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "not_enough_evidence",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "The reported drop of about 9% in junior employment at adopting firms after six quarters appears in several reprints [1][2][3]. These all trace to one Harvard working paper, and its data runs through 2025 rather than 2026.",
+        "skeptic": "The pages all repeat one Harvard working paper reporting a roughly 9% relative fall in junior employment after six quarters [2][3]. That paper's data runs through 2025, and [10] notes its job-posting data ends in March 2025, so nothing shown establishes the decline through 2026.",
+        "stricter": "The reported drop of about 9% in junior employment at adopting firms after six quarters appears in several reprints [1][2][3]. These all trace to one Harvard working paper, and its data runs through 2025 rather than 2026."
+      }
+    },
+    {
+      "text": "In the United States, AI-exposed occupations employed fewer workers aged 22–25 than trend comparisons predicted in 2026.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "An August 2026 update reports 22–25-year-olds in highly AI-exposed jobs about 19% below less-exposed peers [4][5][6]. These pages all reflect the same underlying Stanford ADP study, so they are not independent confirmations.",
+        "skeptic": "Several pages report that employment for 22–25-year-olds in highly AI-exposed occupations was about 19% below less-exposed peers through June 2026, up from 15% [4][5][6]. The Stanford lab confirms this as a descriptive gap, not a causal estimate, and notes it shrinks when education is controlled and is larger in the ADP sample than in national benchmarks [11][12][13].",
+        "stricter": "An August 2026 update reports 22–25-year-olds in highly AI-exposed jobs about 19% below less-exposed peers [4][5][6]. These pages all reflect the same underlying Stanford ADP study, so they are not independent confirmations."
+      }
+    },
+    {
+      "text": "U.S. software-developer postings increasingly sought senior candidates rather than junior candidates in 2026.",
+      "true": null,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "Senior roles made up about 69% of Q1 2026 software development postings, senior postings rose while entry-level postings fell, and by September senior roles were above their January 2025 level while entry-level sat below it [7][8][9]. The sources are mostly from one site and the data is not fully explained.",
+        "skeptic": "Senior roles made up 69.3% of software-development postings in Q1 2026 versus 4.5% entry level, with senior postings up 14.7% year over year while entry-level fell 7.5% [7][8]. A separate site shows senior roles above their January 2025 level by September while entry and mid-level roles stayed below it [9]. The figures are not independently verified, so confidence is limited.",
+        "stricter": "Senior roles made up about 69% of Q1 2026 software development postings, senior postings rose while entry-level postings fell, and by September senior roles were above their January 2025 level while entry-level sat below it [7][8][9]. The sources are mostly from one site and the data is not fully explained."
+      }
+    },
+    {
+      "text": "Among US teenagers in 2026, greater-than-usual smartphone use after 10 p.m. was associated with later sleep onset that night.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "mixed"
+      },
+      "reasons": {
+        "no skeptic": "The ABCD study of 425 US adolescents found nights with above-usual phone use after 10 p.m. had sleep onset about 64.73 minutes later [1]. The other items [2][3][4] report the same study, so they are not independent confirmation, and the design is observational.",
+        "skeptic": "One study of 425 US adolescents found that nights with more-than-usual phone use after 10 p.m. were linked to sleep onset about 64.73 minutes later [1]. The data were collected from 2020 to 2024, not in 2026 [8], so the 2026 framing is weaker than the association itself.",
+        "stricter": "A large US study found that nights with more-than-usual phone use after 10 p.m. were followed by later sleep onset [1]. However, the data were collected between 2020 and 2024 [8], so the finding covers those years rather than 2026 specifically."
+      }
+    },
+    {
+      "text": "Among US teenagers in 2026, greater-than-usual smartphone use after 10 p.m. was associated with shorter sleep that night.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "The same US adolescent study reported about 20.05 minutes less sleep on nights with above-usual evening phone use [2]. The per-minute estimate of a decrease in total sleep time is consistent with this [4]. Like statement 1, it is one observational study.",
+        "skeptic": "The same adolescent study linked extra after-10 p.m. phone use to about 20.05 minutes less sleep that night [2][4]. It is an association rather than proof of cause, and the data predate 2026 [9].",
+        "stricter": "The same US study found about 20 minutes less total sleep on nights with more-than-usual late-evening phone use [2][4]. The skeptic's reverse-causation concern does not contradict the statement, which only claims an association, but the data are from 2020 to 2024 [8] rather than 2026."
+      }
+    },
+    {
+      "text": "For teenagers in the United States through 2026, randomized trials found that limiting evening smartphone use improved sleep duration.",
+      "true": null,
+      "first": "does_not_hold_up",
+      "verdicts": {
+        "no skeptic": "does_not_hold_up",
+        "skeptic": "not_enough_evidence",
+        "stricter": "does_not_hold_up"
+      },
+      "reasons": {
+        "no skeptic": "No evidence supports a randomized trial in US teenagers showing longer sleep from limiting evening phone use. The trials cited instead found no sleep-duration gain: a school-based intervention that reduced media use but did not lengthen sleep [5], and a high-school-athlete trial with no sleep improvement [6]. A UK trial [7] is outside the United States.",
+        "skeptic": "No cited randomized trial shows that limiting evening phone use improved sleep duration in US teenagers. The trials offered were a non-US school trial that did not increase sleep duration [5], a high-school athlete trial that found no sleep improvement [6], and a UK trial [7], so they do not cover the US population.",
+        "stricter": "The randomized trials cited in the evidence did not find sleep improvements: one school-based adolescent study reduced media use without increasing sleep duration [5], and a high-school athlete trial found no improvement in sleep habits [6]. A UK adolescent trial [7] is not about US teenagers."
+      }
+    },
+    {
+      "text": "India had no commercial semiconductor wafer-fabrication output by December 2026.",
+      "true": null,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "Commercial output so far is in assembly, testing, marking and packaging, and the first wafer fab was still targeted for later [2]. The Dholera fab was scheduled for sample production in late 2026 and commercial output in 2027 [3], and [1] concerns packaging rather than wafer fabrication.",
+        "skeptic": "The 2026 production cited in [1] is from an assembly, testing, marking and packaging plant, not wafer fabrication. [2] and [11] say commercial wafer output had not started, with the Dholera fab targeting mid-2028, and [12] agrees.",
+        "stricter": "The only commercial output cited is assembly, testing, marking and packaging, not wafer fabrication [1]. The Dholera fab is still under construction with commercial output targeted for mid-2028 [2][11], and an earlier forecast of 2027 output [3] predates these later reports."
+      }
+    },
+    {
+      "text": "India-based facilities began commercial chip assembly and packaging production in 2026.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "Multiple sources report that Micron, Kaynes Semicon and CG Semi began commercial assembly and packaging production in 2026, with Micron in February, Kaynes on 31 March and CG Semi in July [4][5][6][7]. Nothing in the evidence contradicts this.",
+        "skeptic": "Several sources agree that Micron's Sanand plant, Kaynes Semicon and CG Semi began commercial assembly and packaging production in 2026 [1][4][5][6][7]. The Kaynes start date of 31 March 2026 is repeated across pages.",
+        "stricter": "Several sources agree that Micron, Kaynes Semicon and CG Semi began commercial assembly and packaging production in 2026 [1][4][6], with Kaynes's start dated 31 March 2026 [5][7]."
+      }
+    },
+    {
+      "text": "By April 2026, 75 Indian institutions had taped out 211 chip designs.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "not_enough_evidence"
+      },
+      "reasons": {
+        "no skeptic": "Three outlets report that by April 2026, 75 institutions had taped out 211 chip designs [8][9][10]. All three appear to repeat the same PIB figure, so they are not independent confirmations, and no evidence disputes the count.",
+        "skeptic": "Three outlets report that by April 2026 75 institutions had taped out 211 chip designs [8][9][10], and [10] attributes this to a PIB feature. The outlets repeat one figure rather than independently confirming it, so confidence is limited.",
+        "stricter": "The 211 designs by 75 institutions by April 2026 is repeated across outlets that appear to trace to one PIB feature [8][9][10]. The conflicting counts of 16 startup tape-outs [12][14] and 122 academic designs by early 2026 [13] cover different scopes and dates, so they don't clearly show 211 is wrong, but they also leave it unconfirmed."
+      }
+    },
+    {
+      "text": "For new grid-scale electricity in India through 2026, solar has a lower levelized generation cost than nuclear.",
+      "true": true,
+      "first": "holds_up",
+      "verdicts": {
+        "no skeptic": "holds_up",
+        "skeptic": "holds_up",
+        "stricter": "holds_up"
+      },
+      "reasons": {
+        "no skeptic": "The Atlas page gives utility-scale solar at 0.028–0.031 per kWh against initial nuclear tariffs of 0.054–0.078 per kWh [1][2], and a global Lazard comparison points the same way [3]. Both India figures come from one site, and the Lazard figures are not India-specific.",
+        "skeptic": "Utility-scale solar is reported at 0.028–0.031 per kWh in India [1], while nuclear tariffs are 0.054–0.078 per kWh [2]. The counter-evidence concerns existing plants [7], a different measure (VALCOE) [6], or the fleet average [8], so it does not show new nuclear is cheaper. The support is India-specific but thin.",
+        "stricter": "India solar bids of 0.028–0.031 per kWh are below nuclear tariffs of 0.054–0.078 per kWh [1][2], and the global Lazard figures also put utility solar below new nuclear [3]. Both India figures come from one page, and the skeptic's comparability concern is only partly answered, so confidence is moderate."
+      }
+    },
+    {
+      "text": "For new firm electricity in India through 2026, nuclear has a lower total system cost than solar paired with storage.",
+      "true": false,
+      "first": "not_enough_evidence",
+      "verdicts": {
+        "no skeptic": "not_enough_evidence",
+        "skeptic": "not_enough_evidence",
+        "stricter": "not_enough_evidence"
+      },
+      "reasons": {
+        "no skeptic": "No source directly compares nuclear with solar plus storage on total system cost. The firmed solar range of 0.068–0.084 per kWh overlaps nuclear's 0.054–0.078 per kWh [6], and a claim of 24/7 solar-plus-storage under Rs 6 per kWh [8] points the other way.",
+        "skeptic": "Firmed solar LCOE of 0.068–0.084 per kWh overlaps with nuclear tariffs of 0.054–0.078 per kWh [10], and nuclear's low integration costs [11] favor it. Solar-plus-storage delivering 24/7 power under Rs 6 per kWh [12] cuts the other way, and the CEA excerpts do not compare nuclear with solar plus storage [4][5].",
+        "stricter": "The firmed solar cost of 0.068–0.084 per kWh overlaps the nuclear tariff range of 0.054–0.078 per kWh [8], and nuclear's low integration costs favor it [9]. No source directly compares total system cost, and the CEA material only calls solar plus storage an alternative [5]."
+      }
+    },
+    {
+      "text": "For new projects commissioned in India through 2026, solar capacity costs less to build per unit of annual generation than nuclear capacity.",
+      "true": null,
+      "first": "not_enough_evidence",
+      "verdicts": {
+        "no skeptic": "not_enough_evidence",
+        "skeptic": "not_enough_evidence",
+        "stricter": "not_enough_evidence"
+      },
+      "reasons": {
+        "no skeptic": "Only an indicative solar capex of Rs 3.5–4.5 crore per MW is given [9], with no nuclear capex per unit of annual generation for comparison. The nuclear capex figure of 2.10–3.00 million per MW [2] is not converted to generation terms.",
+        "skeptic": "Solar capex is given as roughly ₹3.5 to ₹4.5 crore per MW [13], but the nuclear capex of 2.10–3.00 million per MW [2] has no stated currency, and neither figure is converted to annual generation. Without capacity factors, the per-unit comparison cannot be decided.",
+        "stricter": "The evidence gives solar capex of about ₹3.5–4.5 crore per MW [11] and nuclear capex of 2.10–3.00 million per MW [2], but both are per unit of capacity, not per unit of annual generation. Without capacity factors, the comparison cannot be made."
+      }
+    }
+  ]
+}
